@@ -75,15 +75,34 @@ export function CampoE({
   );
 }
 
-export function SelectorE({ nombre, etiqueta, requerido, ayuda, comoNumero, className, disabled, children }: { nombre: Campo; etiqueta: ReactNode; requerido?: boolean; ayuda?: ReactNode; comoNumero?: boolean; className?: string; disabled?: boolean; children: ReactNode }) {
+/** Con `crear` (de useCrear), la lista termina en «＋ Crear…» y elegirlo no cambia el valor. */
+export function SelectorE({ nombre, etiqueta, requerido, ayuda, comoNumero, className, disabled, crear, children }: { nombre: Campo; etiqueta: ReactNode; requerido?: boolean; ayuda?: ReactNode; comoNumero?: boolean; className?: string; disabled?: boolean; crear?: { esCrear: (v: string) => boolean; opcion: ReactNode; ventana: ReactNode }; children: ReactNode }) {
   const id = useId();
-  const { register } = useFormContext<FieldValues>();
+  const { register, getValues } = useFormContext<FieldValues>();
   const error = useErrorEntrega()(nombre);
+  const campo = register(nombre, comoNumero ? { setValueAs: aNumeroONulo } : undefined);
   return (
     <Envoltura id={id} etiqueta={etiqueta} requerido={requerido} error={error} ayuda={ayuda} className={className}>
-      <select id={id} disabled={disabled} className={clsx(CONTROL, 'h-11')} aria-invalid={!!error} aria-required={requerido} aria-describedby={error ? id + '-e' : ayuda ? id + '-a' : undefined} {...register(nombre, comoNumero ? { setValueAs: aNumeroONulo } : undefined)}>
+      <select
+        id={id}
+        disabled={disabled}
+        className={clsx(CONTROL, 'h-11')}
+        aria-invalid={!!error}
+        aria-required={requerido}
+        aria-describedby={error ? id + '-e' : ayuda ? id + '-a' : undefined}
+        {...campo}
+        onChange={(e) => {
+          if (crear?.esCrear(e.target.value)) {
+            e.target.value = String(getValues(nombre) ?? '');
+            return;
+          }
+          return campo.onChange(e);
+        }}
+      >
         {children}
+        {crear?.opcion}
       </select>
+      {crear?.ventana}
     </Envoltura>
   );
 }

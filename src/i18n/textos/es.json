@@ -2195,5 +2195,37 @@
       "guardar": "Guardar contraseña",
       "listo_sin_sesion": "Tu contraseña cambió. Podrás ingresar con ella cuando la administración active tu cuenta."
     }
+  },
+  "crear": {
+    "opcion": {
+      "instalacion": "Crear instalación nueva…",
+      "accion": "Crear acción de procesamiento nueva…",
+      "cliente": "Crear cliente nuevo…",
+      "productor": "Registrar productor nuevo…",
+      "recolector": "Registrar acopiador nuevo…"
+    },
+    "titulo": {
+      "instalacion": "Nueva instalación",
+      "accion": "Nueva acción de procesamiento",
+      "cliente": "Nuevo cliente",
+      "productor": "Nuevo productor",
+      "recolector": "Nuevo acopiador"
+    },
+    "creado": {
+      "instalacion": "Instalación creada",
+      "accion": "Acción creada",
+      "cliente": "Cliente creado",
+      "productor": "Productor registrado",
+      "recolector": "Acopiador registrado"
+    },
+    "fuera": {
+      "instalacion": "La instalación quedó guardada, pero no aparece en esta lista porque no cumple lo que aquí se pide (por ejemplo, ser centro de acopio o manejar un producto final que se pueda pedir). Puedes completarla en Empresa → Instalaciones.",
+      "accion": "La acción quedó guardada, pero no aparece en esta lista porque no corresponde a lo elegido (por ejemplo, otra instalación o un producto que esta instalación no maneja). Puedes revisarla en Empresa → Acciones de procesamiento.",
+      "cliente": "El cliente quedó guardado, pero no aparece en esta lista. Puedes revisarlo en Empresa → Clientes.",
+      "productor": "El productor quedó registrado, pero no aparece en esta lista.",
+      "recolector": "El acopiador quedó registrado, pero no aparece en esta lista."
+    },
+    "salir": "Lo que escribiste en esta ventana todavía no está guardado. ¿Cerrarla igual?",
+    "cerrar": "Cerrar sin crear"
   }
 }

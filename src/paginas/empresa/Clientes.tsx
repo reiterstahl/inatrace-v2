@@ -14,6 +14,7 @@ import { formatoDireccion } from '@/util/productor';
 import { Tarjeta } from '../productos/piezas';
 import { useEmpresaVista } from './Marco';
 import { confirmar } from '@/componentes/ui/Confirmar';
+import { useCambiosEnVentana, useEnVentana } from '@/componentes/crear/enVentana';
 
 /**
  * Clientes de la empresa: las empresas que le compran y a las que se asignan los pedidos de
@@ -99,14 +100,26 @@ export function ClientesEmpresa() {
   );
 }
 
-function Formulario({ empresa, original, alTerminar }: { empresa: number; original: ApiCompanyCustomer | null; alTerminar: (texto?: string) => void }) {
+/** Alta de cliente desde «＋ Crear…» de un selector, dentro de la ventana. */
+export function ClienteNuevo() {
+  const { id } = useEmpresaVista();
+  const enVentana = useEnVentana();
+  return <Formulario empresa={id} original={null} alTerminar={(_, nuevo) => (nuevo ? enVentana?.alCreado(nuevo) : enVentana?.alCancelar())} />;
+}
+
+function Formulario({ empresa, original, alTerminar }: { empresa: number; original: ApiCompanyCustomer | null; alTerminar: (texto?: string, id?: number) => void }) {
   const { t } = useTranslation();
   const paises = useQuery(productores.paises());
   const guardar = useGuardarCliente();
   const [f, setF] = useState<FormCliente>(() => formDesdeCliente(original));
   const [errores, setErrores] = useState<ErroresCliente>({});
   const [error, setError] = useState<string | null>(null);
-  const cambiar = (c: Partial<FormCliente>) => setF((x) => ({ ...x, ...c }));
+  const [tocado, setTocado] = useState(false);
+  useCambiosEnVentana(tocado);
+  const cambiar = (c: Partial<FormCliente>) => {
+    setF((x) => ({ ...x, ...c }));
+    setTocado(true);
+  };
   const msg = (k?: string) => {
     if (!k) return undefined;
     const [codigo, max] = k.startsWith('largo_') ? ['largo', k.slice(6)] : [k, undefined];
@@ -120,8 +133,9 @@ function Formulario({ empresa, original, alTerminar }: { empresa: number; origin
     setErrores(e);
     if (Object.keys(e).length) return;
     try {
-      await guardar.mutateAsync(armarCliente(original, f, empresa, paises.data ?? []));
-      alTerminar(t('empresa.clientes.guardado', { nombre: f.nombre.trim() }));
+      const guardado = await guardar.mutateAsync(armarCliente(original, f, empresa, paises.data ?? []));
+      setTocado(false);
+      alTerminar(t('empresa.clientes.guardado', { nombre: f.nombre.trim() }), guardado?.id);
     } catch (x) {
       setError((x as Error).message);
     }

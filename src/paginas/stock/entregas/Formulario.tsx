@@ -8,6 +8,7 @@ import { productores } from '@/api/productores';
 import { stock, useBorrarEntrega, useGuardarEntrega } from '@/api/stock';
 import type { ApiCompanyUser, ApiFacility, ApiStockOrder } from '@/api/gen/types.gen';
 import { SelectorPersona } from '@/componentes/SelectorPersona';
+import { useCrear } from '@/componentes/crear/Crear';
 import { Boton } from '@/componentes/ui/Boton';
 import { Aviso, Cargando, EstadoError } from '@/componentes/ui/Estados';
 import { Icono } from '@/componentes/ui/Icono';
@@ -103,6 +104,12 @@ function Formulario({
   const resolver = useMemo(() => resolverEntrega(() => instRef.current), []);
   const form = useForm<FormEntrega>({ resolver, defaultValues: aFormulario(original, defecto), mode: 'onTouched' });
   const { control, formState, handleSubmit, reset, resetField, setValue, getValues, getFieldState } = form;
+  // «＋ Crear instalación…»: llega marcada como centro de acopio, que es lo que esta lista muestra.
+  const crearInstalacion = useCrear('instalacion', {
+    alCreado: (id) => setValue('instalacion', id, { shouldDirty: true, shouldValidate: true }),
+    disponibles: instalaciones.map((f) => f.id),
+    preajuste: { instalacion: { acopio: true } },
+  });
   const v = useWatch({ control });
 
   const instalacion = useQuery({ ...stock.instalacion(v.instalacion ?? 0), enabled: !!v.instalacion });
@@ -218,7 +225,7 @@ function Formulario({
           <div className="grid gap-6">
             <Bloque titulo={t('stock.entrega.origen')}>
               <div className="grid gap-5 sm:grid-cols-2">
-                <SelectorE nombre="instalacion" etiqueta={t('stock.instalacion')} requerido comoNumero disabled={!!original}>
+                <SelectorE nombre="instalacion" etiqueta={t('stock.instalacion')} requerido comoNumero crear={crearInstalacion} disabled={!!original}>
                   <option value="">{t('stock.elegir')}</option>
                   {instalaciones.map((f) => <option key={f.id} value={f.id}>{nombreInstalacion(f)}</option>)}
                 </SelectorE>
@@ -228,6 +235,7 @@ function Formulario({
                   name="productor"
                   render={({ field, fieldState }) => (
                     <SelectorPersona
+                      crear
                       empresa={empresa}
                       valor={field.value}
                       etiqueta={t('stock.entrega.productor')}
@@ -246,6 +254,7 @@ function Formulario({
                     name="acopiador"
                     render={({ field }) => (
                       <SelectorPersona
+                        crear
                         empresa={empresa}
                         tipo="COLLECTOR"
                         valor={field.value}

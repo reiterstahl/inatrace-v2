@@ -78,5 +78,37 @@
       "anterior": "Vorheriges Foto",
       "siguiente": "Nächstes Foto"
     }
+  },
+  "crear": {
+    "opcion": {
+      "instalacion": "Neue Einrichtung anlegen…",
+      "accion": "Neue Verarbeitungsaktion anlegen…",
+      "cliente": "Neuen Kunden anlegen…",
+      "productor": "Neuen Produzenten erfassen…",
+      "recolector": "Neuen Sammler erfassen…"
+    },
+    "titulo": {
+      "instalacion": "Neue Einrichtung",
+      "accion": "Neue Verarbeitungsaktion",
+      "cliente": "Neuer Kunde",
+      "productor": "Neuer Produzent",
+      "recolector": "Neuer Sammler"
+    },
+    "creado": {
+      "instalacion": "Einrichtung angelegt",
+      "accion": "Aktion angelegt",
+      "cliente": "Kunde angelegt",
+      "productor": "Produzent erfasst",
+      "recolector": "Sammler erfasst"
+    },
+    "fuera": {
+      "instalacion": "Die Einrichtung wurde gespeichert, erscheint aber nicht in dieser Liste, weil sie die hier nötigen Bedingungen nicht erfüllt (zum Beispiel Sammelstelle zu sein oder ein bestellbares Endprodukt zu führen). Sie können sie unter Unternehmen → Einrichtungen ergänzen.",
+      "accion": "Die Aktion wurde gespeichert, erscheint aber nicht in dieser Liste, weil sie nicht zur Auswahl passt (zum Beispiel eine andere Einrichtung oder ein Produkt, das diese Einrichtung nicht führt). Sie können sie unter Unternehmen → Verarbeitungsaktionen prüfen.",
+      "cliente": "Der Kunde wurde gespeichert, erscheint aber nicht in dieser Liste. Sie können ihn unter Unternehmen → Kunden prüfen.",
+      "productor": "Der Produzent wurde erfasst, erscheint aber nicht in dieser Liste.",
+      "recolector": "Der Sammler wurde erfasst, erscheint aber nicht in dieser Liste."
+    },
+    "salir": "Was Sie in diesem Fenster eingegeben haben, ist noch nicht gespeichert. Trotzdem schließen?",
+    "cerrar": "Schließen ohne anzulegen"
   }
 }

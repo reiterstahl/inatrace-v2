@@ -181,6 +181,28 @@
 .dark .aviso-modal::backdrop {
   background: rgb(0 0 0 / 0.58);
 }
+.ventana-modal {
+  margin: auto;
+  width: min(64rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radius-caja);
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.45);
+  overscroll-behavior: contain;
+}
+.ventana-modal[open] {
+  animation: aviso-entra 160ms ease-out;
+}
+.ventana-modal::backdrop {
+  background: rgb(12 16 14 / 0.38);
+  backdrop-filter: blur(4px);
+}
+.dark .ventana-modal::backdrop {
+  background: rgb(0 0 0 / 0.58);
+}
 @keyframes aviso-entra {
   from {
     opacity: 0;

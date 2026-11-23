@@ -26,6 +26,7 @@ import {
 import { Bloque, CONTROL } from '../entregas/campos';
 import { Etiqueta, MensajeError, NumeroConUnidad } from '../procesamiento/piezas';
 import { confirmarSalida } from '@/componentes/ui/Confirmar';
+import { useCrear } from '@/componentes/crear/Crear';
 
 const hoy = () => {
   const d = new Date();
@@ -98,6 +99,14 @@ function Formulario({ empresa, instalaciones, acciones, clientes }: Datos) {
   // Solo instalaciones que manejan algún producto final que se pueda pedir.
   const conProductos = instalaciones.filter((i) => accionesParaInstalacion(acciones, i).length > 0);
   const posibles = accionesParaInstalacion(acciones, f.instalacion);
+  const crearCliente = useCrear('cliente', {
+    alCreado: (id) => cambiar({ cliente: clientes.find((c) => c.id === id) ?? null }),
+    disponibles: clientes.map((c) => c.id),
+  });
+  const crearInstalacion = useCrear('instalacion', {
+    alCreado: (id) => cambiar({ instalacion: conProductos.find((i) => i.id === id) ?? null, items: [itemNuevo()] }),
+    disponibles: conProductos.map((i) => i.id),
+  });
 
   useBlocker({ shouldBlockFn: async () => tocado && !crear.isPending && !(await confirmarSalida(t('stock.entrega.salir_sin_guardar'))), enableBeforeUnload: () => tocado });
   useEffect(() => {
@@ -130,10 +139,12 @@ function Formulario({ empresa, instalaciones, acciones, clientes }: Datos) {
             <input id={ids.numero} value={f.numero} aria-invalid={!!err('numero')} onChange={(e) => cambiar({ numero: e.target.value })} className={CONTROL + ' h-11'} />
           </Campo>
           <Campo id={ids.cliente} etiqueta={t('stock.ord.cli.cliente')} error={err('cliente')}>
-            <select id={ids.cliente} value={f.cliente?.id ?? ''} aria-invalid={!!err('cliente')} onChange={(e) => cambiar({ cliente: clientes.find((c) => c.id === Number(e.target.value)) ?? null })} className={CONTROL + ' h-11'}>
+            <select id={ids.cliente} value={f.cliente?.id ?? ''} aria-invalid={!!err('cliente')} onChange={(e) => !crearCliente.esCrear(e.target.value) && cambiar({ cliente: clientes.find((c) => c.id === Number(e.target.value)) ?? null })} className={CONTROL + ' h-11'}>
               <option value="">{t('stock.elegir')}</option>
               {clientes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              {crearCliente.opcion}
             </select>
+            {crearCliente.ventana}
           </Campo>
           <Campo id={ids.instalacion} etiqueta={t('stock.ord.instalacion_recibe')} error={err('instalacion')}>
             <select
@@ -141,12 +152,14 @@ function Formulario({ empresa, instalaciones, acciones, clientes }: Datos) {
               value={f.instalacion?.id ?? ''}
               aria-invalid={!!err('instalacion')}
               // Cambiar de instalación cambia los productos que se pueden pedir: los ítems se reinician.
-              onChange={(e) => cambiar({ instalacion: conProductos.find((i) => i.id === Number(e.target.value)) ?? null, items: [itemNuevo()] })}
+              onChange={(e) => !crearInstalacion.esCrear(e.target.value) && cambiar({ instalacion: conProductos.find((i) => i.id === Number(e.target.value)) ?? null, items: [itemNuevo()] })}
               className={CONTROL + ' h-11'}
             >
               <option value="">{t('stock.elegir')}</option>
               {conProductos.map((i) => <option key={i.id} value={i.id}>{nombreInstalacion(i)}</option>)}
+              {crearInstalacion.opcion}
             </select>
+            {crearInstalacion.ventana}
           </Campo>
           <Campo id={ids.entrega} etiqueta={t('stock.ord.cli.fecha_limite')} error={err('entrega')}>
             <input id={ids.entrega} type="date" value={f.entrega} aria-invalid={!!err('entrega')} onChange={(e) => cambiar({ entrega: e.target.value })} className={CONTROL + ' h-11'} />
@@ -174,6 +187,7 @@ function Formulario({ empresa, instalaciones, acciones, clientes }: Datos) {
                 item={i}
                 empresa={empresa}
                 acciones={posibles}
+                instalacion={f.instalacion}
                 lote={loteDeItem(f.numero, i)}
                 errores={errores.porItem[i.clave] ?? {}}
                 alCambiar={(c) => cambiarItem(i.clave, c)}
@@ -204,6 +218,7 @@ function ItemTarjeta({
   item,
   empresa,
   acciones,
+  instalacion,
   lote,
   errores,
   alCambiar,
@@ -213,6 +228,7 @@ function ItemTarjeta({
   item: ItemPedido;
   empresa: number;
   acciones: ApiProcessingAction[];
+  instalacion: FormPedidoCliente['instalacion'];
   lote: string;
   errores: Partial<Record<'accion' | 'proveedor' | 'cantidad' | 'precio' | 'moneda', string>>;
   alCambiar: (c: Partial<ItemPedido>) => void;
@@ -223,6 +239,12 @@ function ItemTarjeta({
   const final = item.accion?.inputFinalProduct;
   const vendedoras = useQuery({ ...ordenes.vendedoras(empresa, { final: final?.id }), enabled: !!final?.id });
   const err = (k: keyof typeof errores) => (errores[k] ? t(`stock.errores.${errores[k]}`) : undefined);
+  // El producto final se pide con una acción de envío de productos finales: la nueva llega así, para esta instalación.
+  const crearAccion = useCrear('accion', {
+    alCreado: (id) => alCambiar({ accion: acciones.find((a) => a.id === id) ?? null, proveedor: null }),
+    disponibles: acciones.map((a) => a.id),
+    preajuste: { accion: { tipo: 'SHIPMENT', deFinales: true, instalaciones: instalacion ? [instalacion] : [] } },
+  });
 
   // Si hay un solo proveedor posible, queda elegido.
   const lista = vendedoras.data ?? [];
@@ -243,10 +265,12 @@ function ItemTarjeta({
         )}
       </div>
       <Campo id={ids.accion} etiqueta={t('stock.ord.cli.producto_final')} error={err('accion')}>
-        <select id={ids.accion} value={item.accion?.id ?? ''} aria-invalid={!!err('accion')} onChange={(e) => alCambiar({ accion: acciones.find((a) => a.id === Number(e.target.value)) ?? null, proveedor: null })} className={CONTROL + ' h-11'}>
+        <select id={ids.accion} value={item.accion?.id ?? ''} aria-invalid={!!err('accion')} onChange={(e) => !crearAccion.esCrear(e.target.value) && alCambiar({ accion: acciones.find((a) => a.id === Number(e.target.value)) ?? null, proveedor: null })} className={CONTROL + ' h-11'}>
           <option value="">{t('stock.elegir')}</option>
           {acciones.map((a) => <option key={a.id} value={a.id}>{a.inputFinalProduct?.name ?? a.name}</option>)}
+          {crearAccion.opcion}
         </select>
+        {crearAccion.ventana}
       </Campo>
       <Campo id={ids.proveedor} etiqueta={t('stock.ord.cli.pedir_a')} error={err('proveedor')}>
         <select id={ids.proveedor} value={item.proveedor?.id ?? ''} disabled={!final} aria-invalid={!!err('proveedor')} onChange={(e) => alCambiar({ proveedor: lista.find((x) => x.id === Number(e.target.value)) ?? null })} className={CONTROL + ' h-11'}>

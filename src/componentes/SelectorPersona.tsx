@@ -1,15 +1,19 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { getUserCustomersForCompanyAndType } from '@/api/gen/sdk.gen';
 import type { ApiUserCustomer } from '@/api/gen/types.gen';
 import { desenvolver } from '@/api/respuesta';
+import { productores } from '@/api/productores';
+import { useCrear } from './crear/Crear';
 import { nombreCompleto, ubicacionCorta } from '@/util/productor';
 import { Icono } from './ui/Icono';
 
 /**
  * Buscador de productores o acopiadores de la empresa (combobox accesible, patrón ARIA 1.2):
  * busca en el servidor mientras se escribe, se maneja con flechas, Enter y Escape.
+ * Con `crear`, la lista termina en «＋ Registrar…»: abre la ficha nueva en una ventana y, al
+ * guardarla, la persona queda elegida.
  */
 export function SelectorPersona({
   empresa,
@@ -19,6 +23,7 @@ export function SelectorPersona({
   etiqueta,
   requerido,
   error,
+  crear: conCrear,
 }: {
   empresa: number;
   tipo?: 'FARMER' | 'COLLECTOR';
@@ -27,9 +32,15 @@ export function SelectorPersona({
   etiqueta: string;
   requerido?: boolean;
   error?: string;
+  crear?: boolean;
 }) {
   const { t } = useTranslation();
   const id = useId();
+  const qc = useQueryClient();
+  const crear = useCrear(tipo === 'COLLECTOR' ? 'recolector' : 'productor', {
+    alCreado: (nuevo) => void qc.fetchQuery({ ...productores.ficha(nuevo), staleTime: 0 }).then(elegir),
+  });
+  const conOpcionCrear = !!conCrear && crear.puede;
   const [texto, setTexto] = useState('');
   const [buscado, setBuscado] = useState('');
   const [abierto, setAbierto] = useState(false);
@@ -60,6 +71,13 @@ export function SelectorPersona({
   // mostrada es de otra búsqueda: no se puede elegir de ella con Enter.
   const alDia = buscado === texto.trim() && !resultados.isFetching;
   const lista = resultados.data ?? [];
+  // «Registrar…» va después de los resultados, con su propio índice para el teclado.
+  const iCrear = conOpcionCrear ? lista.length : -1;
+  const ultimo = conOpcionCrear ? iCrear : lista.length - 1;
+  function abrirCrear() {
+    setAbierto(false);
+    crear.abrir();
+  }
 
   useEffect(() => {
     const fuera = (e: MouseEvent) => !caja.current?.contains(e.target as Node) && setAbierto(false);
@@ -84,6 +102,7 @@ export function SelectorPersona({
             <Icono nombre="cerrar" className="size-4" />
           </button>
         </div>
+        {crear.ventana}
       </div>
     );
   }
@@ -99,7 +118,7 @@ export function SelectorPersona({
           aria-expanded={abierto}
           aria-controls={id + '-lista'}
           aria-autocomplete="list"
-          aria-activedescendant={abierto && lista[activo] ? `${id}-op-${activo}` : undefined}
+          aria-activedescendant={abierto && activo === iCrear ? `${id}-op-crear` : abierto && lista[activo] ? `${id}-op-${activo}` : undefined}
           aria-invalid={!!error}
           autoComplete="off"
           value={texto}
@@ -111,9 +130,9 @@ export function SelectorPersona({
             setActivo(0);
           }}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); setAbierto(true); setActivo((a) => Math.min(a + 1, lista.length - 1)); }
+            if (e.key === 'ArrowDown') { e.preventDefault(); setAbierto(true); setActivo((a) => Math.min(a + 1, Math.max(ultimo, 0))); }
             else if (e.key === 'ArrowUp') { e.preventDefault(); setActivo((a) => Math.max(a - 1, 0)); }
-            else if (e.key === 'Enter') { e.preventDefault(); if (abierto && alDia && lista[activo]) elegir(lista[activo]); }
+            else if (e.key === 'Enter') { e.preventDefault(); if (!abierto || !alDia) return; if (activo === iCrear) abrirCrear(); else if (lista[activo]) elegir(lista[activo]); }
             else if (e.key === 'Escape') setAbierto(false);
           }}
           className="min-w-0 flex-1 bg-transparent outline-none"
@@ -144,8 +163,21 @@ export function SelectorPersona({
               </li>
             ))
           )}
+          {conOpcionCrear && (
+            <li
+              id={`${id}-op-crear`}
+              role="option"
+              aria-selected={activo === iCrear}
+              onMouseDown={(e) => { e.preventDefault(); abrirCrear(); }}
+              onMouseEnter={() => setActivo(iCrear)}
+              className={'mt-1 flex cursor-pointer items-center gap-2 rounded-md border-t border-linea px-3 py-2.5 font-semibold text-marca ' + (activo === iCrear ? 'bg-marca-suave' : '')}
+            >
+              <Icono nombre="mas" className="size-4" /> {crear.texto}
+            </li>
+          )}
         </ul>
       )}
+      {crear.ventana}
     </div>
   );
 }

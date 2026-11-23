@@ -18,6 +18,7 @@ import { Certificaciones } from './secciones/Certificaciones';
 import { Finca } from './secciones/Finca';
 import { Organizaciones } from './secciones/Organizaciones';
 import { Parcelas } from './secciones/Parcelas';
+import { BarraGuardado, useCambiosEnVentana, useEnVentana } from '@/componentes/crear/enVentana';
 import { Personales } from './secciones/Personales';
 import { Ubicacion } from './secciones/Ubicacion';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
@@ -114,6 +115,7 @@ function Formulario({
 }) {
   const { t } = useTranslation();
   const navegar = useNavigate();
+  const enVentana = useEnVentana();
   const qc = useQueryClient();
   const guardar = useGuardarProductor(empresa.id);
   const borrar = useBorrarProductor(empresa.id);
@@ -136,7 +138,8 @@ function Formulario({
   const { formState, handleSubmit, reset } = form;
 
   // No perder cambios sin guardar al salir de la ficha.
-  useBlocker({ shouldBlockFn: async () => formState.isDirty && !guardar.isPending && !(await confirmarSalida(t('productores.ficha.salir_sin_guardar'))), enableBeforeUnload: () => formState.isDirty });
+  useCambiosEnVentana(formState.isDirty);
+  useBlocker({ shouldBlockFn: async () => !enVentana && formState.isDirty && !guardar.isPending && !(await confirmarSalida(t('productores.ficha.salir_sin_guardar'))), enableBeforeUnload: () => formState.isDirty });
 
   const recolector = tipo === 'COLLECTOR';
   const secciones = recolector ? SECCIONES_RECOLECTOR : SECCIONES;
@@ -147,6 +150,8 @@ function Formulario({
     try {
       const guardado = await guardar.mutateAsync(aApi(f, original, empresa.id, catalogos, tipo));
       reset(aFormulario(guardado, empresa.id));
+      // Abierta desde «＋ Crear…» de un selector: vuelve con el nuevo elegido.
+      if (enVentana && !original && guardado.id) return enVentana.alCreado(guardado.id);
       setAviso({ tono: 'ok', texto: t('productores.ficha.guardado') });
       if (!original && guardado.id) {
         const params = { id: String(guardado.id) };
@@ -194,13 +199,13 @@ function Formulario({
 
   const nombre = original ? nombreCompleto(original) : t(recolector ? 'recolectores.nuevo' : 'productores.nuevo');
   useEffect(() => {
-    document.title = `${nombre} · INATrace v2`;
-  }, [nombre]);
+    if (!enVentana) document.title = `${nombre} · INATrace v2`;
+  }, [nombre, enVentana]);
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={handleSubmit(alGuardar, alFallar)} noValidate className="grid gap-6 pb-24">
-        <header className="flex flex-wrap items-end justify-between gap-4">
+      <form onSubmit={handleSubmit(alGuardar, alFallar)} noValidate className={enVentana ? 'grid gap-6' : 'grid gap-6 pb-24'}>
+        {!enVentana && <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Link to={recolector ? '/productores/recolectores' : '/productores'} className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
               <Icono nombre="volver" className="size-4" /> {t(recolector ? 'recolectores.titulo' : 'productores.titulo')}
@@ -213,14 +218,14 @@ function Formulario({
               <Icono nombre="borrar" className="size-4" /> {t('productores.borrar')}
             </Boton>
           )}
-        </header>
+        </header>}
 
         {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
 
         {original?.id && !recolector && <Tarjeta productor={original} empresa={empresa.nombre} />}
 
-        <div className="grid gap-6 lg:grid-cols-[13rem_1fr]">
-          <nav aria-label={t('productores.ficha.indice')} className="hidden lg:block">
+        <div className={enVentana ? 'grid gap-6' : 'grid gap-6 lg:grid-cols-[13rem_1fr]'}>
+          <nav aria-label={t('productores.ficha.indice')} className={enVentana ? 'hidden' : 'hidden lg:block'}>
             <ul className="sticky top-24 grid gap-0.5 text-sm">
               {secciones.map((s) => (
                 <li key={s}>
@@ -252,21 +257,16 @@ function Formulario({
 
         {/* Barra de guardado: aparece cuando hay algo que guardar. */}
         {(formState.isDirty || !original) && (
-          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-linea bg-superficie/95 backdrop-blur">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-              <p className="text-sm text-tinta-2">{original ? t('productores.ficha.cambios') : t(recolector ? 'recolectores.nuevo_ayuda' : 'productores.ficha.nuevo_ayuda')}</p>
-              <div className="flex gap-2">
-                {original && (
-                  <Boton variante="secundario" onClick={() => reset()} disabled={guardar.isPending}>
-                    {t('productores.ficha.descartar')}
-                  </Boton>
-                )}
-                <Boton type="submit" disabled={guardar.isPending}>
-                  {guardar.isPending ? t('productores.ficha.guardando') : t('comun.guardar')}
-                </Boton>
-              </div>
-            </div>
-          </div>
+          <BarraGuardado texto={original ? t('productores.ficha.cambios') : t(recolector ? 'recolectores.nuevo_ayuda' : 'productores.ficha.nuevo_ayuda')}>
+            {original && (
+              <Boton variante="secundario" onClick={() => reset()} disabled={guardar.isPending}>
+                {t('productores.ficha.descartar')}
+              </Boton>
+            )}
+            <Boton type="submit" disabled={guardar.isPending}>
+              {guardar.isPending ? t('productores.ficha.guardando') : t('comun.guardar')}
+            </Boton>
+          </BarraGuardado>
         )}
       </form>
     </FormProvider>

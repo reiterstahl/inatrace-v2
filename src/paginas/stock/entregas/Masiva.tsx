@@ -8,6 +8,7 @@ import { productores } from '@/api/productores';
 import { stock, useEntregaMasiva } from '@/api/stock';
 import type { ApiCompanyUser, ApiFacility } from '@/api/gen/types.gen';
 import { SelectorPersona } from '@/componentes/SelectorPersona';
+import { useCrear } from '@/componentes/crear/Crear';
 import { Boton } from '@/componentes/ui/Boton';
 import { Aviso, Cargando, EstadoError } from '@/componentes/ui/Estados';
 import { Icono } from '@/componentes/ui/Icono';
@@ -63,6 +64,12 @@ function Formulario({ empresa, instalaciones, usuarios, defecto }: { empresa: nu
   const resolver = useMemo(() => resolverMasiva(() => instRef.current), []);
   const form = useForm<FormMasiva>({ resolver, defaultValues: masivaVacia(defecto), mode: 'onTouched' });
   const { control, formState, handleSubmit, reset, resetField, setValue, getValues, getFieldState } = form;
+  // «＋ Crear instalación…»: llega marcada como centro de acopio, que es lo que esta lista muestra.
+  const crearInstalacion = useCrear('instalacion', {
+    alCreado: (id) => setValue('instalacion', id, { shouldDirty: true, shouldValidate: true }),
+    disponibles: instalaciones.map((f) => f.id),
+    preajuste: { instalacion: { acopio: true } },
+  });
   const filas = useFieldArray({ control, name: 'filas' });
   const v = useWatch({ control });
 
@@ -145,7 +152,7 @@ function Formulario({ empresa, instalaciones, usuarios, defecto }: { empresa: nu
 
         <Bloque titulo={t('stock.masiva.comunes')}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <SelectorE nombre="instalacion" etiqueta={t('stock.instalacion')} requerido comoNumero>
+            <SelectorE nombre="instalacion" etiqueta={t('stock.instalacion')} requerido comoNumero crear={crearInstalacion}>
               <option value="">{t('stock.elegir')}</option>
               {instalaciones.map((f) => <option key={f.id} value={f.id}>{nombreInstalacion(f)}</option>)}
             </SelectorE>
@@ -164,7 +171,7 @@ function Formulario({ empresa, instalaciones, usuarios, defecto }: { empresa: nu
               <Controller
                 control={control}
                 name="acopiador"
-                render={({ field }) => <SelectorPersona empresa={empresa} tipo="COLLECTOR" valor={field.value} etiqueta={t('stock.entrega.acopiador')} alElegir={field.onChange} />}
+                render={({ field }) => <SelectorPersona crear empresa={empresa} tipo="COLLECTOR" valor={field.value} etiqueta={t('stock.entrega.acopiador')} alElegir={field.onChange} />}
               />
             )}
           </div>
@@ -195,6 +202,7 @@ function Formulario({ empresa, instalaciones, usuarios, defecto }: { empresa: nu
                       name={`filas.${i}.productor`}
                       render={({ field, fieldState }) => (
                         <SelectorPersona
+                          crear
                           empresa={empresa}
                           valor={field.value}
                           etiqueta={t('stock.entrega.productor')}

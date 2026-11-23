@@ -20,16 +20,18 @@ import { Casilla, Tarjeta } from '../productos/piezas';
 import { useEmpresaVista } from './Marco';
 import { Fichas, SiNo } from './piezas';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
+import { BarraGuardado, useCambiosEnVentana, useEnVentana } from '@/componentes/crear/enVentana';
 
 const ruta = getRouteApi('/portal/empresa/acciones/$accion');
 
-export function AccionNueva() {
+/** Alta de proceso; desde «＋ Crear…» de un selector llega con el tipo (y lo que se sepa) ya puesto. */
+export function AccionNueva({ preajuste }: { preajuste?: Partial<FormAccion> } = {}) {
   const { t } = useTranslation();
   const { id } = useEmpresaVista();
   const cadenas = useQuery(instalaciones.cadenasEmpresa(id));
   if (cadenas.isPending) return <Cargando />;
   if (cadenas.isError) return <EstadoError texto={cadenas.error.message} reintentar={() => void cadenas.refetch()} />;
-  return <Formulario original={null} inicial={formDesdeAccion(null, cadenas.data)} titulo={t('empresa.acciones.nueva')} />;
+  return <Formulario original={null} inicial={{ ...formDesdeAccion(null, cadenas.data), ...preajuste }} titulo={t('empresa.acciones.nueva')} />;
 }
 
 export function AccionExistente() {
@@ -43,6 +45,7 @@ export function AccionExistente() {
 function Formulario({ original, inicial, titulo }: { original: ApiProcessingAction | null; inicial: FormAccion; titulo: string }) {
   const { t, i18n } = useTranslation();
   const navegar = useNavigate();
+  const enVentana = useEnVentana();
   const { id: empresa, editable } = useEmpresaVista();
   const guardar = useGuardarAccion();
   const [f, setF] = useState(inicial);
@@ -69,7 +72,8 @@ function Formulario({ original, inicial, titulo }: { original: ApiProcessingActi
   const nombreFinal = (x: { name?: string; product?: { name?: string } }) => [x.name, x.product?.name].filter(Boolean).join(' · ');
   const unidadEntrada = semis.data?.find((s) => s.id === f.entradaSemi)?.measurementUnitType?.label;
 
-  useBlocker({ shouldBlockFn: async () => tocado && !guardar.isPending && !(await confirmarSalida(t('stock.entrega.salir_sin_guardar'))), enableBeforeUnload: () => tocado });
+  useCambiosEnVentana(tocado);
+  useBlocker({ shouldBlockFn: async () => !enVentana && tocado && !guardar.isPending && !(await confirmarSalida(t('stock.entrega.salir_sin_guardar'))), enableBeforeUnload: () => tocado });
 
   async function alGuardar() {
     setAviso(null);
@@ -82,8 +86,9 @@ function Formulario({ original, inicial, titulo }: { original: ApiProcessingActi
     }
     try {
       const a = armarAccion(original, f, { empresa, idioma: i18n.language, semis: semis.data ?? [], finales: finales.data ?? [] });
-      await guardar.mutateAsync(a);
+      const nueva = await guardar.mutateAsync(a);
       setTocado(false);
+      if (enVentana && nueva) return enVentana.alCreado(nueva);
       const nombre = a.translations?.find((x) => x.language === i18n.language.slice(0, 2).toUpperCase())?.name ?? a.translations?.[0]?.name ?? '';
       await navegar({ to: '/empresa/acciones', search: { guardada: nombre } });
     } catch (x) {
@@ -111,12 +116,12 @@ function Formulario({ original, inicial, titulo }: { original: ApiProcessingActi
 
   return (
     <div className="grid gap-5">
-      <header>
+      {!enVentana && <header>
         <Link to="/empresa/acciones" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('empresa.acciones.titulo')}
         </Link>
         <h2 className="mt-2 font-titulo text-2xl font-semibold break-words">{titulo}</h2>
-      </header>
+      </header>}
       {aviso && <Aviso tono="mal">{aviso}</Aviso>}
 
       <Tarjeta id="que-hace" titulo={t('empresa.acciones.secciones.que_hace')}>
@@ -308,14 +313,11 @@ function Formulario({ original, inicial, titulo }: { original: ApiProcessingActi
       </Tarjeta>
 
       {(tocado || !original) && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-linea bg-superficie/95 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <p className="text-sm text-tinta-2">{original ? t('productores.ficha.cambios') : t('empresa.acciones.nueva_ayuda')}</p>
-            <Boton onClick={() => void alGuardar()} disabled={guardar.isPending}>
-              <Icono nombre="ok" className="size-4" /> {guardar.isPending ? t('productores.ficha.guardando') : t('comun.guardar')}
-            </Boton>
-          </div>
-        </div>
+        <BarraGuardado texto={original ? t('productores.ficha.cambios') : t('empresa.acciones.nueva_ayuda')}>
+          <Boton onClick={() => void alGuardar()} disabled={guardar.isPending}>
+            <Icono nombre="ok" className="size-4" /> {guardar.isPending ? t('productores.ficha.guardando') : t('comun.guardar')}
+          </Boton>
+        </BarraGuardado>
       )}
     </div>
   );

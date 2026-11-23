@@ -18,17 +18,19 @@ import { Casilla, Tarjeta } from '../productos/piezas';
 import { useEmpresaVista } from './Marco';
 import { Fichas, SiNo } from './piezas';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
+import { BarraGuardado, useCambiosEnVentana, useEnVentana } from '@/componentes/crear/enVentana';
 
 const SelectorPuntos = lazy(() => import('@/componentes/mapa/SelectorPuntos'));
 const ruta = getRouteApi('/portal/empresa/instalaciones/$instalacion');
 
-export function InstalacionNueva() {
+/** Alta de instalación; desde «＋ Crear…» de un selector llega con algunos datos ya puestos. */
+export function InstalacionNueva({ preajuste }: { preajuste?: Partial<FormInstalacion> } = {}) {
   const { t } = useTranslation();
   const { id } = useEmpresaVista();
   const cadenas = useQuery(consultas.cadenasEmpresa(id));
   if (cadenas.isPending) return <Cargando />;
   if (cadenas.isError) return <EstadoError texto={cadenas.error.message} reintentar={() => void cadenas.refetch()} />;
-  return <Formulario original={null} inicial={formDesdeInstalacion(null, cadenas.data)} titulo={t('empresa.instalaciones.nueva')} />;
+  return <Formulario original={null} inicial={{ ...formDesdeInstalacion(null, cadenas.data), ...preajuste }} titulo={t('empresa.instalaciones.nueva')} />;
 }
 
 export function InstalacionExistente() {
@@ -42,6 +44,7 @@ export function InstalacionExistente() {
 function Formulario({ original, inicial, titulo }: { original: ApiFacility | null; inicial: FormInstalacion; titulo: string }) {
   const { t, i18n } = useTranslation();
   const navegar = useNavigate();
+  const enVentana = useEnVentana();
   const { id: empresa, editable } = useEmpresaVista();
   const guardar = useGuardarInstalacion();
   const tipos = useQuery(consultas.tipos());
@@ -62,7 +65,8 @@ function Formulario({ original, inicial, titulo }: { original: ApiFacility | nul
   const msg = (k?: string) => (k ? t(`empresa.errores.${k}`, { defaultValue: t(`productos.errores.${k}`, { defaultValue: t(`stock.errores.${k}`) }) }) : undefined);
   const ruanda = esRuanda(f.codigoPais);
 
-  useBlocker({ shouldBlockFn: async () => tocado && !guardar.isPending && !(await confirmarSalida(t('stock.entrega.salir_sin_guardar'))), enableBeforeUnload: () => tocado });
+  useCambiosEnVentana(tocado);
+  useBlocker({ shouldBlockFn: async () => !enVentana && tocado && !guardar.isPending && !(await confirmarSalida(t('stock.entrega.salir_sin_guardar'))), enableBeforeUnload: () => tocado });
 
   async function alGuardar() {
     setAviso(null);
@@ -74,8 +78,9 @@ function Formulario({ original, inicial, titulo }: { original: ApiFacility | nul
     }
     try {
       const i = armarInstalacion(original, f, { empresa, idioma: i18n.language, paises: paises.data ?? [], tipos: tipos.data ?? [] });
-      await guardar.mutateAsync(i);
+      const nueva = await guardar.mutateAsync(i);
       setTocado(false);
+      if (enVentana && nueva) return enVentana.alCreado(nueva);
       await navegar({ to: '/empresa/instalaciones', search: { guardada: nombreInstalacion(i) } });
     } catch (x) {
       setAviso((x as Error).message);
@@ -93,13 +98,13 @@ function Formulario({ original, inicial, titulo }: { original: ApiFacility | nul
 
   return (
     <div className="grid gap-5">
-      <header>
+      {!enVentana && <header>
         <Link to="/empresa/instalaciones" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('empresa.instalaciones.titulo')}
         </Link>
         <h2 className="mt-2 font-titulo text-2xl font-semibold break-words">{titulo}</h2>
         {original?.deactivated && <p className="mt-1 text-sm text-mal">{t('empresa.instalaciones.esta_desactivada')}</p>}
-      </header>
+      </header>}
       {aviso && <Aviso tono="mal">{aviso}</Aviso>}
 
       <Tarjeta id="datos-instalacion" titulo={t('empresa.instalaciones.secciones.datos')}>
@@ -209,14 +214,11 @@ function Formulario({ original, inicial, titulo }: { original: ApiFacility | nul
       </Tarjeta>
 
       {(tocado || !original) && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-linea bg-superficie/95 backdrop-blur">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <p className="text-sm text-tinta-2">{original ? t('productores.ficha.cambios') : t('empresa.instalaciones.nueva_ayuda')}</p>
-            <Boton onClick={() => void alGuardar()} disabled={guardar.isPending}>
-              <Icono nombre="ok" className="size-4" /> {guardar.isPending ? t('productores.ficha.guardando') : t('comun.guardar')}
-            </Boton>
-          </div>
-        </div>
+        <BarraGuardado texto={original ? t('productores.ficha.cambios') : t('empresa.instalaciones.nueva_ayuda')}>
+          <Boton onClick={() => void alGuardar()} disabled={guardar.isPending}>
+            <Icono nombre="ok" className="size-4" /> {guardar.isPending ? t('productores.ficha.guardando') : t('comun.guardar')}
+          </Boton>
+        </BarraGuardado>
       )}
     </div>
   );

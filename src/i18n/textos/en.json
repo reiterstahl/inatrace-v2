@@ -2195,5 +2195,37 @@
       "guardar": "Save password",
       "listo_sin_sesion": "Your password changed. You can sign in with it once an administrator activates your account."
     }
+  },
+  "crear": {
+    "opcion": {
+      "instalacion": "Create a new facility…",
+      "accion": "Create a new processing action…",
+      "cliente": "Create a new customer…",
+      "productor": "Register a new farmer…",
+      "recolector": "Register a new collector…"
+    },
+    "titulo": {
+      "instalacion": "New facility",
+      "accion": "New processing action",
+      "cliente": "New customer",
+      "productor": "New farmer",
+      "recolector": "New collector"
+    },
+    "creado": {
+      "instalacion": "Facility created",
+      "accion": "Action created",
+      "cliente": "Customer created",
+      "productor": "Farmer registered",
+      "recolector": "Collector registered"
+    },
+    "fuera": {
+      "instalacion": "The facility was saved, but it is not in this list because it does not meet what is needed here (for example, being a collection facility or handling a final product that can be ordered). You can complete it in Company → Facilities.",
+      "accion": "The action was saved, but it is not in this list because it does not match what you chose (for example, another facility or a product this facility does not handle). You can review it in Company → Processing actions.",
+      "cliente": "The customer was saved, but it is not in this list. You can review it in Company → Customers.",
+      "productor": "The farmer was registered, but is not in this list.",
+      "recolector": "The collector was registered, but is not in this list."
+    },
+    "salir": "What you typed in this window is not saved yet. Close it anyway?",
+    "cerrar": "Close without creating"
   }
 }
