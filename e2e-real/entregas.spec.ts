@@ -23,7 +23,7 @@ test.describe('entregas contra el backend real', () => {
     // Productor: buscador accesible (flechas + Enter).
     const buscador = page.getByRole('combobox', { name: /^Productor/ });
     await buscador.fill('a');
-    const primera = page.getByRole('listbox').getByRole('option').first();
+    const primera = page.getByRole('listbox').getByRole('option').filter({ hasNotText: 'Registrar' }).first() /* un resultado, no «＋ Registrar…» (2.0.12) */;
     await expect(primera).toBeVisible();
     const nombre = (await primera.locator('span span').first().textContent())!.trim();
     await buscador.press('Enter');
@@ -124,7 +124,7 @@ test.describe('todo el stock y trazabilidad contra el backend real', () => {
     await page.getByRole('combobox', { name: /^Instalación/ }).selectOption({ label: 'Centro de acopio — Bodega Demo' }); // hay más de un centro de acopio
     const buscador = page.getByRole('combobox', { name: /^Productor/ });
     await buscador.fill('a');
-    const op = page.getByRole('listbox').getByRole('option').first();
+    const op = page.getByRole('listbox').getByRole('option').filter({ hasNotText: 'Registrar' }).first() /* un resultado, no «＋ Registrar…» (2.0.12) */;
     await expect(op).toBeVisible();
     const nombre = (await op.locator('span span').first().textContent())!.trim();
     await buscador.press('Enter');

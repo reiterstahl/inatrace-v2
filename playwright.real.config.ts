@@ -7,6 +7,9 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: 'e2e-real',
   workers: 1,
+  // Contra un backend real, con avisos que se aceptan en un manejador, 5 s se quedan cortos de vez en
+  // cuando (medido: el backend responde en <100 ms, pero la fila tarda de 0,7 a 4,6 s en irse).
+  expect: { timeout: 10_000 },
   reporter: 'list',
   use: { baseURL: process.env.INATRACE_URL ?? 'http://127.0.0.1:8390', trace: 'retain-on-failure', locale: 'es-ES' },
   projects: [{ name: 'real', use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] } } }],

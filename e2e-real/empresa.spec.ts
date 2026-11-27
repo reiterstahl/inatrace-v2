@@ -50,12 +50,18 @@ test('empresa: la ficha guarda sobre lo que ya tenía y los usuarios no quedan s
     expect(guardada.users.map((u: { id: number }) => u.id)).toEqual(original.users.map((u: { id: number }) => u.id));
     expect(guardada.allowBeycoIntegration).toBe(original.allowBeycoIntegration);
 
-    // Usuarios: la única persona con administración no puede perder el rol.
+    // Usuarios: la única persona con administración no puede perder el rol. Solo se prueba si de verdad
+    // es la única: con otras cuentas administradoras el cambio se aplicaría y dejaría la demo cambiada.
     await page.getByRole('link', { name: 'Usuarios' }).click();
     const yo = page.getByRole('listitem', { name: 'Admin INATrace' });
     await expect(yo).toContainText('admin@inatrace.local');
-    await page.getByRole('combobox', { name: 'Rol de Admin INATrace' }).selectOption({ label: 'Gerencia' });
-    await expect(page.getByText('No se puede: es la única persona con rol de administración.', { exact: false })).toBeVisible();
+    const admins = (original.users ?? []).filter((u: { companyRole?: string }) => u.companyRole === 'COMPANY_ADMIN').length;
+    if (admins === 1) {
+      await page.getByRole('combobox', { name: 'Rol de Admin INATrace' }).selectOption({ label: 'Gerencia' });
+      await expect(page.getByText('No se puede: es la única persona con rol de administración.', { exact: false })).toBeVisible();
+    } else {
+      test.info().annotations.push({ type: 'omitido', description: `la empresa tiene ${admins} cuentas administradoras: no se prueba el bloqueo de la última` });
+    }
     // La búsqueda va contra las cuentas de la instancia y no ofrece a quien ya está en la empresa.
     await page.getByRole('searchbox', { name: 'Buscar' }).fill('admin');
     await expect(page.getByText('No hay cuentas que coincidan (o ya están en la empresa).')).toBeVisible();

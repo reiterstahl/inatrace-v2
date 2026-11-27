@@ -30,7 +30,7 @@ test.describe('procesamiento contra el backend real', () => {
     await page.getByRole('combobox', { name: /^Instalación/ }).selectOption({ label: 'Centro de acopio — Bodega Demo' }); // hay más de un centro de acopio
     const buscador = page.getByRole('combobox', { name: /^Productor/ });
     await buscador.fill('a');
-    await expect(page.getByRole('listbox').getByRole('option').first()).toBeVisible();
+    await expect(page.getByRole('listbox').getByRole('option').filter({ hasNotText: 'Registrar' }).first() /* un resultado, no «＋ Registrar…» (2.0.12) */).toBeVisible();
     await buscador.press('Enter');
     await page.getByRole('combobox', { name: /^Semiproducto/ }).selectOption({ label: 'Café pergamino' });
     await page.getByRole('textbox', { name: /^Peso bruto/ }).fill(bruto);
@@ -98,7 +98,7 @@ test.describe('procesamiento contra el backend real', () => {
     await page.getByRole('combobox', { name: /^Instalación/ }).selectOption({ label: 'Centro de acopio — Bodega Demo' }); // hay más de un centro de acopio
     const buscador = page.getByRole('combobox', { name: /^Productor/ });
     await buscador.fill('a');
-    await expect(page.getByRole('listbox').getByRole('option').first()).toBeVisible();
+    await expect(page.getByRole('listbox').getByRole('option').filter({ hasNotText: 'Registrar' }).first() /* un resultado, no «＋ Registrar…» (2.0.12) */).toBeVisible();
     await buscador.press('Enter');
     await page.getByRole('combobox', { name: /^Semiproducto/ }).selectOption({ label: 'Café oro/verde' });
     await page.getByRole('textbox', { name: /^Peso bruto/ }).fill(bruto);
