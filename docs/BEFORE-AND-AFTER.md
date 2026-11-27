@@ -6,9 +6,10 @@ A comparison between the current INATrace interface (Angular) and INATrace v2. B
 **the same data**: the demo installation's, served by the same backend and the same proxy, with the same
 session. Desktop at 1280 × 800 and phone at 390 px wide. The screenshots show the Spanish interface.
 
-> The comparison is against INATrace **2.x**, whose interface runs on Angular 10, which is what installations
-> run today. The original project published **3.0.0-rc.2** (19.11.2026), which moves that interface to
-> Angular 22 and Node 26; these measurements have not been repeated against it yet.
+> The current interface is INATrace **3.0.0-rc.2** (Angular 22 and Node 26), in the version of the GIZ delivery
+> repository, which adds a few screens of its own to the original's. Measured on 28.11.2026. Against the
+> previous interface (INATrace 2.x, Angular 10) the difference was almost the same: −82% in total and −87% of
+> JavaScript.
 
 The screenshots and measurements are regenerated with [`scripts/comparacion.mjs`](../scripts/comparacion.mjs).
 
@@ -18,9 +19,9 @@ What a phone downloads to open a product's public page (the page a printed QR co
 
 | | Current interface | INATrace v2 | Difference |
 |---|---:|---:|---:|
-| Total transferred | 5,975 KB | 1,089 KB | **−82%** |
-| JavaScript | 5,114 KB | 686 KB | **−87%** |
-| Requests | 20 | 14 | −30% |
+| Total transferred | 5,909 KB | 1,129 KB | **−81%** |
+| JavaScript | 5,119 KB | 721 KB | **−86%** |
+| Requests | 25 | 14 | −44% |
 
 How it was measured: Chromium at 390 px, first visit (no cache), through the same proxy, with both interfaces
 served **uncompressed** (neither has compression enabled in the demo). In the current interface the cookie
@@ -31,7 +32,7 @@ reported: measured on the same machine, they say nothing about a real network.
 
 | | Current interface | INATrace v2 |
 |---|---|---|
-| Base | Angular 10 + Node 14 up to INATrace 2.x, out of support with no security updates. Since 3.0.0-rc.2 (19.11.2026), Angular 22 + Node 26 | React 19, Vite 8 and TypeScript 6, all currently supported |
+| Base | Angular 22 + Node 26 since 3.0.0-rc.2 (19.11.2026); up to 2.x, Angular 10 + Node 14, out of support with no security updates | React 19, Vite 8 and TypeScript 6, all currently supported |
 | API client | Generated, but out of date with the backend | Regenerated from the running backend's OpenAPI spec |
 | Maps | Mapbox (needs a token) | MapLibre, no token |
 
@@ -115,5 +116,5 @@ reported: measured on the same machine, they say nothing about a real network.
 
 - The public page looks similar, but v2 opens with shortcuts to the journey, fair prices, farmers and
   quality, and weighs less than a fifth.
-- In the current interface the farmers table turns into a list of fields and the buttons overflow the screen
-  width. v2 uses cards, and an automated test checks that no screen is wider than the phone.
+- In the current interface the farmers table turns into a list of fields, with the buttons stacked and labels
+  that break in the middle of a word. v2 uses cards, and an automated test checks that no screen is wider than the phone.

@@ -106,9 +106,8 @@ está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase
 ## Qué cambia respecto a la interfaz actual
 
 > 📸 **[Antes y después](docs/ANTES-Y-DESPUES.md):** las mismas pantallas, con los mismos datos, en la interfaz
-> actual y en la v2. En el celular, la vitrina pública baja **un 82 % menos** (1 089 KB contra 5 975 KB) y
-> **un 87 % menos de JavaScript**. Medido contra INATrace 2.x (Angular 10); el original pasó a Angular 22 en la
-> 3.0.0-rc.2 y la comparación todavía no se repitió contra esa versión.
+> actual y en la v2. En el celular, la vitrina pública baja **un 81 % menos** (1 129 KB contra 5 909 KB) y
+> **un 86 % menos de JavaScript**, medido contra la interfaz de INATrace 3.0.0-rc.2 (Angular 22).
 
 | | Interfaz actual (v1) | INATrace v2 |
 |---|---|---|

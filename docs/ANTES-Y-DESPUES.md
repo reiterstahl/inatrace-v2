@@ -6,9 +6,10 @@ Una comparación entre la interfaz actual de INATrace (Angular) y INATrace v2. L
 muestran **los mismos datos**: los de la instalación de demostración, servidos por el mismo backend y el
 mismo proxy, con la misma sesión. Escritorio a 1280 × 800 y celular a 390 px de ancho.
 
-> La comparación es contra INATrace **2.x**, con la interfaz en Angular 10, que es la que corre hoy en las
-> instalaciones. El proyecto original publicó la **3.0.0-rc.2** (19.11.2026), que lleva esa interfaz a Angular 22
-> y Node 26; estas mediciones todavía no se repitieron contra ella.
+> La interfaz actual es la de INATrace **3.0.0-rc.2** (Angular 22 y Node 26), en la versión del repositorio de
+> entrega de la GIZ, que suma algunas pantallas propias a la del original. Medido el 28.11.2026. Contra la
+> interfaz anterior (INATrace 2.x, Angular 10) la diferencia era casi la misma: −82 % en total y −87 % de
+> JavaScript.
 
 Las capturas y las mediciones se regeneran con [`scripts/comparacion.mjs`](../scripts/comparacion.mjs).
 
@@ -18,9 +19,9 @@ Lo que baja un celular para abrir la vitrina de un producto (la página que abre
 
 | | Interfaz actual | INATrace v2 | Diferencia |
 |---|---:|---:|---:|
-| Total transferido | 5 975 KB | 1 089 KB | **−82 %** |
-| JavaScript | 5 114 KB | 686 KB | **−87 %** |
-| Pedidos al servidor | 20 | 14 | −30 % |
+| Total transferido | 5 909 KB | 1 129 KB | **−81 %** |
+| JavaScript | 5 119 KB | 721 KB | **−86 %** |
+| Pedidos al servidor | 25 | 14 | −44 % |
 
 Cómo se midió: navegador Chromium a 390 px, primera visita (sin caché), por el mismo proxy y con las dos
 interfaces servidas **sin compresión** (ninguna de las dos la tiene activada en la demo). En la interfaz actual,
@@ -31,7 +32,7 @@ usa. Los tiempos de carga no se informan: medidos en la misma máquina no dicen 
 
 | | Interfaz actual | INATrace v2 |
 |---|---|---|
-| Base | Angular 10 + Node 14 hasta INATrace 2.x, sin soporte ni parches de seguridad. Desde la 3.0.0-rc.2 (19.11.2026), Angular 22 + Node 26 | React 19, Vite 8 y TypeScript 6, con soporte vigente |
+| Base | Angular 22 + Node 26 desde la 3.0.0-rc.2 (19.11.2026); hasta la 2.x, Angular 10 + Node 14, sin soporte ni parches de seguridad | React 19, Vite 8 y TypeScript 6, con soporte vigente |
 | Cliente de la API | Generado, pero desfasado del backend | Se regenera desde el OpenAPI del backend en uso |
 | Mapas | Mapbox (necesita token) | MapLibre, sin token |
 
@@ -115,6 +116,6 @@ usa. Los tiempos de carga no se informan: medidos en la misma máquina no dicen 
 
 - La vitrina se ve parecida, pero la v2 abre con accesos directos a recorrido, precios justos, productores
   y calidad, y pesa menos de una quinta parte.
-- En la interfaz actual, la tabla de productores se convierte en una lista de campos y los botones se salen
-  del ancho de la pantalla. La v2 usa tarjetas, y una prueba automática verifica que ninguna pantalla quede
+- En la interfaz actual, la tabla de productores se convierte en una lista de campos, con los botones
+  apilados y etiquetas que se cortan a mitad de palabra («Ciudad/Pueblo/Ald ea»). La v2 usa tarjetas, y una prueba automática verifica que ninguna pantalla quede
   más ancha que el celular.

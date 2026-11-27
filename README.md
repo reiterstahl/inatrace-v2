@@ -108,9 +108,8 @@ in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
 ## What changes from the current interface
 
 > 📸 **[Before and after](docs/BEFORE-AND-AFTER.md):** the same screens, with the same data, in the current
-> interface and in v2. On a phone, the public product page downloads **82% less** (1,089 KB vs 5,975 KB) and
-> **87% less JavaScript**. Measured against INATrace 2.x (Angular 10); the original moved to Angular 22 in
-> 3.0.0-rc.2 and the comparison has not been repeated against that version yet.
+> interface and in v2. On a phone, the public product page downloads **81% less** (1,129 KB vs 5,909 KB) and
+> **86% less JavaScript**, measured against the INATrace 3.0.0-rc.2 interface (Angular 22).
 
 | | Current interface (v1) | INATrace v2 |
 |---|---|---|
