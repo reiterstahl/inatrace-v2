@@ -2080,7 +2080,7 @@
     "tags": [
      "company-controller"
     ],
-    "summary": "Upload .xls or .xlsx spreadsheet of farmers to import into DB",
+    "summary": "Import farmers from an XLSX spreadsheet document",
     "operationId": "importFarmersSpreadsheet",
     "parameters": [
      {
@@ -2117,6 +2117,17 @@
         "ES"
        ]
       }
+     },
+     {
+      "name": "koboSelections",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
      }
     ],
     "responses": {
@@ -2126,6 +2137,160 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/ApiUserCustomerImportResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/company/userCustomers/import/farmers/{companyId}/{documentId}/create-separate": {
+   "post": {
+    "tags": [
+     "company-controller"
+    ],
+    "summary": "Create a separate farmer from an imported duplicate",
+    "operationId": "createSeparateImportedFarmer",
+    "parameters": [
+     {
+      "name": "companyId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64"
+      }
+     },
+     {
+      "name": "documentId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64"
+      }
+     },
+     {
+      "name": "language",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "EN",
+       "enum": [
+        "EN",
+        "DE",
+        "RW",
+        "ES"
+       ]
+      }
+     },
+     {
+      "name": "koboSelections",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApiUserCustomer"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiDefaultResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/company/userCustomers/import/farmers/{companyId}/{documentId}/confirm-plots": {
+   "post": {
+    "tags": [
+     "company-controller"
+    ],
+    "summary": "Confirm imported plots for an existing farmer",
+    "operationId": "confirmImportedFarmerPlots",
+    "parameters": [
+     {
+      "name": "companyId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64"
+      }
+     },
+     {
+      "name": "documentId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64"
+      }
+     },
+     {
+      "name": "language",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "EN",
+       "enum": [
+        "EN",
+        "DE",
+        "RW",
+        "ES"
+       ]
+      }
+     },
+     {
+      "name": "koboSelections",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApiUserCustomer"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiDefaultResponse"
         }
        }
       }
@@ -12665,7 +12830,8 @@
       "maxLength": 255,
       "minLength": 0,
       "type": "string",
-      "description": "email"
+      "description": "email",
+      "format": "email"
      },
      "phone": {
       "maxLength": 20,
@@ -13226,10 +13392,10 @@
        "$ref": "#/components/schemas/ApiSemiProductTranslation"
       }
      },
-     "sku": {
+     "buyable": {
       "type": "boolean"
      },
-     "buyable": {
+     "sku": {
       "type": "boolean"
      },
      "skuendCustomer": {
@@ -14123,7 +14289,8 @@
       "maxLength": 255,
       "minLength": 0,
       "type": "string",
-      "description": "email"
+      "description": "email",
+      "format": "email"
      },
      "phone": {
       "maxLength": 20,
@@ -14463,7 +14630,8 @@
       "maxLength": 255,
       "minLength": 0,
       "type": "string",
-      "description": "email"
+      "description": "email",
+      "format": "email"
      },
      "phone": {
       "maxLength": 20,
@@ -14939,10 +15107,10 @@
       "type": "number",
       "description": "Maximum output weight when repacked outputs"
      },
-     "sku": {
+     "buyable": {
       "type": "boolean"
      },
-     "buyable": {
+     "sku": {
       "type": "boolean"
      },
      "skuendCustomer": {
@@ -15318,10 +15486,10 @@
       "type": "string",
       "description": "The ID from which this repacked stock order was created; This ID is generated and provided by the client; Only applicable for repacked stock orders"
      },
-     "purchaseOrder": {
+     "available": {
       "type": "boolean"
      },
-     "available": {
+     "purchaseOrder": {
       "type": "boolean"
      },
      "openOrder": {
@@ -15794,7 +15962,8 @@
       "maxLength": 255,
       "minLength": 0,
       "type": "string",
-      "description": "Email (username)."
+      "description": "Email (username).",
+      "format": "email"
      },
      "password": {
       "maxLength": 100,
@@ -16185,7 +16354,8 @@
       "enum": [
        "INCORRECT_TYPE",
        "REQUIRED",
-       "INVALID_VALUE"
+       "INVALID_VALUE",
+       "INVALID_GEODATA"
       ]
      }
     }
@@ -16201,6 +16371,15 @@
       "type": "array",
       "items": {
        "$ref": "#/components/schemas/ApiUserCustomer"
+      }
+     },
+     "unresolvedKoboSheets": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
       }
      },
      "validationErrors": {
@@ -19089,7 +19268,8 @@
       "maxLength": 255,
       "minLength": 0,
       "type": "string",
-      "description": "email"
+      "description": "email",
+      "format": "email"
      },
      "phone": {
       "maxLength": 20,
@@ -19457,7 +19637,8 @@
       "maxLength": 255,
       "minLength": 0,
       "type": "string",
-      "description": "email"
+      "description": "email",
+      "format": "email"
      },
      "phone": {
       "maxLength": 20,

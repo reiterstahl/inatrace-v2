@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Map as MapaGL, NavigationControl, type GeoJSONSource } from 'maplibre-gl';
-import { TerraDraw, TerraDrawPolygonMode, TerraDrawSelectMode, type GeoJSONStoreFeatures } from 'terra-draw';
+import { TerraDraw, TerraDrawPolygonMode, TerraDrawSelectMode, type GeoJSONStoreFeatures, TerraDrawModeUndoRedo } from 'terra-draw';
 import { TerraDrawMapLibreGLAdapter } from 'terra-draw-maplibre-gl-adapter';
 import { useTranslation } from 'react-i18next';
 import type { ApiMapLayer } from '@/api/gen/types.gen';
@@ -40,6 +40,8 @@ export default function EditorParcela({
   const [area, setArea] = useState(() => superficieM2(coordenadas));
   // Con zoom de país, un toque abarca kilómetros: se pide acercarse antes de dibujar.
   const [lejos, setLejos] = useState(false);
+  // Mientras se dibuja se puede deshacer el último punto (también el primero), como en la 3.0 del original.
+  const [puedeDeshacer, setPuedeDeshacer] = useState(false);
   const avisar = useRef(alCambiar);
   avisar.current = alCambiar;
   const inicial = useRef(coordenadas);
@@ -75,6 +77,7 @@ export default function EditorParcela({
 
       const td = new TerraDraw({
         adapter: new TerraDrawMapLibreGLAdapter({ map: m }),
+        undoRedo: { modeLevel: new TerraDrawModeUndoRedo() },
         modes: [
           new TerraDrawPolygonMode({ styles: { fillColor: color, outlineColor: color, fillOpacity: 0.25, outlineWidth: 2 } }),
           new TerraDrawSelectMode({
@@ -98,7 +101,9 @@ export default function EditorParcela({
         td.setMode('select');
         td.selectFeature(id);
         setModo('editar');
+        setPuedeDeshacer(false);
       });
+      td.on('history', () => setPuedeDeshacer(td.getMode() === 'polygon' && td.canUndo()));
       td.on('change', (_ids, tipo) => {
         if (tipo === 'update' && td.getMode() === 'select') avisar.current(leer());
       });
@@ -132,6 +137,13 @@ export default function EditorParcela({
     src?.setData({ type: 'FeatureCollection', features: otras.filter((o) => o.length >= 3).map((o) => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [cerrar(o)] } })) });
   }, [mapa, otras]);
 
+  function deshacer() {
+    const td = dibujo.current;
+    if (!td || !td.canUndo()) return;
+    td.undo();
+    setPuedeDeshacer(td.canUndo());
+  }
+
   function redibujar() {
     const td = dibujo.current;
     if (!td) return;
@@ -139,6 +151,7 @@ export default function EditorParcela({
     td.setMode('polygon');
     setModo('dibujar');
     setArea(0);
+    setPuedeDeshacer(false);
     avisar.current([]);
   }
 
@@ -161,9 +174,16 @@ export default function EditorParcela({
             ? t('productores.parcela.superficie_dibujada', { ha: hectareas.toLocaleString(i18n.language, { maximumFractionDigits: 2 }) })
             : t('productores.parcela.sin_poligono')}
         </span>
-        <Boton variante="secundario" chico onClick={redibujar}>
-          <Icono nombre="editar" className="size-4" /> {t('productores.parcela.redibujar')}
-        </Boton>
+        <div className="flex flex-wrap gap-2">
+          {modo === 'dibujar' && (
+            <Boton variante="secundario" chico onClick={deshacer} disabled={!puedeDeshacer}>
+              <Icono nombre="volver" className="size-4" /> {t('productores.parcela.deshacer_punto')}
+            </Boton>
+          )}
+          <Boton variante="secundario" chico onClick={redibujar}>
+            <Icono nombre="editar" className="size-4" /> {t('productores.parcela.redibujar')}
+          </Boton>
+        </div>
       </div>
     </div>
   );

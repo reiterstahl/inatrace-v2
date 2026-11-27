@@ -426,7 +426,8 @@
       "subir_con_cambios": "Hay cambios sin guardar en la ficha que se van a perder al subir el archivo. ¿Seguir?",
       "geojson_subido": "Parcelas importadas desde el archivo.",
       "difiere": "La superficie declarada ({{declarada}} ha) difiere bastante de la dibujada ({{dibujada}} ha). Revisa cuál es la correcta.",
-      "acercate": "Acércate a la parcela con el zoom antes de dibujar."
+      "acercate": "Acércate a la parcela con el zoom antes de dibujar.",
+      "deshacer_punto": "Deshacer el último punto"
     },
     "ficha": {
       "id": "ID {{id}}",
@@ -462,15 +463,30 @@
       "errores": {
         "REQUIRED": "Falta un dato obligatorio",
         "INCORRECT_TYPE": "Tipo de dato incorrecto",
-        "INVALID_VALUE": "Valor no válido"
+        "INVALID_VALUE": "Valor no válido",
+        "INVALID_GEODATA": "Geodatos no válidos"
       },
       "duplicados": "Posibles duplicados",
-      "duplicados_texto": "Ya existe un productor con el mismo nombre, apellido y aldea. Acepta los que sí son personas distintas.",
-      "aceptar": "Importar igual",
-      "rechazar": "Descartar",
-      "aceptado": "Importado",
-      "rechazado": "Descartado",
-      "archivo_invalido": "El archivo no es una planilla de Excel válida. Revísalo (o descarga la plantilla de nuevo) y vuelve a intentarlo."
+      "duplicados_texto": "Ya existe un productor con el mismo identificador, o con el mismo nombre, apellido y ciudad. Decide qué hacer con cada uno: agregarle las parcelas de la planilla, crearlo como otra persona u omitirlo.",
+      "archivo_invalido": "El archivo no es una planilla de Excel válida. Revísalo (o descarga la plantilla de nuevo) y vuelve a intentarlo.",
+      "agregar_parcelas": "Agregar sus parcelas",
+      "crear_aparte": "Crear aparte",
+      "omitir": "Omitir",
+      "decidido": {
+        "agregar": "Parcelas agregadas",
+        "aparte": "Creado aparte",
+        "omitido": "Omitido"
+      },
+      "ciudad": "Ciudad: {{ciudad}}",
+      "sin_ciudad": "Sin ciudad",
+      "parcelas_one": "{{count}} parcela en la planilla",
+      "parcelas_other": "{{count}} parcelas en la planilla",
+      "sin_parcelas": "Sin parcelas en la planilla",
+      "kobo_titulo": "Elige la columna de las parcelas",
+      "kobo_texto": "Es una exportación de KoboToolbox y en estas hojas no se reconoció la columna con la geometría de las parcelas. Elige cuál es en cada una, o indica que no trae parcelas.",
+      "kobo_hoja": "Hoja «{{hoja}}»",
+      "kobo_sin_parcelas": "Esta hoja no trae parcelas",
+      "kobo_continuar": "Continuar la importación"
     },
     "tarjeta": {
       "titulo": "Tarjeta del productor",

@@ -92,6 +92,18 @@ test.describe('productores contra el backend real', () => {
     await expect(page.getByText('Toca el mapa para marcar cada vértice')).toBeVisible();
     // Terra Draw sigue al puntero: se mueve antes de cada toque, como una persona.
     const pt = (fx: number, fy: number) => ({ x: caja.x + caja.width * fx, y: caja.y + caja.height * fy });
+    // Deshacer: se marcan dos puntos y se deshacen los dos, incluido el primero.
+    const deshacer = page.getByRole('button', { name: 'Deshacer el último punto' });
+    await expect(deshacer).toBeDisabled();
+    for (const p of [pt(0.3, 0.3), pt(0.5, 0.3)]) {
+      await page.mouse.move(p.x, p.y, { steps: 5 });
+      await page.mouse.click(p.x, p.y);
+      await page.waitForTimeout(250);
+    }
+    await expect(deshacer).toBeEnabled();
+    await deshacer.click();
+    await deshacer.click();
+    await expect(deshacer).toBeDisabled();
     for (const p of [pt(0.4, 0.4), pt(0.6, 0.4), pt(0.6, 0.6), pt(0.4, 0.6), pt(0.4, 0.4)]) {
       await page.mouse.move(p.x, p.y, { steps: 5 });
       await page.mouse.click(p.x, p.y);

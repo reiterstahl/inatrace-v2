@@ -66,7 +66,7 @@ interfaz actual y cada enlace viejo (incluidos los QR ya impresos) lleva a su eq
 
 Empezó como iniciativa propia de Rolando QR. El plan completo
 está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase, en
-[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.12**.
+[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.13**.
 
 ## Vistas previas
 

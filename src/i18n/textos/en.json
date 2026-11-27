@@ -426,7 +426,8 @@
       "subir_con_cambios": "There are unsaved changes in the profile that will be lost when uploading the file. Continue?",
       "geojson_subido": "Plots imported from the file.",
       "difiere": "The declared area ({{declarada}} ha) differs considerably from the drawn one ({{dibujada}} ha). Check which is correct.",
-      "acercate": "Zoom in to the plot before drawing."
+      "acercate": "Zoom in to the plot before drawing.",
+      "deshacer_punto": "Undo the last point"
     },
     "ficha": {
       "id": "ID {{id}}",
@@ -462,15 +463,30 @@
       "errores": {
         "REQUIRED": "Missing required value",
         "INCORRECT_TYPE": "Wrong data type",
-        "INVALID_VALUE": "Invalid value"
+        "INVALID_VALUE": "Invalid value",
+        "INVALID_GEODATA": "Invalid geodata"
       },
       "duplicados": "Possible duplicates",
-      "duplicados_texto": "A farmer with the same first name, last name and village already exists. Accept the ones that are different people.",
-      "aceptar": "Import anyway",
-      "rechazar": "Discard",
-      "aceptado": "Imported",
-      "rechazado": "Discarded",
-      "archivo_invalido": "The file is not a valid Excel spreadsheet. Check it (or download the template again) and try again."
+      "duplicados_texto": "A farmer with the same identifier, or with the same name, surname and city, already exists. Decide what to do with each one: add the spreadsheet's plots to it, create it as a different person, or skip it.",
+      "archivo_invalido": "The file is not a valid Excel spreadsheet. Check it (or download the template again) and try again.",
+      "agregar_parcelas": "Add their plots",
+      "crear_aparte": "Create separately",
+      "omitir": "Skip",
+      "decidido": {
+        "agregar": "Plots added",
+        "aparte": "Created separately",
+        "omitido": "Skipped"
+      },
+      "ciudad": "City: {{ciudad}}",
+      "sin_ciudad": "No city",
+      "parcelas_one": "{{count}} plot in the spreadsheet",
+      "parcelas_other": "{{count}} plots in the spreadsheet",
+      "sin_parcelas": "No plots in the spreadsheet",
+      "kobo_titulo": "Choose the plots column",
+      "kobo_texto": "This is a KoboToolbox export, and in these sheets the column with the plot geometry was not recognized. Choose it in each one, or mark that it has no plots.",
+      "kobo_hoja": "Sheet “{{hoja}}”",
+      "kobo_sin_parcelas": "This sheet has no plots",
+      "kobo_continuar": "Continue the import"
     },
     "tarjeta": {
       "titulo": "Farmer card",

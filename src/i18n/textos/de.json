@@ -110,5 +110,34 @@
     },
     "salir": "Was Sie in diesem Fenster eingegeben haben, ist noch nicht gespeichert. Trotzdem schließen?",
     "cerrar": "Schließen ohne anzulegen"
+  },
+  "productores": {
+    "importacion": {
+      "duplicados_texto": "Es gibt bereits einen Produzenten mit derselben Kennung oder mit demselben Vor-, Nachnamen und Ort. Entscheiden Sie für jeden: die Parzellen der Tabelle hinzufügen, ihn als andere Person anlegen oder überspringen.",
+      "agregar_parcelas": "Parzellen hinzufügen",
+      "crear_aparte": "Separat anlegen",
+      "omitir": "Überspringen",
+      "decidido": {
+        "agregar": "Parzellen hinzugefügt",
+        "aparte": "Separat angelegt",
+        "omitido": "Übersprungen"
+      },
+      "ciudad": "Ort: {{ciudad}}",
+      "sin_ciudad": "Kein Ort",
+      "parcelas_one": "{{count}} Parzelle in der Tabelle",
+      "parcelas_other": "{{count}} Parzellen in der Tabelle",
+      "sin_parcelas": "Keine Parzellen in der Tabelle",
+      "kobo_titulo": "Spalte der Parzellen wählen",
+      "kobo_texto": "Dies ist ein KoboToolbox-Export, und in diesen Tabellenblättern wurde die Spalte mit der Parzellengeometrie nicht erkannt. Wählen Sie sie jeweils aus oder geben Sie an, dass das Blatt keine Parzellen enthält.",
+      "kobo_hoja": "Blatt „{{hoja}}“",
+      "kobo_sin_parcelas": "Dieses Blatt enthält keine Parzellen",
+      "kobo_continuar": "Import fortsetzen",
+      "errores": {
+        "INVALID_GEODATA": "Ungültige Geodaten"
+      }
+    },
+    "parcela": {
+      "deshacer_punto": "Letzten Punkt rückgängig machen"
+    }
   }
 }

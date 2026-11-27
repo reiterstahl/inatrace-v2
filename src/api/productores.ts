@@ -1,5 +1,7 @@
 import { keepPreviousData, queryOptions, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+  confirmImportedFarmerPlots,
+  createSeparateImportedFarmer,
   addUserCustomer,
   deleteUserCustomer,
   exportFarmerDataByCompany,
@@ -193,15 +195,32 @@ export async function subirDocumento(archivo: File) {
   return desenvolver(uploadDocument({ body: { file: archivo } }));
 }
 
-export async function importarPlanilla(empresa: number, archivo: File) {
-  const doc = await subirDocumento(archivo);
-  const r = await importFarmersSpreadsheet({ path: { companyId: empresa, documentId: doc.id! } });
-  if (!r.response?.ok || !r.data) {
-    // Se conserva el motivo del backend (por ejemplo, 400 INVALID_REQUEST si el archivo no es una planilla).
-    const cuerpo = r.error as { status?: string; errorMessage?: string } | undefined;
-    throw new ErrorApi(cuerpo?.errorMessage || 'No se pudo importar la planilla.', cuerpo?.status ?? 'ERROR', r.response?.status ?? 0);
-  }
-  return r.data;
+function errorDeImportacion(r: { error?: unknown; response?: Response }, porDefecto: string) {
+  // Se conserva el motivo del backend (por ejemplo, 400 INVALID_REQUEST si el archivo no es una planilla).
+  const cuerpo = r.error as { status?: string; errorMessage?: string } | undefined;
+  return new ErrorApi(cuerpo?.errorMessage || porDefecto, cuerpo?.status ?? 'ERROR', r.response?.status ?? 0);
+}
+
+/**
+ * Importa una planilla de productores (plantilla o exportación de KoboToolbox). La primera vez se
+ * sube el archivo; para reintentar con las hojas de Kobo elegidas se pasa el documento ya subido.
+ * `kobo`: elecciones «índiceDeHoja:columna» (columna -1 = esa hoja no trae parcelas).
+ */
+export async function importarPlanilla(empresa: number, origen: { archivo: File } | { documento: number }, kobo: string[] = []) {
+  const documento = 'documento' in origen ? origen.documento : (await subirDocumento(origen.archivo)).id!;
+  const r = await importFarmersSpreadsheet({ path: { companyId: empresa, documentId: documento }, query: kobo.length ? { koboSelections: kobo } : undefined });
+  if (!r.response?.ok || !r.data) throw errorDeImportacion(r, 'No se pudo importar la planilla.');
+  return { documento, resultado: r.data };
+}
+
+/**
+ * Decisión sobre un productor de la planilla que ya existía: «agregar» suma sus parcelas al existente;
+ * «aparte» lo crea como productor nuevo. El backend vuelve a leer la planilla e identifica la fila.
+ */
+export async function decidirDuplicado(empresa: number, documento: number, productor: ApiUserCustomer, decision: 'agregar' | 'aparte', kobo: string[] = []) {
+  const opciones = { path: { companyId: empresa, documentId: documento }, body: productor, query: kobo.length ? { koboSelections: kobo } : undefined };
+  const r = decision === 'agregar' ? await confirmImportedFarmerPlots(opciones) : await createSeparateImportedFarmer(opciones);
+  if (!r.response?.ok) throw errorDeImportacion(r, 'No se pudo aplicar la decisión.');
 }
 
 export async function subirGeoDatos(productor: number, archivo: File) {

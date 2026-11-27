@@ -923,8 +923,8 @@ export type ApiSemiProduct = {
     description?: string;
     measurementUnitType?: ApiMeasureUnitType;
     translations?: Array<ApiSemiProductTranslation>;
-    sku?: boolean;
     buyable?: boolean;
+    sku?: boolean;
     skuendCustomer?: boolean;
 };
 
@@ -2082,8 +2082,8 @@ export type ApiProcessingActionOutputSemiProduct = {
      * Maximum output weight when repacked outputs
      */
     maxOutputWeight?: number;
-    sku?: boolean;
     buyable?: boolean;
+    sku?: boolean;
     skuendCustomer?: boolean;
 };
 
@@ -2356,8 +2356,8 @@ export type ApiStockOrder = {
      * The ID from which this repacked stock order was created; This ID is generated and provided by the client; Only applicable for repacked stock orders
      */
     repackedOriginStockOrderId?: string;
-    purchaseOrder?: boolean;
     available?: boolean;
+    purchaseOrder?: boolean;
     openOrder?: boolean;
 };
 
@@ -2891,12 +2891,15 @@ export type ApiResponseApiPlot = {
 
 export type ApiUserCustomerImportColumnValidationError = {
     cellAddress?: string;
-    errorType?: 'INCORRECT_TYPE' | 'REQUIRED' | 'INVALID_VALUE';
+    errorType?: 'INCORRECT_TYPE' | 'REQUIRED' | 'INVALID_VALUE' | 'INVALID_GEODATA';
 };
 
 export type ApiUserCustomerImportResponse = {
     successful?: number;
     duplicates?: Array<ApiUserCustomer>;
+    unresolvedKoboSheets?: {
+        [key: string]: Array<string>;
+    };
     validationErrors?: Array<ApiUserCustomerImportRowValidationError>;
 };
 
@@ -7094,7 +7097,9 @@ export type ImportFarmersSpreadsheetData = {
          */
         documentId: number;
     };
-    query?: never;
+    query?: {
+        koboSelections?: Array<string>;
+    };
     url: '/api/company/userCustomers/import/farmers/{companyId}/{documentId}';
 };
 
@@ -7106,6 +7111,54 @@ export type ImportFarmersSpreadsheetResponses = {
 };
 
 export type ImportFarmersSpreadsheetResponse = ImportFarmersSpreadsheetResponses[keyof ImportFarmersSpreadsheetResponses];
+
+export type CreateSeparateImportedFarmerData = {
+    body: ApiUserCustomer;
+    headers?: {
+        language?: 'EN' | 'DE' | 'RW' | 'ES';
+    };
+    path: {
+        companyId: number;
+        documentId: number;
+    };
+    query?: {
+        koboSelections?: Array<string>;
+    };
+    url: '/api/company/userCustomers/import/farmers/{companyId}/{documentId}/create-separate';
+};
+
+export type CreateSeparateImportedFarmerResponses = {
+    /**
+     * OK
+     */
+    200: ApiDefaultResponse;
+};
+
+export type CreateSeparateImportedFarmerResponse = CreateSeparateImportedFarmerResponses[keyof CreateSeparateImportedFarmerResponses];
+
+export type ConfirmImportedFarmerPlotsData = {
+    body: ApiUserCustomer;
+    headers?: {
+        language?: 'EN' | 'DE' | 'RW' | 'ES';
+    };
+    path: {
+        companyId: number;
+        documentId: number;
+    };
+    query?: {
+        koboSelections?: Array<string>;
+    };
+    url: '/api/company/userCustomers/import/farmers/{companyId}/{documentId}/confirm-plots';
+};
+
+export type ConfirmImportedFarmerPlotsResponses = {
+    /**
+     * OK
+     */
+    200: ApiDefaultResponse;
+};
+
+export type ConfirmImportedFarmerPlotsResponse = ConfirmImportedFarmerPlotsResponses[keyof ConfirmImportedFarmerPlotsResponses];
 
 export type AddUserCustomerData = {
     body: ApiUserCustomer;

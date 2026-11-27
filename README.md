@@ -67,7 +67,7 @@ v2 equivalent.
 
 It began as an independent initiative by Rolando QR. The full plan is
 in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
-[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.12**.
+[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.13**.
 
 ## Previews
 

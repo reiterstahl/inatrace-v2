@@ -23,6 +23,17 @@ let usuario: ApiUserGet = { id: 7, email: 'demo@inatrace.local', name: 'Ana', su
 // Productores: se guardan en sessionStorage para que sobrevivan a una recarga (como un backend).
 const CLAVE_PRODUCTORES = 'simulado.productores';
 // Productores y recolectores (acopiadores) en la misma lista, como en el backend; se separan por tipo.
+const nombresDocumento = new Map<number, string>();
+/** Dos filas de la planilla que coinciden con productores ya cargados: una trae parcelas y otra no. */
+function duplicadosDeImportacion(): ApiUserCustomer[] {
+  const conParcelas = leerProductores().find((x) => x.name === 'Rosa');
+  const sinParcelas = leerProductores().find((x) => x.name === 'Pedro');
+  const poligono = [{ latitude: 15.06, longitude: -91.5 }, { latitude: 15.061, longitude: -91.5 }, { latitude: 15.061, longitude: -91.499 }];
+  return [
+    { ...conParcelas, id: undefined, location: { ...conParcelas?.location, address: { ...conParcelas?.location?.address, city: 'Quetzaltenango' } }, plots: [{ plotName: 'La Ladera', coordinates: poligono }] },
+    { ...sinParcelas, id: undefined, plots: [] },
+  ] as ApiUserCustomer[];
+}
 const leerProductores = (): ApiUserCustomer[] => JSON.parse(sessionStorage.getItem(CLAVE_PRODUCTORES) ?? 'null') ?? [...productoresIniciales, ...acopiadores];
 const deTipo = (p: ApiUserCustomer, tipo: string) => (p.type ?? 'FARMER') === tipo;
 const guardarProductores = (l: ApiUserCustomer[]) => sessionStorage.setItem(CLAVE_PRODUCTORES, JSON.stringify(l));
@@ -1017,7 +1028,38 @@ export const manejadores = [
   http.post('/api/common/document', async ({ request }) => {
     const archivo = (await request.formData()).get('file');
     const nombre = archivo instanceof File ? archivo.name : 'documento.pdf';
-    return ok({ id: siguienteId++, storageKey: 'doc-' + siguienteId, name: nombre, contentType: archivo instanceof File ? archivo.type : 'application/pdf', size: 1024 });
+    const id = siguienteId++;
+    nombresDocumento.set(id, nombre);
+    return ok({ id, storageKey: 'doc-' + siguienteId, name: nombre, contentType: archivo instanceof File ? archivo.type : 'application/pdf', size: 1024 });
+  }),
+
+  // ---------- Importación de productores (como la 3.0.0-rc.2) ----------
+  // Según el nombre del archivo: «kobo…» pide elegir la columna de una hoja de parcelas; «errores…»
+  // devuelve un error de geodatos; cualquier otro importa uno nuevo y trae dos ya existentes.
+  http.post('/api/company/userCustomers/import/farmers/:companyId/:documentId', ({ request, params }) => {
+    if (!conSesion()) return sinSesion();
+    const nombre = nombresDocumento.get(Number(params.documentId)) ?? '';
+    const kobo = new URL(request.url).searchParams.getAll('koboSelections');
+    if (/kobo/i.test(nombre) && !kobo.length) {
+      return HttpResponse.json({ unresolvedKoboSheets: { '2:parcelas': ['_index', '_parent_index', 'Polígono de la parcela', 'Nombre de la parcela'] }, validationErrors: [] });
+    }
+    if (/errores/i.test(nombre)) {
+      return HttpResponse.json({ successful: 0, duplicates: [], validationErrors: [{ rowIndex: 7, columnValidationErrors: [{ cellAddress: 'AH7', errorType: 'INVALID_GEODATA' }] }] });
+    }
+    return HttpResponse.json({ successful: 1, validationErrors: [], duplicates: duplicadosDeImportacion() });
+  }),
+  http.post('/api/company/userCustomers/import/farmers/:companyId/:documentId/confirm-plots', async ({ request }) => {
+    if (!conSesion()) return sinSesion();
+    const elegido = (await request.json()) as ApiUserCustomer;
+    guardarProductores(leerProductores().map((x) => (x.name === elegido.name && x.surname === elegido.surname
+      ? { ...x, plots: [...(x.plots ?? []), ...(elegido.plots ?? []).map((pl) => ({ ...pl, id: siguienteId++ }))] } : x)));
+    return ok();
+  }),
+  http.post('/api/company/userCustomers/import/farmers/:companyId/:documentId/create-separate', async ({ request }) => {
+    if (!conSesion()) return sinSesion();
+    const elegido = (await request.json()) as ApiUserCustomer;
+    guardarProductores([...leerProductores(), { ...elegido, id: siguienteId++, type: 'FARMER' }]);
+    return ok();
   }),
 
   // ---------- Stock: órdenes entre empresas ----------
