@@ -6,6 +6,10 @@ A comparison between the current INATrace interface (Angular) and INATrace v2. B
 **the same data**: the demo installation's, served by the same backend and the same proxy, with the same
 session. Desktop at 1280 × 800 and phone at 390 px wide. The screenshots show the Spanish interface.
 
+> The comparison is against INATrace **2.x**, whose interface runs on Angular 10, which is what installations
+> run today. The original project published **3.0.0-rc.2** (19.11.2026), which moves that interface to
+> Angular 22 and Node 26; these measurements have not been repeated against it yet.
+
 The screenshots and measurements are regenerated with [`scripts/comparacion.mjs`](../scripts/comparacion.mjs).
 
 ## In numbers: the public product page on a phone
@@ -27,7 +31,7 @@ reported: measured on the same machine, they say nothing about a real network.
 
 | | Current interface | INATrace v2 |
 |---|---|---|
-| Base | Angular 10 + Node 14, out of support with no security updates | React 19, Vite 8 and TypeScript 6, all currently supported |
+| Base | Angular 10 + Node 14 up to INATrace 2.x, out of support with no security updates. Since 3.0.0-rc.2 (19.11.2026), Angular 22 + Node 26 | React 19, Vite 8 and TypeScript 6, all currently supported |
 | API client | Generated, but out of date with the backend | Regenerated from the running backend's OpenAPI spec |
 | Maps | Mapbox (needs a token) | MapLibre, no token |
 

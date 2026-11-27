@@ -2,9 +2,9 @@
 
 [English](PLAN.md) · **Español**
 
-> Iniciativa propia de Rolando QR. **No es parte de los contratos con la GIZ**:
-> no se trabaja con días de esos contratos ni vive en el repo de entrega (`dapdevs/inatrace-enhanced`).
-> Es una iniciativa independiente, en tiempo propio, que se ofrece abierta a quienes usan INATrace.
+> Empezó como iniciativa propia de Rolando QR, en tiempo propio y fuera de los contratos con la GIZ.
+> Desde noviembre de 2026, con autorización de la GIZ, sus horas se reportan en uno de esos contratos.
+> No vive en el repo de entrega (`dapdevs/inatrace-enhanced`) y sigue abierta (MPL 2.0) a quienes usan INATrace.
 >
 > Estado: borrador v0.1 · 17.10.2026. Es el plan original; el estado actual está en el [README](../README.es.md).
 
@@ -25,7 +25,7 @@ Por qué así:
 |---|---|---|
 | Tecnología | Java 17 · Spring Boot 3.3 · MySQL 8.4 | Angular 10 · TypeScript 3.9 · Node 14 · Bootstrap 4 |
 | Tamaño | ~50.000 líneas · 92 entidades · 218 endpoints | ~139.000 líneas TS · 223 componentes · ~21.000 HTML |
-| Estado | Moderno; actualizarlo es poco trabajo | 8 versiones mayores atrás; Node 14 sin parches de seguridad |
+| Estado (17.10.2026) | Moderno; actualizarlo es poco trabajo | 8 versiones mayores atrás; Node 14 sin parches de seguridad. El original lo llevó a Angular 22 y Node 26 en la 3.0.0-rc.2 (19.11.2026) |
 | Dónde está el valor | Años de reglas de dominio | — |
 | Dónde está la deuda | — | Estética, versiones, mapa atado a token de Mapbox |
 
@@ -149,8 +149,8 @@ interfaz actual más cuesta; la administración se usa poco y puede esperar en l
 | La API no expone algo que la UI actual arma "a mano" | Detectarlo por módulo en la fase 0 revisando el uso real del cliente generado; agregar al backend como cambio aparte |
 | Divergencia con el INATrace original | El backend no cambia por la v2; la v2 se puede ofrecer también al upstream |
 | Dos interfaces a mantener durante la transición | Fases cortas; congelar mejoras en Angular para lo ya migrado |
-| Trabajo sin financiamiento | Inversión propia, por fases cortas y en abierto (MPL 2.0), para que cualquiera pueda adoptarla |
-| Confusión de propiedad intelectual con los contratos actuales | Repo propio, horas propias, separado de `inatrace-enhanced` |
+| Trabajo sin financiamiento | Inversión propia al inicio (desde noviembre de 2026, horas reportadas con autorización de la GIZ), por fases cortas y en abierto (MPL 2.0), para que cualquiera pueda adoptarla |
+| Confusión de propiedad intelectual con los contratos actuales | Repo propio, separado de `inatrace-enhanced`, con licencia abierta (MPL 2.0); lo reportado a la GIZ se rige por su contrato |
 
 ## 9. Decisiones
 

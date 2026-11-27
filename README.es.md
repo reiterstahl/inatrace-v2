@@ -56,15 +56,15 @@
 
 ## Qué es
 
-INATrace v2 es una interfaz web nueva para INATrace, en React, que reemplaza a la actual (Angular 10)
-**en todas sus pantallas**. Habla con el **mismo backend Java/Spring sin modificarlo**, así que se
+INATrace v2 es una interfaz web nueva para INATrace, en React, que cubre **todas las pantallas** de la actual
+(la de Angular). Habla con el **mismo backend Java/Spring sin modificarlo**, así que se
 instala delante de una instancia existente sin migrar datos.
 
 El cambio puede ser gradual: un proxy reparte las rutas en un mismo dominio, la sesión es una sola y
 las dos interfaces **conviven** el tiempo que haga falta. Cuando se decide, el proxy retira la
 interfaz actual y cada enlace viejo (incluidos los QR ya impresos) lleva a su equivalente en la v2.
 
-Es una iniciativa propia de Rolando QR, separada de los contratos con la GIZ. El plan completo
+Empezó como iniciativa propia de Rolando QR. El plan completo
 está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase, en
 [docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.12**.
 
@@ -107,12 +107,13 @@ está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase
 
 > 📸 **[Antes y después](docs/ANTES-Y-DESPUES.md):** las mismas pantallas, con los mismos datos, en la interfaz
 > actual y en la v2. En el celular, la vitrina pública baja **un 82 % menos** (1 089 KB contra 5 975 KB) y
-> **un 87 % menos de JavaScript**.
+> **un 87 % menos de JavaScript**. Medido contra INATrace 2.x (Angular 10); el original pasó a Angular 22 en la
+> 3.0.0-rc.2 y la comparación todavía no se repitió contra esa versión.
 
 | | Interfaz actual (v1) | INATrace v2 |
 |---|---|---|
-| **Base técnica** | Angular 10 + Node 14, sin soporte ni parches de seguridad | React 19, Vite 8 y TypeScript 6, con soporte vigente |
-| **Cliente de la API** | Generado, pero desfasado del backend (operaciones obsoletas y faltantes) | Se regenera desde el OpenAPI del backend en uso: un cambio en la API rompe la compilación, no la pantalla |
+| **Base técnica** | Angular 10 + Node 14 hasta INATrace 2.x, sin soporte ni parches de seguridad. Desde la 3.0.0-rc.2 (19.11.2026), Angular 22 + Node 26 | React 19, Vite 8 y TypeScript 6, con soporte vigente |
+| **Cliente de la API** | Generado; en 2.x, desfasado del backend (operaciones obsoletas y faltantes) | Se regenera desde el OpenAPI del backend en uso: un cambio en la API rompe la compilación, no la pantalla |
 | **Diseño** | El diseño original | Sistema de diseño nuevo, pensado primero para el celular, con modo claro y oscuro |
 | **Mapas** | Mapbox (requiere token) | MapLibre, con capas del catálogo, dibujo de parcelas y superficie calculada, sin token |
 | **Errores** | Mensajes genéricos en varios casos | Se explica la causa en el idioma de la interfaz (por ejemplo, por qué algo no se puede borrar) |

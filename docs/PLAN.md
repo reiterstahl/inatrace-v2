@@ -2,9 +2,9 @@
 
 **English** · [Español](PLAN.es.md)
 
-> An independent initiative by Rolando QR. **It is not part of the GIZ contracts**: no days from
-> those contracts are spent on it, and it does not live in the delivery repository (`dapdevs/inatrace-enhanced`).
-> It is an independent initiative, built on my own time and offered openly to anyone using INATrace.
+> It began as an independent initiative by Rolando QR, built on his own time and outside the GIZ contracts.
+> Since November 2026, with GIZ's authorization, its hours are reported under one of those contracts.
+> It does not live in the delivery repository (`dapdevs/inatrace-enhanced`) and stays open (MPL 2.0) to anyone using INATrace.
 >
 > Status: draft v0.1 · 17 October 2026. This is the original plan; the current status is in the [README](../README.md).
 
@@ -25,7 +25,7 @@ Why this way:
 |---|---|---|
 | Technology | Java 17 · Spring Boot 3.3 · MySQL 8.4 | Angular 10 · TypeScript 3.9 · Node 14 · Bootstrap 4 |
 | Size | ~50,000 lines · 92 entities · 218 endpoints | ~139,000 lines of TS · 223 components · ~21,000 of HTML |
-| State | Modern; keeping it up to date is little work | 8 major versions behind; Node 14 gets no security patches |
+| State (17.10.2026) | Modern; keeping it up to date is little work | 8 major versions behind; Node 14 gets no security patches. The original moved it to Angular 22 and Node 26 in 3.0.0-rc.2 (19.11.2026) |
 | Where the value is | Years of domain rules | — |
 | Where the debt is | — | Look, versions, a map tied to a Mapbox token |
 
@@ -150,8 +150,8 @@ current interface is hardest to use; administration is used rarely and can wait 
 | The API does not expose something the current UI builds "by hand" | Find it per module in phase 0 by reviewing the real use of the generated client; add it to the backend as a separate change |
 | Drifting away from the original INATrace | The backend does not change for v2; v2 can also be offered upstream |
 | Two interfaces to maintain during the transition | Short phases; freeze Angular improvements for whatever is already migrated |
-| Work without funding | Own investment, in short phases and in the open (MPL 2.0), so anyone can adopt it |
-| Intellectual property confusion with the current contracts | Own repo, own hours, separate from `inatrace-enhanced` |
+| Work without funding | Own investment at first (since November 2026, hours reported with GIZ's authorization), in short phases and in the open (MPL 2.0), so anyone can adopt it |
+| Intellectual property confusion with the current contracts | Own repo, separate from `inatrace-enhanced`, under an open license (MPL 2.0); what is reported to GIZ follows its contract |
 
 ## 9. Decisions
 

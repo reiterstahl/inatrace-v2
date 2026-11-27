@@ -56,8 +56,8 @@
 
 ## What it is
 
-INATrace v2 is a new web interface for INATrace, built in React, that replaces the current one
-(Angular 10) **on every screen**. It talks to the **same Java/Spring backend without modifying it**, so
+INATrace v2 is a new web interface for INATrace, built in React, that covers **every screen** of the
+current one (the Angular one). It talks to the **same Java/Spring backend without modifying it**, so
 it goes in front of an existing instance with no data migration.
 
 The switch can be gradual: a proxy splits the routes on a single domain, both interfaces share one
@@ -65,7 +65,7 @@ session and they can **run side by side** for as long as needed. When the time c
 retires the current interface and every old link (including QR codes already printed) leads to its
 v2 equivalent.
 
-It is an independent initiative by Rolando QR, separate from the GIZ contracts. The full plan is
+It began as an independent initiative by Rolando QR. The full plan is
 in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
 [docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.12**.
 
@@ -109,12 +109,13 @@ in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
 
 > 📸 **[Before and after](docs/BEFORE-AND-AFTER.md):** the same screens, with the same data, in the current
 > interface and in v2. On a phone, the public product page downloads **82% less** (1,089 KB vs 5,975 KB) and
-> **87% less JavaScript**.
+> **87% less JavaScript**. Measured against INATrace 2.x (Angular 10); the original moved to Angular 22 in
+> 3.0.0-rc.2 and the comparison has not been repeated against that version yet.
 
 | | Current interface (v1) | INATrace v2 |
 |---|---|---|
-| **Technical base** | Angular 10 + Node 14, out of support with no security updates | React 19, Vite 8 and TypeScript 6, all currently supported |
-| **API client** | Generated, but out of date with the backend (obsolete and missing operations) | Regenerated from the running backend's OpenAPI spec: an API change breaks the build, not the screen |
+| **Technical base** | Angular 10 + Node 14 up to INATrace 2.x, out of support with no security updates. Since 3.0.0-rc.2 (19.11.2026), Angular 22 + Node 26 | React 19, Vite 8 and TypeScript 6, all currently supported |
+| **API client** | Generated; in 2.x, out of date with the backend (obsolete and missing operations) | Regenerated from the running backend's OpenAPI spec: an API change breaks the build, not the screen |
 | **Design** | The original design | New design system, mobile first, with light and dark modes |
 | **Maps** | Mapbox (needs a token) | MapLibre, with catalog layers, plot drawing and computed area, no token |
 | **Errors** | Generic messages in several cases | The cause is explained in the interface language (for example, why something cannot be deleted) |
