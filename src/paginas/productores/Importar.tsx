@@ -11,6 +11,7 @@ import { Aviso } from '@/componentes/ui/Estados';
 import { Icono } from '@/componentes/ui/Icono';
 import { useEmpresaActual } from '@/util/empresa';
 import { nombreCompleto } from '@/util/productor';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 /** Plantilla según el país de la empresa, igual que la interfaz actual. */
 function plantilla(codigoPais: string | undefined, idioma: string) {
@@ -117,7 +118,10 @@ export function ImportarProductores() {
         <Link to="/productores" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('productores.titulo')}
         </Link>
-        <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('productores.importacion.titulo')}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('productores.importacion.titulo')}</h1>
+          <PuntoInfo clave="productores.importar" titulo={t('productores.importacion.titulo')} />
+        </div>
         <p className="mt-1 text-tinta-2">{t('productores.importacion.intro')}</p>
       </header>
 
@@ -157,7 +161,10 @@ export function ImportarProductores() {
       {pendientesKobo.length > 0 && (
         <section aria-labelledby="t-kobo" className="grid gap-4 rounded-caja border border-linea bg-superficie p-5 shadow-suave">
           <div>
-            <h2 id="t-kobo" className="font-titulo text-xl font-semibold">{t('productores.importacion.kobo_titulo')}</h2>
+            <div className="flex items-center gap-1">
+              <h2 id="t-kobo" className="font-titulo text-xl font-semibold">{t('productores.importacion.kobo_titulo')}</h2>
+              <PuntoInfo clave="productores.importar_kobo" titulo={t('productores.importacion.kobo_titulo')} />
+            </div>
             <p className="mt-1 text-sm text-tinta-2">{t('productores.importacion.kobo_texto')}</p>
           </div>
           {pendientesKobo.map(([clave, columnas]) => (
@@ -214,7 +221,10 @@ export function ImportarProductores() {
 
       {duplicados.length > 0 && (
         <section className="grid gap-3" aria-labelledby="t-duplicados">
-          <h2 id="t-duplicados" className="font-titulo text-xl font-semibold">{t('productores.importacion.duplicados')}</h2>
+          <div className="flex items-center gap-1">
+            <h2 id="t-duplicados" className="font-titulo text-xl font-semibold">{t('productores.importacion.duplicados')}</h2>
+            <PuntoInfo clave="productores.importar_duplicados" titulo={t('productores.importacion.duplicados')} />
+          </div>
           <p className="text-sm text-tinta-2">{t('productores.importacion.duplicados_texto')}</p>
           <ul className="grid gap-2">
             {duplicados.map((p, i) => {

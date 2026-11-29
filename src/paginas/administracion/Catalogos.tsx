@@ -113,7 +113,7 @@ export function CatalogosAdministracion() {
         />
       ) : (
         <Tarjeta
-          id="catalogo"
+          id="catalogo" info={`admin.catalogo_${cat}`}
           titulo={t(`administracion.catalogos.nombres.${cat}`)}
           ayuda={t(`administracion.catalogos.ayudas.${cat}`)}
           acciones={permisos.crear && (

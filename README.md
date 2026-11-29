@@ -67,7 +67,7 @@ v2 equivalent.
 
 It began as an independent initiative by Rolando QR. The full plan is
 in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
-[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.14**.
+[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.15**.
 
 ## Previews
 
@@ -150,8 +150,11 @@ in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
 - At the end, people choose whether to turn on **help mode**: “?” points on the key parts of Stock,
   Deliveries, Farmers, Products, Company and Administration. Each opens a card with what it is, what it
   is for, the previous name and, on some, a short animation.
-- The card opens on hover (and stays open with a click); on a phone, with a tap, as a bottom sheet.
-  Also with the keyboard (Enter, and Esc to close).
+- Also **“i”** points next to the title of every screen and every form section (about 120): what it
+  is, what it is for and the key things to use it, text only (with bold and lists). The texts live in
+  the translation files (`guia.info.*`), so they can be reviewed and translated without touching code.
+- Cards open on hover (and stay open with a click); on a phone, with a tap, as a bottom sheet. Also
+  with the keyboard (Enter, and Esc to close). Both kinds of point appear and disappear with help mode.
 - The **“Help mode”** button in the top bar turns it on and off; it is the same size either way.
 - **My profile → Guided mode** turns it off completely (no button, no points and no tour) or replays the
   tour.
@@ -380,8 +383,8 @@ Three levels, from fastest to closest to production (figures as of 29 November 2
 
 | Level | Tool | Count | What it covers |
 |---|---|---|---|
-| Unit | Vitest | 171 | Pure logic: building records on top of the original, validation, role permissions, grouping |
-| End-to-end, mocked | Playwright + MSW | 228 | Every flow on **desktop and phone**, plus tests that visit every screen, and the top bar at ten widths, looking for overflow |
+| Unit | Vitest | 172 | Pure logic: building records on top of the original, validation, role permissions, grouping |
+| End-to-end, mocked | Playwright + MSW | 232 | Every flow on **desktop and phone**, plus tests that visit every screen, and the top bar at ten widths, looking for overflow |
 | Against a real backend | Playwright | 44 | The same flows against an isolated copy of INATrace, checking what was saved through the API |
 
 ```bash

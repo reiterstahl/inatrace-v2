@@ -59,7 +59,7 @@ export function UsuariosEmpresa() {
   return (
     <div className="grid gap-5">
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
-      <Tarjeta id="usuarios" titulo={t('empresa.usuarios.titulo')} ayuda={gestionaUsuarios ? t('empresa.usuarios.ayuda_admin') : t('empresa.usuarios.ayuda')}>
+      <Tarjeta id="usuarios" info="empresa.usuarios" titulo={t('empresa.usuarios.titulo')} ayuda={gestionaUsuarios ? t('empresa.usuarios.ayuda_admin') : t('empresa.usuarios.ayuda')}>
         {lista.isPending ? (
           <Cargando />
         ) : lista.isError ? (
@@ -118,7 +118,7 @@ function Sumar({ regional, miembros, ocupado, alSumar }: { regional: boolean; mi
   const candidatos = (resultados.data ?? []).filter((u) => !miembros.has(u.id!));
 
   return (
-    <Tarjeta id="sumar" titulo={t('empresa.usuarios.sumar')} ayuda={t('empresa.usuarios.sumar_ayuda')}>
+    <Tarjeta id="sumar" info="empresa.usuarios_sumar" titulo={t('empresa.usuarios.sumar')} ayuda={t('empresa.usuarios.sumar_ayuda')}>
       <div className="grid gap-4 sm:grid-cols-[1fr_14rem] [&>*]:min-w-0">
         <Campo etiqueta={t('empresa.usuarios.buscar')} type="search" placeholder={t('empresa.usuarios.buscar_placeholder')} value={texto} onChange={(e) => setTexto(e.target.value)} />
         <Selector etiqueta={t('empresa.usuarios.rol')} value={rol} onChange={(e) => setRol(e.target.value as RolEmpresa)}>

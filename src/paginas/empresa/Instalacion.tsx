@@ -19,6 +19,7 @@ import { useEmpresaVista } from './Marco';
 import { Fichas, SiNo } from './piezas';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
 import { BarraGuardado, useCambiosEnVentana, useEnVentana } from '@/componentes/crear/enVentana';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const SelectorPuntos = lazy(() => import('@/componentes/mapa/SelectorPuntos'));
 const ruta = getRouteApi('/portal/empresa/instalaciones/$instalacion');
@@ -102,12 +103,15 @@ function Formulario({ original, inicial, titulo }: { original: ApiFacility | nul
         <Link to="/empresa/instalaciones" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('empresa.instalaciones.titulo')}
         </Link>
-        <h2 className="mt-2 font-titulo text-2xl font-semibold break-words">{titulo}</h2>
+        <div className="flex items-center gap-1">
+          <h2 className="mt-2 font-titulo text-2xl font-semibold break-words">{titulo}</h2>
+          <PuntoInfo clave="empresa.instalacion" titulo={titulo} />
+        </div>
         {original?.deactivated && <p className="mt-1 text-sm text-mal">{t('empresa.instalaciones.esta_desactivada')}</p>}
       </header>}
       {aviso && <Aviso tono="mal">{aviso}</Aviso>}
 
-      <Tarjeta id="datos-instalacion" titulo={t('empresa.instalaciones.secciones.datos')}>
+      <Tarjeta id="datos-instalacion" info="empresa.instalacion_datos" titulo={t('empresa.instalaciones.secciones.datos')}>
         <div className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
           <Selector etiqueta={t('empresa.instalaciones.tipo')} value={f.tipo ?? ''} onChange={(e) => cambiar({ tipo: e.target.value ? Number(e.target.value) : null })} error={msg(errores.tipo)} className="sm:col-span-2 sm:max-w-sm">
             <option value="">{t('stock.elegir')}</option>
@@ -122,7 +126,7 @@ function Formulario({ original, inicial, titulo }: { original: ApiFacility | nul
         </div>
       </Tarjeta>
 
-      <Tarjeta id="ubicacion-instalacion" titulo={t('empresa.instalaciones.secciones.ubicacion')}>
+      <Tarjeta id="ubicacion-instalacion" info="empresa.instalacion_ubicacion" titulo={t('empresa.instalaciones.secciones.ubicacion')}>
         <div className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
           <Selector etiqueta={t('empresa.pais')} value={f.pais ?? ''} error={msg(errores.pais)} className="sm:col-span-2 sm:max-w-sm" onChange={(e) => {
             const p = (paises.data ?? []).find((x) => x.id === Number(e.target.value));
@@ -169,7 +173,7 @@ function Formulario({ original, inicial, titulo }: { original: ApiFacility | nul
         </div>
       </Tarjeta>
 
-      <Tarjeta id="uso-instalacion" titulo={t('empresa.instalaciones.secciones.uso')}>
+      <Tarjeta id="uso-instalacion" info="empresa.instalacion_uso" titulo={t('empresa.instalaciones.secciones.uso')}>
         <div className="grid gap-5">
           <SiNo etiqueta={t('empresa.instalaciones.acopio')} ayuda={t('empresa.instalaciones.acopio_ayuda')} valor={f.acopio} alCambiar={(acopio) => cambiar({ acopio })} error={msg(errores.acopio)} />
           <SiNo etiqueta={t('empresa.instalaciones.vende')} ayuda={t('empresa.instalaciones.vende_ayuda')} valor={f.vende} alCambiar={(vende) => cambiar({ vende })} error={msg(errores.vende)} />
@@ -184,7 +188,7 @@ function Formulario({ original, inicial, titulo }: { original: ApiFacility | nul
         </div>
       </Tarjeta>
 
-      <Tarjeta id="productos-instalacion" titulo={t('empresa.instalaciones.secciones.productos')} ayuda={t('empresa.instalaciones.productos_ayuda')}>
+      <Tarjeta id="productos-instalacion" info="empresa.instalacion_productos" titulo={t('empresa.instalaciones.secciones.productos')} ayuda={t('empresa.instalaciones.productos_ayuda')}>
         <div className="grid gap-6">
           <Fichas
             etiqueta={t('empresa.cadenas')}

@@ -7,6 +7,7 @@ import { productos } from '@/api/productos';
 import { etiquetas } from '@/api/etiquetas';
 import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
 import { esAdministracion } from '@/util/administracion';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 type Destino = '/productores' | '/stock' | '/productos' | '/empresa' | '/administracion';
 
@@ -72,7 +73,10 @@ export function Inicio() {
   return (
     <div className="grid gap-10">
       <section className="max-w-2xl">
-        <h1 className="font-titulo text-4xl font-semibold tracking-tight">{t('portal.hola', { nombre: yo.name || yo.email })}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="font-titulo text-4xl font-semibold tracking-tight">{t('portal.hola', { nombre: yo.name || yo.email })}</h1>
+          <PuntoInfo clave="portal.inicio" titulo={t('portal.hola', { nombre: yo.name || yo.email })} />
+        </div>
         <p className="mt-3 text-lg leading-relaxed text-tinta-2">{t('portal.bienvenida')}</p>
       </section>
 

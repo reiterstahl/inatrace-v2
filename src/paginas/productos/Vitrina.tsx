@@ -74,7 +74,7 @@ export function EditorVitrina({ f, cambiar, errores, editable, visibilidad }: { 
 
   return (
     <fieldset disabled={!editable} className="grid min-w-0 gap-6">
-      <Tarjeta id="apariencia" titulo={t('productos.vitrina.apariencia')} ayuda={t('productos.vitrina.apariencia_ayuda')}>
+      <Tarjeta id="apariencia" info="producto.vitrina_apariencia" titulo={t('productos.vitrina.apariencia')} ayuda={t('productos.vitrina.apariencia_ayuda')}>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
           {COLORES.map((c) => (
             <CampoColor key={c} etiqueta={t(`productos.vitrina.colores.${c}`)} valor={f.colores[c]} alCambiar={(v) => cambiar({ colores: { ...f.colores, [c]: v } })} error={err(c)} deshabilitado={!editable} />
@@ -89,7 +89,7 @@ export function EditorVitrina({ f, cambiar, errores, editable, visibilidad }: { 
         </div>
       </Tarjeta>
 
-      <Tarjeta id="pestanas" titulo={t('productos.vitrina.pestanas')} ayuda={t('productos.vitrina.pestanas_ayuda')}>
+      <Tarjeta id="pestanas" info="producto.vitrina_pestanas" titulo={t('productos.vitrina.pestanas')} ayuda={t('productos.vitrina.pestanas_ayuda')}>
         <ul className="grid gap-3">
           {PESTANAS.map((p) => (
             <li key={p} className="grid items-center gap-3 rounded-lg border border-linea p-3 sm:grid-cols-[1fr_10rem]">
@@ -104,7 +104,7 @@ export function EditorVitrina({ f, cambiar, errores, editable, visibilidad }: { 
         </ul>
       </Tarjeta>
 
-      <Tarjeta id="precios" titulo={t('productos.vitrina.precios')} ayuda={t('productos.vitrina.precios_ayuda')}>
+      <Tarjeta id="precios" info="producto.vitrina_precios" titulo={t('productos.vitrina.precios')} ayuda={t('productos.vitrina.precios_ayuda')}>
         <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
           <Selector etiqueta={t('productos.vitrina.grafico_productor')} value={f.graficoProductor} onChange={(e) => cambiar({ graficoProductor: e.target.value as FormVitrina['graficoProductor'] })}>
             {GRAFICOS.map((g) => <option key={g} value={g}>{t(`productos.vitrina.graficos.${g}`)}</option>)}
@@ -128,7 +128,7 @@ export function EditorVitrina({ f, cambiar, errores, editable, visibilidad }: { 
         </div>
       </Tarjeta>
 
-      <Tarjeta id="recorrido" titulo={t('productos.vitrina.recorrido')} ayuda={t('productos.vitrina.recorrido_ayuda')}>
+      <Tarjeta id="recorrido" info="producto.vitrina_recorrido" titulo={t('productos.vitrina.recorrido')} ayuda={t('productos.vitrina.recorrido_ayuda')}>
         {editable && <p className="mb-3 text-sm text-tinta-3">{t('productos.vitrina.recorrido_instrucciones')}</p>}
         <Suspense fallback={<div className="h-80 rounded-caja bg-superficie-2" />}>
           <SelectorPuntos

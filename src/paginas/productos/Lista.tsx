@@ -10,6 +10,7 @@ import { Aviso, Cargando, EstadoError } from '@/componentes/ui/Estados';
 import { Icono } from '@/componentes/ui/Icono';
 import { useEmpresaActual } from '@/util/empresa';
 import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/productos/');
 
@@ -44,7 +45,10 @@ export function ListaProductos() {
     <div className="grid gap-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('productos.titulo')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('productos.titulo')}</h1>
+            <PuntoInfo clave="producto.lista" titulo={t('productos.titulo')} />
+          </div>
           <p className="mt-1 max-w-2xl text-tinta-2">{t('productos.descripcion')}</p>
         </div>
         <div className="flex items-center gap-2">

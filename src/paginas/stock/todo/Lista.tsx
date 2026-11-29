@@ -16,6 +16,7 @@ import { fechaCorta } from '@/util/fecha';
 import { cantidad, fechaEntrega, nombreInstalacion } from '@/util/formato';
 import { nombreCompleto } from '@/util/productor';
 import { confirmar } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/stock/todo');
 
@@ -98,7 +99,10 @@ function Contenido({ empresa }: { empresa: number }) {
     <div className="grid gap-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('stock.todo.titulo')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('stock.todo.titulo')}</h1>
+            <PuntoInfo clave="stock.todo" titulo={t('stock.todo.titulo')} />
+          </div>
           <p className="mt-1 text-tinta-2">{t('stock.todo.descripcion')}</p>
         </div>
         {conBeyco && !agrupado && filtro.inst && (

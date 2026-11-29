@@ -66,7 +66,7 @@ export function EtiquetasProducto() {
   const items = lista.data ?? [];
   return (
     <Tarjeta
-      id="etiquetas"
+      id="etiquetas" info="producto.etiquetas"
       titulo={t('productos.etiquetas.titulo')}
       ayuda={
         <>
@@ -305,7 +305,7 @@ function EmpresaEtiqueta({ contenido, visibilidad, editable }: { contenido: ApiP
     }
   };
   return (
-    <Tarjeta id="empresa" titulo={t('productos.etiquetas.secciones.empresa')} ayuda={t('productos.etiquetas.empresa.ayuda')}>
+    <Tarjeta id="empresa" info="etiqueta.empresa" titulo={t('productos.etiquetas.secciones.empresa')} ayuda={t('productos.etiquetas.empresa.ayuda')}>
       <fieldset disabled={!editable} className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
         {CAMPOS_ETIQUETA.filter((x) => x.seccion === 'company').map(({ nombre }) => {
           const texto = t(`productos.etiquetas.empresa.${nombre.split('.').pop()}`);
@@ -327,7 +327,7 @@ function Medios({ medios, error, editable, alCambiar }: { medios: ApiProductLabe
   const { t } = useTranslation();
   const grupos = useMemo(() => MEDIOS.map((c) => [c, medios.filter((m) => m.category === c)] as [CategoriaMedio, ApiProductLabelCompanyDocument[]]), [medios]);
   return (
-    <Tarjeta id="medios" titulo={t('productos.etiquetas.secciones.medios')} ayuda={t('productos.etiquetas.medios.ayuda')}>
+    <Tarjeta id="medios" info="etiqueta.medios" titulo={t('productos.etiquetas.secciones.medios')} ayuda={t('productos.etiquetas.medios.ayuda')}>
       {error && <div className="mb-4"><Aviso tono="mal">{t(`productos.etiquetas.medios.${error}`)}</Aviso></div>}
       {medios.length === 0 ? (
         <p className="text-sm text-tinta-3">{t('productos.etiquetas.medios.vacio')}</p>

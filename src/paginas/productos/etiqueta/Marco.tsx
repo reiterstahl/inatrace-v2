@@ -5,6 +5,7 @@ import { etiquetas } from '@/api/etiquetas';
 import { Cargando, EstadoError } from '@/componentes/ui/Estados';
 import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
 import { Estado } from '../Etiquetas';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/productos/$id/etiquetas/$etiqueta');
 
@@ -31,7 +32,10 @@ export function MarcoEtiqueta() {
           <Icono nombre="volver" className="size-4" /> {t('productos.etiquetas.titulo')}
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h2 className="font-titulo text-2xl font-semibold">{e.title || `#${e.id}`}</h2>
+          <div className="flex items-center gap-1">
+            <h2 className="font-titulo text-2xl font-semibold">{e.title || `#${e.id}`}</h2>
+            <PuntoInfo clave="etiqueta.titulo" titulo={e.title || `#${e.id}`} />
+          </div>
           <Estado publicada={e.status === 'PUBLISHED'} />
           {e.language && <span className="text-sm text-tinta-2">{t(`productos.idiomas.${e.language}`)}</span>}
         </div>

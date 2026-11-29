@@ -56,7 +56,7 @@ export function AccionesEmpresa() {
     <div className="grid gap-5">
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
       <Tarjeta
-        id="acciones"
+        id="acciones" info="empresa.acciones"
         titulo={t('empresa.acciones.titulo')}
         ayuda={editable ? t('empresa.acciones.ayuda') : t('empresa.acciones.ayuda_lectura')}
         acciones={editable && (

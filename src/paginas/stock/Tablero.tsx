@@ -16,6 +16,7 @@ import { nombreInstalacion } from '@/util/instalacion';
 import { nombreAccion } from '@/util/accion';
 import { MAX_PERIODOS, agrupacionPara, etiquetaPeriodo, ordenarPeriodos, rangoInicial } from '@/util/tablero';
 import { Casilla, Tarjeta } from '../productos/piezas';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const FORMATOS: Formato[] = ['EXCEL', 'CSV', 'PDF'];
 
@@ -30,7 +31,10 @@ export function TableroStock() {
   return (
     <div className="grid gap-6">
       <header>
-        <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('tablero.titulo')}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('tablero.titulo')}</h1>
+          <PuntoInfo clave="stock.tablero" titulo={t('tablero.titulo')} />
+        </div>
         <p className="mt-1 text-tinta-2">{t('tablero.descripcion', { empresa: empresa.nombre })}</p>
       </header>
       <Entregas empresa={empresa.id} />
@@ -120,7 +124,7 @@ function Entregas({ empresa }: { empresa: number }) {
   const periodos = totales.map((x) => etiquetaPeriodo(x.unit, x.year, agrupacion, idioma, t('tablero.semana')));
 
   return (
-    <Tarjeta id="tablero-entregas" titulo={t('tablero.entregas')} ayuda={t('tablero.entregas_ayuda')} acciones={lugares.length > 0 && <Exportar alExportar={(f) => exportarEntregasTablero(filtro, f)} />}>
+    <Tarjeta id="tablero-entregas" info="stock.tablero_entregas" titulo={t('tablero.entregas')} ayuda={t('tablero.entregas_ayuda')} acciones={lugares.length > 0 && <Exportar alExportar={(f) => exportarEntregasTablero(filtro, f)} />}>
       {acopio.isPending ? (
         <Cargando />
       ) : acopio.isError ? (
@@ -205,7 +209,7 @@ function Rendimiento({ empresa }: { empresa: number }) {
   const recorte = totales.slice(0, MAX_PERIODOS);
 
   return (
-    <Tarjeta id="tablero-rendimiento" titulo={t('tablero.rendimiento')} ayuda={t('tablero.rendimiento_ayuda')} acciones={accion && <Exportar alExportar={(f) => exportarRendimiento(pedido, f)} />}>
+    <Tarjeta id="tablero-rendimiento" info="stock.tablero_rendimiento" titulo={t('tablero.rendimiento')} ayuda={t('tablero.rendimiento_ayuda')} acciones={accion && <Exportar alExportar={(f) => exportarRendimiento(pedido, f)} />}>
       {accionesQ.isPending ? (
         <Cargando />
       ) : accionesQ.isError ? (

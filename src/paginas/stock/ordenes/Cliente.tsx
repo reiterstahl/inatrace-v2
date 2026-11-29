@@ -27,6 +27,7 @@ import { Bloque, CONTROL } from '../entregas/campos';
 import { Etiqueta, MensajeError, NumeroConUnidad } from '../procesamiento/piezas';
 import { confirmarSalida } from '@/componentes/ui/Confirmar';
 import { useCrear } from '@/componentes/crear/Crear';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const hoy = () => {
   const d = new Date();
@@ -54,7 +55,10 @@ export function PedidoClienteNuevo() {
         <Link to="/stock/ordenes" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('stock.pestanas.ordenes')}
         </Link>
-        <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.ord.cli.titulo')}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.ord.cli.titulo')}</h1>
+          <PuntoInfo clave="stock.cliente" titulo={t('stock.ord.cli.titulo')} />
+        </div>
         <p className="mt-1 max-w-2xl text-tinta-2">{t('stock.ord.cli.descripcion')}</p>
       </header>
       {faltan ? (
@@ -133,7 +137,7 @@ function Formulario({ empresa, instalaciones, acciones, clientes }: Datos) {
   return (
     <>
       {aviso && <Aviso tono="mal">{aviso}</Aviso>}
-      <Bloque titulo={t('stock.ord.cli.el_pedido')}>
+      <Bloque info="stock.cliente_pedido" titulo={t('stock.ord.cli.el_pedido')}>
         <div className="grid gap-5 sm:grid-cols-2">
           <Campo id={ids.numero} etiqueta={t('stock.ord.numero_orden')} error={err('numero')}>
             <input id={ids.numero} value={f.numero} aria-invalid={!!err('numero')} onChange={(e) => cambiar({ numero: e.target.value })} className={CONTROL + ' h-11'} />
@@ -175,7 +179,7 @@ function Formulario({ empresa, instalaciones, acciones, clientes }: Datos) {
         </div>
       </Bloque>
 
-      <Bloque titulo={t('stock.ord.cli.productos')}>
+      <Bloque info="stock.cliente_productos" titulo={t('stock.ord.cli.productos')}>
         {!f.instalacion ? (
           <p className="text-tinta-2">{t('stock.ord.primero_instalacion')}</p>
         ) : (

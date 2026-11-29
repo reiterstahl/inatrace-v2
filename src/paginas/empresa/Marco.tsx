@@ -10,6 +10,7 @@ import { Aviso, Cargando, EstadoError } from '@/componentes/ui/Estados';
 import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
 import { useEmpresaActual } from '@/util/empresa';
 import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 type Destino = '/empresa' | '/empresa/usuarios' | '/empresa/instalaciones' | '/empresa/acciones' | '/empresa/clientes';
 const PESTANAS: { to: Destino; clave: string; icono: NombreIcono; exacta?: boolean }[] = [
@@ -61,7 +62,10 @@ export function MarcoEmpresa() {
         )}
         <div className="min-w-0">
           <p className="text-sm font-medium text-tinta-3">{t('empresa.titulo')}</p>
-          <h1 className="font-titulo text-3xl font-semibold tracking-tight break-words">{nombre}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="font-titulo text-3xl font-semibold tracking-tight break-words">{nombre}</h1>
+            <PuntoInfo clave="empresa.titulo" titulo={nombre} />
+          </div>
         </div>
       </header>
 

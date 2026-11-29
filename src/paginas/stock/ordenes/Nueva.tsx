@@ -11,6 +11,7 @@ import { useEmpresaActual } from '@/util/empresa';
 import { nombreInstalacion } from '@/util/formato';
 import { CONTROL } from '../entregas/campos';
 import { useCrear } from '@/componentes/crear/Crear';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 /**
  * Nuevo pedido a otra empresa: se elige la instalación propia que recibe y la acción de envío
@@ -50,7 +51,10 @@ export function OrdenNueva() {
         <Link to="/stock/ordenes" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('stock.pestanas.ordenes')}
         </Link>
-        <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.ord.nuevo_pedido')}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.ord.nuevo_pedido')}</h1>
+          <PuntoInfo clave="stock.orden_nueva" titulo={t('stock.ord.nuevo_pedido')} />
+        </div>
         <p className="mt-1 text-tinta-2">{t('stock.ord.nuevo_descripcion')}</p>
       </header>
 

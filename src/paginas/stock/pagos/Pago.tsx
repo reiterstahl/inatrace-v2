@@ -19,6 +19,7 @@ import { CONTROL } from '../entregas/campos';
 import { MensajeError, NumeroConUnidad } from '../procesamiento/piezas';
 import { EstadoPagoChip } from './Lista';
 import { confirmar as preguntar, confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const rutaNuevo = getRouteApi('/portal/stock/pagos/nuevo');
 const rutaVer = getRouteApi('/portal/stock/pagos/$id');
@@ -159,7 +160,10 @@ function Formulario({ empresa, entrega, aEmpresa = false }: { empresa: number; e
         <Link to="/stock/pagos" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('stock.pagos.titulo')}
         </Link>
-        <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.pagos.nuevo_para', { productor: aEmpresa ? entrega.quoteCompany?.name : entrega.producerUserCustomer ? nombreCompleto(entrega.producerUserCustomer) : entrega.identifier })}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.pagos.nuevo_para', { productor: aEmpresa ? entrega.quoteCompany?.name : entrega.producerUserCustomer ? nombreCompleto(entrega.producerUserCustomer) : entrega.identifier })}</h1>
+          <PuntoInfo clave="stock.pago" titulo={t('stock.pagos.nuevo_para', { productor: aEmpresa ? entrega.quoteCompany?.name : entrega.producerUserCustomer ? nombreCompleto(entrega.producerUserCustomer) : entrega.identifier })} />
+        </div>
       </header>
       {aviso && <Aviso tono="mal">{aviso}</Aviso>}
 
@@ -310,6 +314,7 @@ export function PagoVer() {
           </Link>
           <h1 className="mt-2 flex flex-wrap items-center gap-3 font-titulo text-3xl font-semibold tracking-tight">
             {dinero(p.amount, p.currency, i18n.language)} <EstadoPagoChip estado={p.paymentStatus} />
+            <PuntoInfo clave="stock.pago" titulo={t('stock.pagos.titulo')} />
           </h1>
         </div>
         <div className="flex flex-wrap gap-2">

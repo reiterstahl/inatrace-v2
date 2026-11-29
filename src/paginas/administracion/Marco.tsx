@@ -7,6 +7,7 @@ import { Aviso } from '@/componentes/ui/Estados';
 import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
 import { esAdministracion } from '@/util/administracion';
 import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const PESTANAS: { to: '/administracion/empresas' | '/administracion/usuarios' | '/administracion/cadenas' | '/administracion/catalogos' | '/administracion/monedas' | '/administracion/ajustes'; clave: string; icono: NombreIcono }[] = [
   { to: '/administracion/empresas', clave: 'administracion.pestanas.empresas', icono: 'web' },
@@ -31,7 +32,10 @@ export function MarcoAdministracion() {
   return (
     <div className="grid gap-6 pb-24 [&>*]:min-w-0">
       <header>
-        <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('administracion.titulo')}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('administracion.titulo')}</h1>
+          <PuntoInfo clave="admin.titulo" titulo={t('administracion.titulo')} />
+        </div>
         <p className="mt-1 text-tinta-2">{t(yo.role === 'SYSTEM_ADMIN' ? 'administracion.subtitulo_sistema' : 'administracion.subtitulo_regional')}</p>
       </header>
       <nav aria-label={t('administracion.pestanas.titulo')} className="-mx-4 flex overflow-x-auto border-b border-linea px-4 sm:mx-0 sm:px-0">

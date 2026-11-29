@@ -13,6 +13,7 @@ import { cantidad, fechaEntrega, nombreInstalacion } from '@/util/formato';
 import { nombreCompleto } from '@/util/productor';
 import { useState } from 'react';
 import { PanelQr } from './PanelQr';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/stock/trazabilidad/$id');
 
@@ -54,7 +55,10 @@ function Contenido({ id, raiz, salidas, items }: { id: number; raiz: ApiStockOrd
           <Link to="/stock/todo" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
             <Icono nombre="volver" className="size-4" /> {t('stock.pestanas.stock')}
           </Link>
-          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.traza.titulo')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.traza.titulo')}</h1>
+            <PuntoInfo clave="stock.trazabilidad" titulo={t('stock.traza.titulo')} />
+          </div>
           <p className="mt-1 text-tinta-2">{identificador}</p>
         </div>
         <Boton variante="secundario" onClick={geo}>

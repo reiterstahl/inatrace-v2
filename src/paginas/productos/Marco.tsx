@@ -11,6 +11,7 @@ import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
 import { useEmpresaActual } from '@/util/empresa';
 import { esDuena } from '@/util/producto';
 import { avisar, confirmar } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/productos/$id');
 
@@ -81,7 +82,10 @@ export function MarcoProducto() {
           <Link to="/productos" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
             <Icono nombre="volver" className="size-4" /> {t('productos.titulo')}
           </Link>
-          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{nombre}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{nombre}</h1>
+            <PuntoInfo clave="producto.titulo" titulo={nombre} />
+          </div>
           <p className="mt-1 text-sm text-tinta-2">
             {[duena && t('productos.de_empresa', { empresa: duena }), producto.valueChain?.name && t('productos.cadena_de', { cadena: producto.valueChain.name })].filter(Boolean).join(' · ')}
           </p>

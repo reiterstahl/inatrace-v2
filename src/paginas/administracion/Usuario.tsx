@@ -14,6 +14,7 @@ import { validarPersona, type ErroresPersona } from '@/util/administracion';
 import { elegirEmpresa } from '@/util/empresa';
 import { Tarjeta } from '../productos/piezas';
 import { AccionesPersona, TONO_ESTADO_USUARIO, nombrePersona } from './Usuarios';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/administracion/usuarios/$id');
 
@@ -37,7 +38,10 @@ export function UsuarioAdministracion() {
     <div className="grid gap-5">
       {volver}
       <header className="flex flex-wrap items-center gap-3">
-        <h2 className="font-titulo text-2xl font-semibold tracking-tight break-words">{nombrePersona(u)}</h2>
+        <div className="flex items-center gap-1">
+          <h2 className="font-titulo text-2xl font-semibold tracking-tight break-words">{nombrePersona(u)}</h2>
+          <PuntoInfo clave="admin.usuario" titulo={nombrePersona(u)} />
+        </div>
         {u.role && <span className="rounded-full bg-marca-suave px-2.5 py-0.5 text-xs font-semibold text-marca">{t(`perfil.roles.${u.role}`)}</span>}
         {u.status && <span className={'rounded-full px-2.5 py-0.5 text-xs font-semibold ' + TONO_ESTADO_USUARIO[u.status]}>{t(`perfil.estados.${u.status}`)}</span>}
       </header>
@@ -75,7 +79,7 @@ function DatosPersona({ usuario: u }: { usuario: ApiUserGet }) {
   }
 
   return (
-    <Tarjeta id="datos" titulo={t('administracion.usuarios.datos')}>
+    <Tarjeta id="datos" info="admin.usuario_datos" titulo={t('administracion.usuarios.datos')}>
       <form onSubmit={enviar} noValidate className="grid gap-5">
         {listo && !cambio && <Aviso tono="ok">{t('comun.guardado')}</Aviso>}
         {guardar.isError && <Aviso tono="mal">{guardar.error.message}</Aviso>}
@@ -110,7 +114,7 @@ function EmpresasPersona({ usuario: u }: { usuario: ApiUserGet }) {
   }
 
   return (
-    <Tarjeta id="empresas" titulo={t('administracion.usuarios.empresas')} ayuda={t('administracion.usuarios.empresas_ayuda')}>
+    <Tarjeta id="empresas" info="admin.usuario_empresas" titulo={t('administracion.usuarios.empresas')} ayuda={t('administracion.usuarios.empresas_ayuda')}>
       {ids.length === 0 ? (
         <p className="text-tinta-3">{t('administracion.usuarios.sin_empresas')}</p>
       ) : (

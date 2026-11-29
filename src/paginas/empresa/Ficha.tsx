@@ -17,6 +17,7 @@ import {
 import { CampoArchivo, Casilla } from '../productos/piezas';
 import { useEmpresaVista } from './Marco';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const SECCIONES = ['datos', 'sede', 'descripcion', 'operacion', 'certificaciones', 'videos', 'registros', 'productores', 'redes'] as const;
 type Seccion = (typeof SECCIONES)[number];
@@ -391,7 +392,10 @@ function Seccion({ id, children }: { id: Seccion; children: ReactNode }) {
   const { t } = useTranslation();
   return (
     <section id={id} aria-labelledby={`${id}-titulo`} className="scroll-mt-24 rounded-caja border border-linea bg-superficie p-5 shadow-suave sm:p-6">
-      <h2 id={`${id}-titulo`} className="font-titulo text-xl font-semibold">{t(`empresa.secciones.${id}`)}</h2>
+      <div className="flex items-center gap-1">
+        <h2 id={`${id}-titulo`} className="font-titulo text-xl font-semibold">{t(`empresa.secciones.${id}`)}</h2>
+        <PuntoInfo clave={`empresa.ficha_${id}`} titulo={t(`empresa.secciones.${id}`)} />
+      </div>
       {t(`empresa.ayudas.${id}`, { defaultValue: '' }) && <p className="mt-1 text-sm text-tinta-2">{t(`empresa.ayudas.${id}`)}</p>}
       <div className="mt-5">{children}</div>
     </section>

@@ -13,6 +13,7 @@ import { fechaCorta } from '@/util/fecha';
 import { dinero } from '@/util/formato';
 import { nombreCompleto } from '@/util/productor';
 import { confirmar as preguntar } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/stock/pagos/');
 const FORMAS = ['CASH', 'CASH_VIA_COLLECTOR', 'BANK_TRANSFER', 'CHEQUE', 'OFFSETTING', 'UNKNOWN'] as const;
@@ -45,7 +46,10 @@ function Contenido({ empresa }: { empresa: number }) {
     <div className="grid gap-6 [&>*]:min-w-0">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('stock.pagos.titulo')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('stock.pagos.titulo')}</h1>
+            <PuntoInfo clave="stock.pagos" titulo={t('stock.pagos.titulo')} />
+          </div>
           <p className="mt-1 max-w-2xl text-tinta-2">{t('stock.pagos.descripcion')}</p>
         </div>
         <div className="flex flex-wrap gap-2">

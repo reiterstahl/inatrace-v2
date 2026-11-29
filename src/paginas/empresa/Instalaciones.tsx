@@ -65,7 +65,7 @@ export function InstalacionesEmpresa() {
     <div className="grid gap-5">
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
       <Tarjeta
-        id="instalaciones"
+        id="instalaciones" info="empresa.instalaciones"
         titulo={t('empresa.instalaciones.titulo')}
         ayuda={editable ? t('empresa.instalaciones.ayuda') : t('empresa.instalaciones.ayuda_lectura')}
         acciones={editable && (
@@ -112,7 +112,7 @@ export function InstalacionesEmpresa() {
         )}
       </Tarjeta>
       {puntos.length > 0 && (
-        <Tarjeta id="mapa-instalaciones" titulo={t('empresa.instalaciones.mapa')} ayuda={t('empresa.instalaciones.mapa_ayuda')}>
+        <Tarjeta id="mapa-instalaciones" info="empresa.instalaciones_mapa" titulo={t('empresa.instalaciones.mapa')} ayuda={t('empresa.instalaciones.mapa_ayuda')}>
           <Suspense fallback={<div className="h-80 rounded-caja bg-superficie-2" />}>
             <MapaConteos puntos={puntos} etiqueta={t('empresa.instalaciones.mapa')} />
           </Suspense>

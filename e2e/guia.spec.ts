@@ -82,6 +82,36 @@ test.describe('modo guiado', () => {
     await expect(punto).toBeHidden();
   });
 
+  test('puntos «i»: explicación de cada pantalla y de cada sección, solo con el modo ayuda', async ({ page }) => {
+    await ingresar(page, 'stock/entregas/nueva');
+    await page.getByRole('button', { name: 'Ahora no' }).click();
+    const titulo = page.getByRole('button', { name: 'Información: Nueva entrega' });
+    await expect(titulo).toBeHidden();
+
+    await botonAyuda(page).click();
+    await expect(titulo).toBeVisible();
+    // Una por sección del formulario (algunas aparecen según la instalación elegida).
+    for (const seccion of ['origen', 'cantidad', 'precio', 'comentarios']) {
+      await expect(page.locator(`[data-punto-info="stock.entrega_${seccion}"]`)).toBeVisible();
+    }
+
+    await titulo.click();
+    const ficha = page.getByRole('dialog', { name: 'Información' });
+    await expect(ficha).toContainText('peso neto');
+    await expect(ficha.locator('strong').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(ficha).toBeHidden();
+
+    // Con listas: la de entregas.
+    await page.goto('stock/entregas');
+    await page.getByRole('button', { name: 'Información: Entregas' }).click();
+    await expect(page.getByRole('dialog', { name: 'Información' }).getByRole('listitem')).toHaveCount(4);
+    await page.keyboard.press('Escape');
+
+    await botonAyuda(page).click();
+    await expect(page.locator('[data-punto-info]')).toHaveCount(0);
+  });
+
   test('desde el perfil se apaga del todo y se puede ver el recorrido otra vez', async ({ page }) => {
     await ingresar(page, 'perfil');
     await page.getByRole('button', { name: 'Ahora no' }).click();

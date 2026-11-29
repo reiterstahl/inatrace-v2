@@ -66,7 +66,7 @@ export function OpinionesEtiqueta() {
     <div className="grid gap-5">
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
       <Tarjeta
-        id="opiniones"
+        id="opiniones" info="etiqueta.opiniones"
         titulo={t('productos.opiniones.titulo')}
         ayuda={t('productos.opiniones.ayuda')}
         acciones={editable && (

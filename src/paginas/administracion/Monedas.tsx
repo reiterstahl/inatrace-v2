@@ -46,7 +46,7 @@ export function MonedasAdministracion() {
   return (
     <div className="grid gap-5">
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
-      <Tarjeta id="monedas" titulo={t('administracion.monedas.titulo')} ayuda={`${t('administracion.monedas.ayuda')} ${t('administracion.monedas.ayuda_activar')}`}>
+      <Tarjeta id="monedas" info="admin.monedas" titulo={t('administracion.monedas.titulo')} ayuda={`${t('administracion.monedas.ayuda')} ${t('administracion.monedas.ayuda_activar')}`}>
         <div className="grid gap-4">
           <div className="flex flex-wrap items-end gap-3">
             <div role="group" aria-label={t('administracion.monedas.cuales')} className="inline-flex rounded-xl bg-superficie-2 p-1">

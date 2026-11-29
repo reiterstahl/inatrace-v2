@@ -22,6 +22,7 @@ import { BarraGuardado, useCambiosEnVentana, useEnVentana } from '@/componentes/
 import { Personales } from './secciones/Personales';
 import { Ubicacion } from './secciones/Ubicacion';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const SECCIONES = ['personales', 'ubicacion', 'finca', 'organizaciones', 'banco', 'certificaciones', 'parcelas'] as const;
 /** Sección de cada campo con error, para marcarla en el índice y llevar ahí al guardar. */
@@ -210,7 +211,10 @@ function Formulario({
             <Link to={recolector ? '/productores/recolectores' : '/productores'} className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
               <Icono nombre="volver" className="size-4" /> {t(recolector ? 'recolectores.titulo' : 'productores.titulo')}
             </Link>
-            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{nombre}</h1>
+            <div className="flex items-center gap-1">
+              <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{nombre}</h1>
+              <PuntoInfo clave="productores.ficha" titulo={nombre} />
+            </div>
             {original && <p className="mt-1 text-sm text-tinta-2">{t('productores.ficha.id', { id: original.farmerCompanyInternalId || original.id })}</p>}
           </div>
           {original && (

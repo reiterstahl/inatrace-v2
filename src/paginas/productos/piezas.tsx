@@ -6,14 +6,18 @@ import type { ApiDocument } from '@/api/gen/types.gen';
 import { urlDocumento } from '@/api/respuesta';
 import { Boton } from '@/componentes/ui/Boton';
 import { Icono } from '@/componentes/ui/Icono';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 /** Tarjeta de una sección de las pestañas del producto, con ancla. */
-export function Tarjeta({ id, titulo, ayuda, acciones, children }: { id: string; titulo: ReactNode; ayuda?: ReactNode; acciones?: ReactNode; children: ReactNode }) {
+export function Tarjeta({ id, titulo, ayuda, acciones, info, children }: { id: string; titulo: ReactNode; ayuda?: ReactNode; acciones?: ReactNode; /** Clave del punto «i» (guia.info.<info>). */ info?: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-titulo`} className="scroll-mt-24 rounded-caja border border-linea bg-superficie p-5 shadow-suave sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id={`${id}-titulo`} className="font-titulo text-xl font-semibold">{titulo}</h2>
+          <div className="flex items-center gap-1">
+            <h2 id={`${id}-titulo`} className="font-titulo text-xl font-semibold">{titulo}</h2>
+            {info && <PuntoInfo clave={info} titulo={titulo} />}
+          </div>
           {ayuda && <p className="mt-1 text-sm text-tinta-2">{ayuda}</p>}
         </div>
         {acciones}

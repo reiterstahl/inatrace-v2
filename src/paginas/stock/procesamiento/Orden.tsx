@@ -30,6 +30,7 @@ import {
 import { Bloque } from '../entregas/campos';
 import { Documentos, Entrada, SalidaTarjeta } from './piezas';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const rutaNueva = getRouteApi('/portal/stock/procesamiento/nueva');
 const rutaEditar = getRouteApi('/portal/stock/procesamiento/$lote');
@@ -169,7 +170,10 @@ function Formulario({ empresa, accion, original, instalacionInicial, destinoInic
               <Icono nombre="volver" className="size-4" /> {t('stock.pestanas.procesamiento')}
             </Link>
           )}
-          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{titulo}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{titulo}</h1>
+            <PuntoInfo clave="stock.proceso" titulo={titulo} />
+          </div>
           <p className="mt-1 text-tinta-2">
             {t(`stock.proc.tipo.${accion.type}`)}
             {entrada?.name ? ` · ${entrada.name}` : ''}
@@ -198,7 +202,7 @@ function Formulario({ empresa, accion, original, instalacionInicial, destinoInic
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <fieldset disabled={editando && traslado} className="grid min-w-0 gap-6">
-          <Bloque titulo={t('stock.proc.entrada')}>
+          <Bloque info="stock.proceso_entrada" titulo={t('stock.proc.entrada')}>
             <Entrada
               accion={accion}
               instalaciones={instalaciones}
@@ -216,7 +220,7 @@ function Formulario({ empresa, accion, original, instalacionInicial, destinoInic
             />
           </Bloque>
 
-          <Bloque titulo={esPedido ? t('stock.ord.el_pedido') : variasSalidas(accion.type) ? t('stock.proc.salidas') : t('stock.proc.salida')}>
+          <Bloque info="stock.proceso_salida" titulo={esPedido ? t('stock.ord.el_pedido') : variasSalidas(accion.type) ? t('stock.proc.salidas') : t('stock.proc.salida')}>
             {/* El proveedor ve lo pedido pero no lo cambia. */}
             <fieldset disabled={pedido === 'proveedor'} className="grid min-w-0 gap-4">
               {f.salidas.map((s, i) => (
@@ -245,7 +249,7 @@ function Formulario({ empresa, accion, original, instalacionInicial, destinoInic
             </fieldset>
           </Bloque>
 
-          <Bloque titulo={t('stock.proc.datos')}>
+          <Bloque info="stock.proceso_datos" titulo={t('stock.proc.datos')}>
             <div className="grid gap-5">
               <label className="grid gap-1.5 sm:max-w-xs">
                 <span className="text-sm font-semibold text-tinta-2">{t('stock.proc.fecha')}<span className="text-mal" aria-hidden="true"> *</span></span>

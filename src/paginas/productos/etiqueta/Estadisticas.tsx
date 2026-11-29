@@ -39,7 +39,7 @@ export function EstadisticasEtiqueta() {
 
   return (
     <div className="grid gap-5">
-      <Tarjeta id="visitas" titulo={t('productos.estadisticas.visitas')} ayuda={t('productos.estadisticas.visitas_ayuda')}>
+      <Tarjeta id="visitas" info="etiqueta.visitas" titulo={t('productos.estadisticas.visitas')} ayuda={t('productos.estadisticas.visitas_ayuda')}>
         <p className="font-titulo text-4xl font-semibold" aria-label={t('productos.estadisticas.visitas_total', { n: s.visits ?? 0 })}>{cifra(s.visits)}</p>
         {paises.length > 0 && (
           <ul className="mt-5 grid gap-2" aria-label={t('productos.estadisticas.por_pais')}>
@@ -64,7 +64,7 @@ export function EstadisticasEtiqueta() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         {([['autenticidad', s.authTrue, s.authFalse], ['origen', s.originTrue, s.originFalse]] as const).map(([clave, si, no]) => (
-          <Tarjeta key={clave} id={clave} titulo={t(`productos.estadisticas.${clave}`)} ayuda={t(`productos.estadisticas.${clave}_ayuda`)}>
+          <Tarjeta key={clave} id={clave} info={`etiqueta.${clave}`} titulo={t(`productos.estadisticas.${clave}`)} ayuda={t(`productos.estadisticas.${clave}_ayuda`)}>
             <dl className="grid grid-cols-3 gap-3 text-center">
               {([['total', (si ?? 0) + (no ?? 0)], ['correctas', si], ['fallidas', no]] as const).map(([k, n]) => (
                 <div key={k} className="rounded-lg bg-superficie-2 p-3">

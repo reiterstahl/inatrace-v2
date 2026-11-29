@@ -21,6 +21,7 @@ import { useEmpresaVista } from './Marco';
 import { Fichas, SiNo } from './piezas';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
 import { BarraGuardado, useCambiosEnVentana, useEnVentana } from '@/componentes/crear/enVentana';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/empresa/acciones/$accion');
 
@@ -120,11 +121,14 @@ function Formulario({ original, inicial, titulo }: { original: ApiProcessingActi
         <Link to="/empresa/acciones" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('empresa.acciones.titulo')}
         </Link>
-        <h2 className="mt-2 font-titulo text-2xl font-semibold break-words">{titulo}</h2>
+        <div className="flex items-center gap-1">
+          <h2 className="mt-2 font-titulo text-2xl font-semibold break-words">{titulo}</h2>
+          <PuntoInfo clave="empresa.accion" titulo={titulo} />
+        </div>
       </header>}
       {aviso && <Aviso tono="mal">{aviso}</Aviso>}
 
-      <Tarjeta id="que-hace" titulo={t('empresa.acciones.secciones.que_hace')}>
+      <Tarjeta id="que-hace" info="empresa.accion_que_hace" titulo={t('empresa.acciones.secciones.que_hace')}>
         <div className="grid gap-5">
           <Selector etiqueta={t('empresa.acciones.tipo')} value={tipo} error={msg(errores.tipo)} ayuda={tipo ? t(`empresa.acciones.tipos_ayuda.${tipo}`) : undefined} className="sm:max-w-sm" onChange={(e) => cambiar({ tipo: e.target.value as TipoAccion | '', deFinales: conDosTipos(e.target.value as TipoAccion) ? f.deFinales : null })}>
             <option value="">{t('stock.elegir')}</option>
@@ -222,7 +226,7 @@ function Formulario({ original, inicial, titulo }: { original: ApiProcessingActi
         </div>
       </Tarjeta>
 
-      <Tarjeta id="donde-empieza" titulo={t('empresa.acciones.secciones.donde')} ayuda={t('empresa.acciones.donde_ayuda')}>
+      <Tarjeta id="donde-empieza" info="empresa.accion_donde" titulo={t('empresa.acciones.secciones.donde')} ayuda={t('empresa.acciones.donde_ayuda')}>
         <Fichas
           etiqueta={t('empresa.instalaciones.titulo')}
           elegidos={f.instalaciones.map((x) => ({ id: x.id!, nombre: nombreInstalacion(x) }))}
@@ -232,7 +236,7 @@ function Formulario({ original, inicial, titulo }: { original: ApiProcessingActi
         />
       </Tarjeta>
 
-      <Tarjeta id="nombre-accion" titulo={t('empresa.acciones.secciones.nombre')}>
+      <Tarjeta id="nombre-accion" info="empresa.accion_nombre" titulo={t('empresa.acciones.secciones.nombre')}>
         <div className="grid gap-4 sm:grid-cols-2 [&>*]:min-w-0">
           {IDIOMAS_ACCION.map((x) => (
             <div key={x} role="group" aria-label={t(`productos.idiomas.${x}`)} className="grid content-start gap-3 rounded-lg border border-linea p-3">
@@ -247,7 +251,7 @@ function Formulario({ original, inicial, titulo }: { original: ApiProcessingActi
         </div>
       </Tarjeta>
 
-      <Tarjeta id="evidencias" titulo={t('empresa.acciones.secciones.evidencias')} ayuda={t('empresa.acciones.evidencias_ayuda')}>
+      <Tarjeta id="evidencias" info="empresa.accion_evidencias" titulo={t('empresa.acciones.secciones.evidencias')} ayuda={t('empresa.acciones.evidencias_ayuda')}>
         <div className="grid gap-6">
           <div className="grid gap-3">
             <Fichas

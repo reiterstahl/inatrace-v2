@@ -19,26 +19,58 @@ type Props = {
 };
 
 /**
- * Punto «?» del modo ayuda. En una computadora la ficha se abre al pasar el mouse y se fija con un
- * clic; en el celular se abre con un toque, como hoja desde abajo. Con el teclado: Enter o espacio,
- * y Esc la cierra. Solo uno abierto a la vez.
+ * Punto «?» del modo ayuda: qué cambió y cómo se llamaba antes. En una computadora la ficha se abre
+ * al pasar el mouse y se fija con un clic; en el celular se abre con un toque, como hoja desde abajo.
+ * Con el teclado: Enter o espacio, y Esc la cierra. Solo uno abierto a la vez (entre todos los puntos).
  */
 export function PuntoAyuda({ id, ilustracion, className }: Props) {
+  const { t, i18n } = useTranslation();
   const visible = useAyudaVisible();
   if (!visible) return null;
-  return <Punto id={id} ilustracion={ilustracion} className={className} />;
+  const titulo = t(`guia.puntos.${id}.titulo`);
+  const antes = i18n.exists(`guia.puntos.${id}.antes`) ? t(`guia.puntos.${id}.antes`) : null;
+  return (
+    <Punto
+      clave={`ayuda:${id}`}
+      dato={id}
+      etiqueta={t('guia.punto', { tema: titulo })}
+      titulo={titulo}
+      className={className}
+      marca={<span className="guia-punto grid size-5.25 place-items-center rounded-full border-[1.5px] border-superficie bg-guia text-[0.6875rem] font-bold text-sobre-guia shadow-suave">?</span>}
+    >
+      {ilustracion && <Ilustracion tipo={ilustracion} />}
+      <p className="text-sm leading-relaxed text-tinta-2">{t(`guia.puntos.${id}.texto`)}</p>
+      {antes && (
+        <p className="rounded-lg bg-acento-suave px-3 py-2 text-sm text-tinta">
+          <strong className="font-semibold">{t('guia.antes')}</strong> {antes}
+        </p>
+      )}
+    </Punto>
+  );
 }
 
-function Punto({ id, ilustracion, className }: Props) {
-  const { t, i18n } = useTranslation();
-  const abierto = usePuntoAbierto() === id;
+type PropsPunto = {
+  /** Único entre todos los puntos de la pantalla (uno abierto a la vez). */
+  clave: string;
+  /** Para las pruebas: data-punto-ayuda o data-punto-info. */
+  dato: string;
+  info?: boolean;
+  etiqueta: string;
+  titulo: React.ReactNode;
+  marca: React.ReactNode;
+  className?: string;
+  children: React.ReactNode;
+};
+
+/** El botón y su ficha, comunes al punto «?» y al punto «i». */
+export function Punto({ clave, dato, info, etiqueta, titulo, marca, className, children }: PropsPunto) {
+  const { t } = useTranslation();
+  const abierto = usePuntoAbierto() === clave;
   const boton = useRef<HTMLButtonElement>(null);
   const ficha = useRef<HTMLDivElement>(null);
   const porMouse = useRef(false);
   const espera = useRef<number | undefined>(undefined);
   const idFicha = useId();
-  const titulo = t(`guia.puntos.${id}.titulo`);
-  const antes = i18n.exists(`guia.puntos.${id}.antes`) ? t(`guia.puntos.${id}.antes`) : null;
 
   const cancelar = () => window.clearTimeout(espera.current);
   const cerrarLuego = () => {
@@ -49,8 +81,8 @@ function Punto({ id, ilustracion, className }: Props) {
   // Al salir de la pantalla, la ficha se va con el punto.
   useEffect(() => () => {
     cancelar();
-    if (puntoAbierto() === id) abrirPunto(null);
-  }, [id]);
+    if (puntoAbierto() === clave) abrirPunto(null);
+  }, [clave]);
 
   useEffect(() => {
     if (!abierto) return;
@@ -77,17 +109,17 @@ function Punto({ id, ilustracion, className }: Props) {
       <button
         ref={boton}
         type="button"
-        aria-label={t('guia.punto', { tema: titulo })}
+        aria-label={etiqueta}
         aria-expanded={abierto}
         aria-controls={abierto ? idFicha : undefined}
-        data-punto-ayuda={id}
+        {...{ [info ? 'data-punto-info' : 'data-punto-ayuda']: dato }}
         onPointerEnter={(e) => {
           // En el celular (hoja desde abajo) solo se abre con un toque.
           if (e.pointerType !== 'mouse' || esCelular()) return;
           cancelar();
           if (!abierto) {
             porMouse.current = true;
-            abrirPunto(id);
+            abrirPunto(clave);
           }
         }}
         onPointerLeave={(e) => e.pointerType === 'mouse' && cerrarLuego()}
@@ -97,28 +129,22 @@ function Punto({ id, ilustracion, className }: Props) {
           if (abierto && !porMouse.current) abrirPunto(null);
           else {
             porMouse.current = false;
-            abrirPunto(id);
+            abrirPunto(clave);
           }
         }}
         className={clsx('z-10 grid size-11 shrink-0 place-items-center rounded-full', className)}
       >
-        <span className="guia-punto grid size-7 place-items-center rounded-full border-2 border-superficie bg-guia text-sm font-bold text-sobre-guia shadow-suave">?</span>
+        {marca}
       </button>
       {abierto && (
-        <Ficha refFicha={ficha} ancla={boton} id={idFicha} onPointerEnter={cancelar} onPointerLeave={(e) => e.pointerType === 'mouse' && cerrarLuego()}>
+        <Ficha refFicha={ficha} ancla={boton} id={idFicha} etiqueta={info ? t('guia.ficha_info') : t('guia.ficha')} onPointerEnter={cancelar} onPointerLeave={(e) => e.pointerType === 'mouse' && cerrarLuego()}>
           <div className="flex items-start justify-between gap-3">
-            <h2 className="pt-1 font-semibold">{titulo}</h2>
+            <h2 className="flex items-center gap-2 pt-1 font-semibold">{titulo}</h2>
             <button type="button" onClick={() => { abrirPunto(null); boton.current?.focus(); }} aria-label={t('guia.cerrar')} className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-lg text-tinta-2 hover:bg-superficie-2">
               <Icono nombre="cerrar" className="size-4" />
             </button>
           </div>
-          {ilustracion && <Ilustracion tipo={ilustracion} />}
-          <p className="text-sm leading-relaxed text-tinta-2">{t(`guia.puntos.${id}.texto`)}</p>
-          {antes && (
-            <p className="rounded-lg bg-acento-suave px-3 py-2 text-sm text-tinta">
-              <strong className="font-semibold">{t('guia.antes')}</strong> {antes}
-            </p>
-          )}
+          {children}
         </Ficha>
       )}
     </>
@@ -129,14 +155,14 @@ type PropsFicha = {
   refFicha: React.RefObject<HTMLDivElement | null>;
   ancla: React.RefObject<HTMLButtonElement | null>;
   id: string;
+  etiqueta: string;
   children: React.ReactNode;
   onPointerEnter: () => void;
   onPointerLeave: (e: React.PointerEvent) => void;
 };
 
 /** La ficha va en el body, con posición fija: así no la corta una barra con desplazamiento. */
-function Ficha({ refFicha, ancla, id, children, onPointerEnter, onPointerLeave }: PropsFicha) {
-  const { t } = useTranslation();
+function Ficha({ refFicha, ancla, id, etiqueta, children, onPointerEnter, onPointerLeave }: PropsFicha) {
   const [celular] = useState(esCelular);
   const [lugar, setLugar] = useState<{ top: number; left: number } | null>(null);
 
@@ -168,7 +194,7 @@ function Ficha({ refFicha, ancla, id, children, onPointerEnter, onPointerLeave }
     return createPortal(
       <>
         <div className="fixed inset-0 z-40 bg-black/40" aria-hidden="true" />
-        <div ref={refFicha} id={id} role="dialog" aria-label={t('guia.ficha')} className="guia-hoja fixed inset-x-0 bottom-0 z-50 grid max-h-[80dvh] gap-3 overflow-y-auto rounded-t-2xl border-t border-linea bg-superficie px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-tinta shadow-alta">
+        <div ref={refFicha} id={id} role="dialog" aria-label={etiqueta} className="guia-hoja fixed inset-x-0 bottom-0 z-50 grid max-h-[80dvh] gap-3 overflow-y-auto rounded-t-2xl border-t border-linea bg-superficie px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-tinta shadow-alta">
           <span aria-hidden="true" className="mx-auto h-1 w-10 rounded-full bg-linea-fuerte" />
           {children}
         </div>
@@ -182,11 +208,11 @@ function Ficha({ refFicha, ancla, id, children, onPointerEnter, onPointerLeave }
       ref={refFicha}
       id={id}
       role="dialog"
-      aria-label={t('guia.ficha')}
+      aria-label={etiqueta}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
       style={{ top: lugar?.top ?? 0, left: lugar?.left ?? 0, visibility: lugar ? 'visible' : 'hidden' }}
-      className="guia-ficha fixed z-50 grid w-[min(21rem,calc(100vw-1.5rem))] gap-3 rounded-caja border border-linea bg-superficie p-4 text-tinta shadow-alta"
+      className="guia-ficha fixed z-50 grid max-h-[min(75dvh,34rem)] w-[min(22rem,calc(100vw-1.5rem))] gap-3 overflow-y-auto rounded-caja border border-linea bg-superficie p-4 text-tinta shadow-alta"
     >
       {children}
     </div>,

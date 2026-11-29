@@ -9,6 +9,20 @@ const PANTALLAS = ['', 'productores', 'stock/entregas', 'stock/todo?inst=11', 's
 
 test('ninguna pantalla es más ancha que la ventana', async ({ page }) => {
   test.setTimeout(PANTALLAS.length * 6_000); // recorre todas las pantallas en una sola prueba
+  await recorrer(page);
+});
+
+// Los puntos «?» e «i» del modo ayuda suman ancho junto a títulos y botones: en el celular tampoco
+// pueden desbordar.
+test('con el modo ayuda encendido tampoco', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'el ancho justo es el del celular');
+  test.setTimeout(PANTALLAS.length * 6_000);
+  await page.addInitScript(() => localStorage.setItem('inatrace.guia.7', JSON.stringify({ ofrecido: true, ayuda: true })));
+  await recorrer(page);
+  await expect(page.locator('[data-punto-info]').first()).toBeVisible();
+});
+
+async function recorrer(page: import('@playwright/test').Page) {
   await page.goto('ingreso');
   await page.getByLabel('Correo electrónico').fill('demo@inatrace.local');
   await page.getByLabel('Contraseña').fill('demo1234');
@@ -22,7 +36,7 @@ test('ninguna pantalla es más ancha que la ventana', async ({ page }) => {
     expect(medidas.documento, `ancho del documento en /${ruta}`).toBeLessThanOrEqual(medidas.ventana);
     expect(medidas.visible, `zoom de la ventana en /${ruta}`).toBe(medidas.ventana);
   }
-});
+}
 
 // La administración tiene una entrada más en la barra.
 test('con la administración del sistema tampoco', async ({ page }) => {

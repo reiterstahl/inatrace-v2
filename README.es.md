@@ -66,7 +66,7 @@ interfaz actual y cada enlace viejo (incluidos los QR ya impresos) lleva a su eq
 
 Empezó como iniciativa propia de Rolando QR. El plan completo
 está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase, en
-[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.14**.
+[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.15**.
 
 ## Vistas previas
 
@@ -148,8 +148,12 @@ está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase
 - Al final se elige si se activa el **modo ayuda**: puntos «?» en las partes clave de Stock, Entregas,
   Productores, Productos, Empresa y Administración. Cada uno abre una ficha con qué es, para qué sirve,
   el nombre anterior y, en algunos, una animación corta.
-- La ficha se abre al pasar el mouse (y se fija con un clic); en el celular, con un toque, como hoja
-  desde abajo. También con el teclado (Enter, y Esc para cerrar).
+- Además, puntos **«i»** junto al título de cada pantalla y de cada sección de los formularios (unos
+  120): qué es, para qué sirve y lo clave para usarla, solo texto (con negritas y listas). Los textos
+  están en los archivos de traducción (`guia.info.*`), así se revisan y se traducen sin tocar código.
+- Las fichas se abren al pasar el mouse (y se fijan con un clic); en el celular, con un toque, como hoja
+  desde abajo. También con el teclado (Enter, y Esc para cerrar). Los dos tipos de punto aparecen y se
+  van con el modo ayuda.
 - El botón **«Modo ayuda»** de la barra lo prende y lo apaga; tiene el mismo tamaño encendido o apagado.
 - En **Mi perfil → Modo guiado** se apaga del todo (sin botón, sin puntos y sin recorrido) o se vuelve
   a ver el recorrido.
@@ -379,8 +383,8 @@ Tres niveles, del más rápido al más cercano a producción (cifras al 29.11.20
 
 | Nivel | Herramienta | Cantidad | Qué cubre |
 |---|---|---|---|
-| Unitarias | Vitest | 171 | Lógica pura: armado de fichas sobre el original, validaciones, permisos por rol, agrupaciones |
-| De punta a punta, simuladas | Playwright + MSW | 228 | Cada flujo en **escritorio y celular**, más pruebas que recorren todas las pantallas y la barra en diez anchos buscando desbordes |
+| Unitarias | Vitest | 172 | Lógica pura: armado de fichas sobre el original, validaciones, permisos por rol, agrupaciones |
+| De punta a punta, simuladas | Playwright + MSW | 232 | Cada flujo en **escritorio y celular**, más pruebas que recorren todas las pantallas y la barra en diez anchos buscando desbordes |
 | Contra un backend real | Playwright | 44 | Los mismos flujos contra una copia aislada de INATrace, verificando lo guardado por la API |
 
 ```bash

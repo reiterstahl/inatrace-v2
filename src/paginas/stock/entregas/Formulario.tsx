@@ -25,6 +25,7 @@ import { EstadoPagoChip } from '../pagos/Lista';
 import { puedePagarse } from '@/util/pago';
 import { fechaCorta } from '@/util/fecha';
 import { confirmar, confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const rutaNueva = getRouteApi('/portal/stock/entregas/nueva');
 const rutaFicha = getRouteApi('/portal/stock/entregas/$id');
@@ -202,7 +203,10 @@ function Formulario({
             <Link to="/stock/entregas" search={{ inst: original?.facility?.id ?? v.instalacion ?? undefined }} className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
               <Icono nombre="volver" className="size-4" /> {t('stock.entregas.titulo')}
             </Link>
-            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{titulo}</h1>
+            <div className="flex items-center gap-1">
+              <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{titulo}</h1>
+              <PuntoInfo clave="stock.entrega" titulo={titulo} />
+            </div>
             {original && (
               <p className="mt-1 flex flex-wrap items-center gap-3 text-sm text-tinta-2">
                 <span>{original.identifier}</span>
@@ -223,7 +227,7 @@ function Formulario({
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="grid gap-6">
-            <Bloque titulo={t('stock.entrega.origen')}>
+            <Bloque info="stock.entrega_origen" titulo={t('stock.entrega.origen')}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <SelectorE nombre="instalacion" etiqueta={t('stock.instalacion')} requerido comoNumero crear={crearInstalacion} disabled={!!original}>
                   <option value="">{t('stock.elegir')}</option>
@@ -316,7 +320,7 @@ function Formulario({
               )}
             </Bloque>
 
-            <Bloque titulo={t('stock.entrega.cantidad')}>
+            <Bloque info="stock.entrega_cantidad" titulo={t('stock.entrega.cantidad')}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <SelectorE nombre="semiproducto" etiqueta={t('stock.semiproducto')} requerido comoNumero disabled={!v.instalacion}>
                   <option value="">{v.instalacion ? t('stock.elegir') : t('stock.entrega.primero_instalacion')}</option>
@@ -328,7 +332,7 @@ function Formulario({
               </div>
             </Bloque>
 
-            <Bloque titulo={t('stock.entrega.precio_pago')}>
+            <Bloque info="stock.entrega_precio" titulo={t('stock.entrega.precio_pago')}>
               <div className="grid gap-5 sm:grid-cols-2">
                 {mostrar.precioDespues && (
                   <label className="flex cursor-pointer items-start gap-3 text-sm sm:col-span-2">
@@ -351,7 +355,7 @@ function Formulario({
             </Bloque>
 
             {(mostrar.organico || mostrar.mujeres) && (
-              <Bloque titulo={t('stock.entrega.caracteristicas')}>
+              <Bloque info="stock.entrega_caracteristicas" titulo={t('stock.entrega.caracteristicas')}>
                 <div className="flex flex-wrap gap-8">
                   {mostrar.organico && <SiNoE nombre="organico" etiqueta={t('stock.entrega.organico')} requerido={!!inst?.displayOrganic} />}
                   {mostrar.mujeres && <SiNoE nombre="mujeres" etiqueta={t('stock.entregas.cafe_mujeres')} requerido={!!inst?.displayWomenOnly} />}
@@ -359,7 +363,7 @@ function Formulario({
               </Bloque>
             )}
 
-            <Bloque titulo={t('stock.entrega.comentarios')}>
+            <Bloque info="stock.entrega_comentarios" titulo={t('stock.entrega.comentarios')}>
               <textarea aria-label={t('stock.entrega.comentarios')} rows={3} className={CONTROL + ' py-2.5'} {...form.register('comentarios')} />
             </Bloque>
           </div>

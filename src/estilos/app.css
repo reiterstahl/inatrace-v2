@@ -272,7 +272,7 @@
   }
   70%,
   100% {
-    box-shadow: 0 0 0 10px rgb(240 166 58 / 0);
+    box-shadow: 0 0 0 8px rgb(240 166 58 / 0);
   }
 }
 @keyframes guia-sube {

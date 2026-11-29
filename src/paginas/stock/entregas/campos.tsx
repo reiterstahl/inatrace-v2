@@ -3,6 +3,7 @@ import { useFormContext, type FieldValues } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { clsx } from 'clsx';
 import { aDecimal, aNumeroONulo } from './esquema';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 /** Ruta del campo: "bruto" en una entrega, "filas.2.bruto" en la masiva. */
 type Campo = string;
@@ -134,11 +135,14 @@ export function SiNoE({ nombre, etiqueta, requerido }: { nombre: Campo; etiqueta
   );
 }
 
-export function Bloque({ titulo, children, className }: { titulo: string; children: ReactNode; className?: string }) {
+export function Bloque({ titulo, children, className, info }: { titulo: string; children: ReactNode; className?: string; /** Clave del punto «i» (guia.info.<info>). */ info?: string }) {
   const id = useId();
   return (
     <section aria-labelledby={id} className={clsx('rounded-caja border border-linea bg-superficie p-5 shadow-suave sm:p-6', className)}>
-      <h2 id={id} className="mb-5 font-titulo text-xl font-semibold">{titulo}</h2>
+      <div className="mb-5 flex items-center gap-1">
+        <h2 id={id} className="font-titulo text-xl font-semibold">{titulo}</h2>
+        {info && <PuntoInfo clave={info} titulo={titulo} />}
+      </div>
       {children}
     </section>
   );

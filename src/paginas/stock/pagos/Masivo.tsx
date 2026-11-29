@@ -32,6 +32,7 @@ import { CONTROL } from '../entregas/campos';
 import { MensajeError, NumeroConUnidad } from '../procesamiento/piezas';
 import { EstadoPagoChip } from './Lista';
 import { confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const rutaNuevo = getRouteApi('/portal/stock/pagos/masivo/nuevo');
 const rutaVer = getRouteApi('/portal/stock/pagos/masivo/$id');
@@ -112,7 +113,10 @@ function Formulario({ empresa, monedaEmpresa, entregas }: { empresa: number; mon
         <Link to="/stock/entregas" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('stock.entregas.titulo')}
         </Link>
-        <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.pagos.masivo_nuevo')}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.pagos.masivo_nuevo')}</h1>
+          <PuntoInfo clave="stock.pago_masivo" titulo={t('stock.pagos.masivo_nuevo')} />
+        </div>
         <p className="mt-1 max-w-2xl text-tinta-2">{t('stock.pagos.masivo_descripcion')}</p>
       </header>
 
@@ -298,7 +302,10 @@ export function PagoMasivoVer() {
         <Link to="/stock/pagos" search={{ vista: 'masivos' }} className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('stock.pagos.vista_masivos')}
         </Link>
-        <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.pagos.masivo_titulo', { monto: dinero(b.totalAmount, b.currency, i18n.language) })}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.pagos.masivo_titulo', { monto: dinero(b.totalAmount, b.currency, i18n.language) })}</h1>
+          <PuntoInfo clave="stock.pago_masivo" titulo={t('stock.pagos.masivo_titulo', { monto: dinero(b.totalAmount, b.currency, i18n.language) })} />
+        </div>
       </header>
       <dl className="grid gap-x-6 gap-y-4 rounded-caja border border-linea bg-superficie p-5 shadow-suave sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
         {datos.map(([k, v]) => (

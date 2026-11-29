@@ -13,6 +13,7 @@ import { LISTAS_CADENA, armarCadena, formDesdeCadena, permisosCadena, validarCad
 import { Fichas } from '../empresa/piezas';
 import { Tarjeta } from '../productos/piezas';
 import { confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/administracion/cadenas/$id');
 const idioma = (l: string) => l.slice(0, 2).toUpperCase() as 'ES' | 'EN' | 'DE' | 'RW';
@@ -86,7 +87,10 @@ function FormularioCadena({ original }: { original?: ApiValueChain }) {
   return (
     <div className="grid gap-5">
       {volver}
-      <h2 className="font-titulo text-2xl font-semibold tracking-tight break-words">{original ? original.name : t('administracion.cadenas.nueva')}</h2>
+      <div className="flex items-center gap-1">
+        <h2 className="font-titulo text-2xl font-semibold tracking-tight break-words">{original ? original.name : t('administracion.cadenas.nueva')}</h2>
+        <PuntoInfo clave="admin.cadena" titulo={original ? original.name : t('administracion.cadenas.nueva')} />
+      </div>
       {!editable && (
         <Aviso tono="info">{original?.valueChainStatus === 'DISABLED' && yo.role === 'SYSTEM_ADMIN' ? t('administracion.cadenas.desactivada_lectura') : t('administracion.cadenas.solo_lectura')}</Aviso>
       )}
@@ -94,7 +98,7 @@ function FormularioCadena({ original }: { original?: ApiValueChain }) {
       {catalogos.isError && <EstadoError texto={catalogos.error.message} reintentar={() => void catalogos.refetch()} />}
 
       <fieldset disabled={!editable} className="grid min-w-0 gap-5">
-        <Tarjeta id="basico" titulo={t('administracion.cadenas.basico')}>
+        <Tarjeta id="basico" info="admin.cadena_basico" titulo={t('administracion.cadenas.basico')}>
           <div className="grid gap-5 sm:grid-cols-2">
             <Campo etiqueta={<>{t('administracion.cadenas.nombre')} <span className="text-mal" aria-hidden>*</span></>} value={f.nombre} onChange={(e) => cambiar({ nombre: e.target.value })} maxLength={255} error={req('nombre')} />
             <Selector etiqueta={<>{t('administracion.cadenas.tipo_producto')} <span className="text-mal" aria-hidden>*</span></>} value={f.tipoProducto} onChange={(e) => cambiar({ tipoProducto: e.target.value })} error={req('tipoProducto')}>
@@ -106,7 +110,7 @@ function FormularioCadena({ original }: { original?: ApiValueChain }) {
           </div>
         </Tarjeta>
 
-        <Tarjeta id="configuracion" titulo={t('administracion.cadenas.configuracion')} ayuda={t('administracion.cadenas.configuracion_ayuda')}>
+        <Tarjeta id="configuracion" info="admin.cadena_configuracion" titulo={t('administracion.cadenas.configuracion')} ayuda={t('administracion.cadenas.configuracion_ayuda')}>
           <div className="grid gap-6">
             {LISTAS_CADENA.map((lista) => (
               <Fichas

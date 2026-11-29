@@ -14,6 +14,7 @@ import { fechaCorta } from '@/util/fecha';
 import { cantidad, nombreInstalacion } from '@/util/formato';
 import { puedePagarseOrden } from '@/util/pago';
 import { confirmar } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/stock/ordenes/');
 
@@ -69,7 +70,10 @@ function Contenido({ empresa }: { empresa: number }) {
     <div className="grid gap-6 [&>*]:min-w-0">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('stock.ord.titulo')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('stock.ord.titulo')}</h1>
+            <PuntoInfo clave="stock.ordenes" titulo={t('stock.ord.titulo')} />
+          </div>
           <p className="mt-1 max-w-2xl text-tinta-2">{recibidas ? t('stock.ord.descripcion_recibidas') : t('stock.ord.descripcion_emitidas')}</p>
         </div>
         {!recibidas && (

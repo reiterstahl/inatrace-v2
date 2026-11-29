@@ -18,6 +18,7 @@ import { cantidad, dinero, nombreInstalacion } from '@/util/formato';
 import { MONEDAS, aApiMasiva, filaVacia, formasPagoPosibles, masivaVacia, resolverMasiva, type FormMasiva } from './esquema';
 import { Bloque, CampoE, SelectorE, SiNoE } from './campos';
 import { confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/stock/entregas/masiva');
 
@@ -144,13 +145,16 @@ function Formulario({ empresa, instalaciones, usuarios, defecto }: { empresa: nu
           <Link to="/stock/entregas" search={{ inst: v.instalacion ?? undefined }} className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
             <Icono nombre="volver" className="size-4" /> {t('stock.entregas.titulo')}
           </Link>
-          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.entregas.masiva')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.entregas.masiva')}</h1>
+            <PuntoInfo clave="stock.masiva" titulo={t('stock.entregas.masiva')} />
+          </div>
           <p className="mt-1 max-w-2xl text-tinta-2">{t('stock.masiva.descripcion')}</p>
         </header>
 
         {aviso && <Aviso tono="mal">{aviso}</Aviso>}
 
-        <Bloque titulo={t('stock.masiva.comunes')}>
+        <Bloque info="stock.masiva_comunes" titulo={t('stock.masiva.comunes')}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <SelectorE nombre="instalacion" etiqueta={t('stock.instalacion')} requerido comoNumero crear={crearInstalacion}>
               <option value="">{t('stock.elegir')}</option>

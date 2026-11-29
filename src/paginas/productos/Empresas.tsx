@@ -53,7 +53,7 @@ export function EmpresasProducto() {
   return (
     <div className="grid gap-6">
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
-      <Tarjeta id="asociadas" titulo={t('productos.empresas.titulo')} ayuda={admin.puede ? t('productos.empresas.ayuda_admin') : t('productos.empresas.ayuda')}>
+      <Tarjeta id="asociadas" info="producto.empresas" titulo={t('productos.empresas.titulo')} ayuda={admin.puede ? t('productos.empresas.ayuda_admin') : t('productos.empresas.ayuda')}>
         <div className="grid gap-5">
           {ROLES.filter((r) => r !== 'ROASTER' || asociadas.some((a) => a.type === r)).map((rol) => {
             const del = asociadas.filter((a) => a.type === rol);
@@ -157,7 +157,7 @@ function Acuerdos({ editable, alAvisar }: { editable: boolean; alAvisar: (a: { t
 
   return (
     <Tarjeta
-      id="acuerdos"
+      id="acuerdos" info="producto.acuerdos"
       titulo={t('productos.acuerdos.titulo')}
       ayuda={t('productos.acuerdos.ayuda')}
       acciones={editable && (

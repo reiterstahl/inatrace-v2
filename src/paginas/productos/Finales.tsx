@@ -43,7 +43,7 @@ export function FinalesProducto() {
     <div className="grid gap-6">
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
       <Tarjeta
-        id="finales"
+        id="finales" info="producto.finales"
         titulo={t('productos.finales.titulo')}
         ayuda={t('productos.finales.ayuda')}
         acciones={editable && !editando && (

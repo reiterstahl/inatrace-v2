@@ -8,6 +8,7 @@ import { Boton } from '@/componentes/ui/Boton';
 import { CodigoQr, svgQr } from '@/componentes/ui/CodigoQr';
 import { Icono } from '@/componentes/ui/Icono';
 import { urlQr } from '@/util/entorno';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 /**
  * QR de un lote que pasó por "generar código QR": el mismo que imprime la versión actual. Apunta a
@@ -57,7 +58,10 @@ export function PanelQr({ orden }: { orden: ApiStockOrder }) {
 
   return (
     <section aria-labelledby={idEtiqueta + '-t'} className="rounded-caja border border-linea bg-superficie p-5 shadow-suave sm:p-6">
-      <h2 id={idEtiqueta + '-t'} className="font-titulo text-lg font-semibold">{t('stock.qr.titulo')}</h2>
+      <div className="flex items-center gap-1">
+        <h2 id={idEtiqueta + '-t'} className="font-titulo text-lg font-semibold">{t('stock.qr.titulo')}</h2>
+        <PuntoInfo clave="stock.qr" titulo={t('stock.qr.titulo')} />
+      </div>
       <p className="mt-1 text-sm text-tinta-2">
         {t('stock.qr.descripcion', { producto: final ? `${final.name}${final.product?.name ? ` (${final.product.name})` : ''}` : '—' })}
       </p>

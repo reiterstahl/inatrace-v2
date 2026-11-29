@@ -12,6 +12,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { Interruptor } from '@/componentes/ui/Interruptor';
 import { useGuiaActual } from '@/componentes/guia/contexto';
 import { pedirRecorrido } from '@/util/guia';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 export function Perfil() {
   const { t } = useTranslation();
@@ -32,7 +33,10 @@ export function Perfil() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('perfil.titulo')}</h1>
+      <div className="flex items-center gap-1">
+        <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('perfil.titulo')}</h1>
+        <PuntoInfo clave="portal.perfil" titulo={t('perfil.titulo')} />
+      </div>
 
       <form onSubmit={enviar} className="mt-8 grid gap-6 rounded-caja border border-linea bg-superficie p-6 shadow-suave">
         <h2 className="font-semibold">{t('perfil.datos')}</h2>

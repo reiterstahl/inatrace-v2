@@ -20,6 +20,7 @@ import {
 import { NumeroConUnidad } from '../stock/procesamiento/piezas';
 import { useProducto } from './Marco';
 import { confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const SelectorPuntos = lazy(() => import('@/componentes/mapa/SelectorPuntos'));
 
@@ -99,7 +100,10 @@ function Formulario({ empresa, original, cadenas }: { empresa: number; original:
           <Link to="/productos" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
             <Icono nombre="volver" className="size-4" /> {t('productos.titulo')}
           </Link>
-          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{nombre}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{nombre}</h1>
+            <PuntoInfo clave="producto.nuevo" titulo={nombre} />
+          </div>
         </header>
       )}
 
@@ -354,7 +358,10 @@ function Seccion({ id, ayuda, children }: { id: Seccion; ayuda?: string; childre
   const { t } = useTranslation();
   return (
     <section id={id} aria-labelledby={`${id}-titulo`} className="scroll-mt-24 rounded-caja border border-linea bg-superficie p-5 shadow-suave sm:p-6">
-      <h2 id={`${id}-titulo`} className="font-titulo text-xl font-semibold">{t(`productos.secciones.${id}`)}</h2>
+      <div className="flex items-center gap-1">
+        <h2 id={`${id}-titulo`} className="font-titulo text-xl font-semibold">{t(`productos.secciones.${id}`)}</h2>
+        <PuntoInfo clave={`producto.ficha_${id}`} titulo={t(`productos.secciones.${id}`)} />
+      </div>
       {ayuda && <p className="mt-1 text-sm text-tinta-2">{ayuda}</p>}
       <div className="mt-5">{children}</div>
     </section>

@@ -51,7 +51,7 @@ export function ClientesEmpresa() {
     <div className="grid gap-5">
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
       <Tarjeta
-        id="clientes"
+        id="clientes" info="empresa.clientes"
         titulo={t('empresa.clientes.titulo')}
         ayuda={t('empresa.clientes.ayuda')}
         acciones={!editando && (

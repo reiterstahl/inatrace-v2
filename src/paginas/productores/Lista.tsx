@@ -13,6 +13,7 @@ import { coordenadasDe, nombreCompleto, ubicacionCorta } from '@/util/productor'
 import type { ParcelaEnMapa } from '@/componentes/mapa/MapaParcelas';
 import { confirmar } from '@/componentes/ui/Confirmar';
 import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const MapaParcelas = lazy(() => import('@/componentes/mapa/MapaParcelas'));
 const ruta = getRouteApi('/portal/productores/');
@@ -67,7 +68,10 @@ function Contenido({ empresa, nombreEmpresa }: { empresa: number; nombreEmpresa:
     <div className="grid gap-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('productores.titulo')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('productores.titulo')}</h1>
+            <PuntoInfo clave="productores.lista" titulo={t('productores.titulo')} />
+          </div>
           <p className="mt-1 text-tinta-2">{consulta.data ? t('productores.subtitulo', { count: total, empresa: nombreEmpresa }) : nombreEmpresa}</p>
         </div>
         <div className="flex flex-wrap gap-2">

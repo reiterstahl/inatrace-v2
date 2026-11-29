@@ -17,6 +17,7 @@ import {
 import { Bloque, CONTROL } from '../entregas/campos';
 import { Etiqueta, MensajeError, NumeroConUnidad } from '../procesamiento/piezas';
 import { confirmarSalida } from '@/componentes/ui/Confirmar';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const rutaVuelta = getRouteApi('/portal/stock/beyco');
 const rutaOferta = getRouteApi('/portal/stock/beyco/oferta');
@@ -70,7 +71,10 @@ export function OfertaBeycoPagina() {
           <Link to="/stock/todo" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
             <Icono nombre="volver" className="size-4" /> {t('stock.pestanas.stock')}
           </Link>
-          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.beyco.titulo')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.beyco.titulo')}</h1>
+            <PuntoInfo clave="stock.beyco" titulo={t('stock.beyco.titulo')} />
+          </div>
         </header>
         <Aviso tono="info" titulo={t('stock.beyco.conectar_titulo')}>{t('stock.beyco.conectar_texto')}</Aviso>
         <Boton className="justify-self-start" onClick={() => irAAutorizar(empresa.id, ids)}>
@@ -149,7 +153,10 @@ function Formulario({ empresa, inicial }: { empresa: number; inicial: OfertaBeyc
           <Link to="/stock/todo" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
             <Icono nombre="volver" className="size-4" /> {t('stock.pestanas.stock')}
           </Link>
-          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.beyco.titulo')}</h1>
+          <div className="flex items-center gap-1">
+            <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.beyco.titulo')}</h1>
+            <PuntoInfo clave="stock.beyco" titulo={t('stock.beyco.titulo')} />
+          </div>
           <p className="mt-1 max-w-2xl text-tinta-2">{t('stock.beyco.descripcion', { count: f.cafes.length })}</p>
         </div>
         <Boton variante="fantasma" onClick={() => { olvidarBeyco(); void navegar({ to: '/stock/todo' }); }}>
@@ -158,7 +165,7 @@ function Formulario({ empresa, inicial }: { empresa: number; inicial: OfertaBeyc
       </header>
       {aviso && <Aviso tono="mal">{aviso}</Aviso>}
 
-      <Bloque titulo={t('stock.beyco.la_oferta')}>
+      <Bloque info="stock.beyco_oferta" titulo={t('stock.beyco.la_oferta')}>
         <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
           <Campo id={ids.titulo} etiqueta={t('stock.beyco.titulo_oferta')} error={err('titulo')} ayuda={t('stock.beyco.titulo_ayuda', { n: f.titulo.trim().length })}>
             <input id={ids.titulo} value={f.titulo} maxLength={120} aria-invalid={!!err('titulo')} onChange={(e) => cambiar({ titulo: e.target.value })} className={CONTROL + ' h-11'} />
@@ -205,7 +212,7 @@ function Cafe({ n, cafe: c, errores, alCambiar }: { n: number; cafe: CafeBeyco; 
   );
 
   return (
-    <Bloque titulo={t('stock.beyco.cafe', { n, lote: c.lote })}>
+    <Bloque info="stock.beyco_cafe" titulo={t('stock.beyco.cafe', { n, lote: c.lote })}>
       <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
         <Campo id={ids.nombre} etiqueta={t('stock.beyco.nombre_cafe')} error={err('nombre')}>
           <input id={ids.nombre} value={c.nombre} aria-invalid={!!err('nombre')} onChange={(e) => alCambiar({ nombre: e.target.value })} className={CONTROL + ' h-11'} />

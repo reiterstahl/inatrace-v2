@@ -8,6 +8,7 @@ import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
 import { useEmpresaActual } from '@/util/empresa';
 import { nombreInstalacion } from '@/util/formato';
 import { accionesDeInstalacion } from '@/util/procesamiento';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ICONO_TIPO: Record<string, NombreIcono> = { PROCESSING: 'hoja', FINAL_PROCESSING: 'taza', TRANSFER: 'barco', GENERATE_QR_CODE: 'qr' };
 
@@ -32,7 +33,10 @@ function Contenido({ empresa }: { empresa: number }) {
   return (
     <div className="grid gap-6">
       <header>
-        <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('stock.proc.titulo')}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('stock.proc.titulo')}</h1>
+          <PuntoInfo clave="stock.procesamiento" titulo={t('stock.proc.titulo')} />
+        </div>
         <p className="mt-1 max-w-2xl text-tinta-2">{t('stock.proc.descripcion')}</p>
       </header>
 

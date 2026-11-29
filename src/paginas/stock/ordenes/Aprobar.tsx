@@ -10,6 +10,7 @@ import { Icono } from '@/componentes/ui/Icono';
 import { fechaCorta } from '@/util/fecha';
 import { cantidad, fechaEntrega, nombreInstalacion } from '@/util/formato';
 import { CONTROL } from '../entregas/campos';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/stock/ordenes/$id/aprobar');
 
@@ -60,7 +61,10 @@ export function AprobarOrden() {
         <Link to="/stock/ordenes" className="inline-flex items-center gap-1.5 text-sm font-medium text-marca hover:underline">
           <Icono nombre="volver" className="size-4" /> {t('stock.pestanas.ordenes')}
         </Link>
-        <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.ord.aprobar_titulo')}</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="mt-2 font-titulo text-3xl font-semibold tracking-tight">{t('stock.ord.aprobar_titulo')}</h1>
+          <PuntoInfo clave="stock.orden_aprobar" titulo={t('stock.ord.aprobar_titulo')} />
+        </div>
         <p className="mt-1 text-tinta-2">
           {[o.orderId || o.internalLotNumber, o.quoteFacility?.company?.name, fechaCorta(o.deliveryTime, i18n.language)].filter(Boolean).join(' · ')}
         </p>

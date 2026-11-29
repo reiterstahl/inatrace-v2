@@ -3,6 +3,7 @@ import { useFormContext, type FieldPath } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { clsx } from 'clsx';
 import type { FormProductor } from './esquema';
+import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 /** Mensaje de error de un campo, traducido (el esquema guarda claves: "requerido", "numero"…). */
 export function useErrorDe() {
@@ -96,7 +97,10 @@ export function Seccion({ id, titulo, descripcion, children, acciones }: { id: s
     <section id={id} aria-labelledby={id + '-t'} className="scroll-mt-24 rounded-caja border border-linea bg-superficie p-5 shadow-suave sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id={id + '-t'} className="font-titulo text-xl font-semibold">{titulo}</h2>
+          <div className="flex items-center gap-1">
+            <h2 id={id + '-t'} className="font-titulo text-xl font-semibold">{titulo}</h2>
+            <PuntoInfo clave={`productor.${id}`} titulo={titulo} />
+          </div>
           {descripcion && <p className="mt-1 text-sm text-tinta-2">{descripcion}</p>}
         </div>
         {acciones}

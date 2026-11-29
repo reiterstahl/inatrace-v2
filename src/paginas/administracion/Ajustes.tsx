@@ -59,10 +59,10 @@ function FormularioAjustes({ texto: textoInicial, enlace: enlaceInicial, editabl
       {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
       {!editable && <Aviso tono="info">{t('administracion.ajustes.solo_lectura')}</Aviso>}
       <fieldset disabled={!editable} className="grid min-w-0 gap-5">
-        <Tarjeta id="no-publicada" titulo={t('administracion.ajustes.no_publicada')} ayuda={t('administracion.ajustes.no_publicada_ayuda')}>
+        <Tarjeta id="no-publicada" info="admin.ajustes_no_publicada" titulo={t('administracion.ajustes.no_publicada')} ayuda={t('administracion.ajustes.no_publicada_ayuda')}>
           <Area etiqueta={t('administracion.ajustes.no_publicada_texto')} rows={3} maxLength={2000} value={texto} onChange={(e) => setTexto(e.target.value)} />
         </Tarjeta>
-        <Tarjeta id="enlace-ayuda" titulo={t('administracion.ajustes.enlace')} ayuda={t('administracion.ajustes.enlace_ayuda')}>
+        <Tarjeta id="enlace-ayuda" info="admin.ajustes_enlace" titulo={t('administracion.ajustes.enlace')} ayuda={t('administracion.ajustes.enlace_ayuda')}>
           <Campo etiqueta={t('administracion.ajustes.enlace_url')} type="url" inputMode="url" placeholder="https://" value={enlace} onChange={(e) => setEnlace(e.target.value)} error={errorEnlace} className="sm:max-w-xl" />
         </Tarjeta>
       </fieldset>
