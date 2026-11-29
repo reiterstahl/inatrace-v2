@@ -66,7 +66,7 @@ interfaz actual y cada enlace viejo (incluidos los QR ya impresos) lleva a su eq
 
 Empezó como iniciativa propia de Rolando QR. El plan completo
 está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase, en
-[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.13**.
+[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.14**.
 
 ## Vistas previas
 
@@ -118,6 +118,7 @@ está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase
 | **Errores** | Mensajes genéricos en varios casos | Se explica la causa en el idioma de la interfaz (por ejemplo, por qué algo no se puede borrar) |
 | **Vitrina pública (QR)** | Parte de la aplicación completa | Se carga sola, sin formularios ni mapas de edición, con las mismas URL y el mismo registro de visitas |
 | **Permisos** | Algunas reglas solo se aplican en la pantalla (H29) | Respeta cada rol en la interfaz, y la corrección del backend ya está en el original ([#129](https://github.com/agstack/inatrace-backend/pull/129)) |
+| **Ayuda para empezar** | Una lista de primeros pasos para dejar lista una empresa nueva (producto, instalación, acción de procesamiento, agricultores) | Recorrido opcional en el primer ingreso, que dice cómo se llamaba cada cosa en la interfaz anterior, y un modo ayuda con explicaciones en cada pantalla. La lista de primeros pasos todavía no está en la v2 |
 
 ## Estado por módulo
 
@@ -136,6 +137,28 @@ está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase
 | Retiro de la interfaz Angular (fase 6) | ✅ en la instalación local de demostración |
 
 ## Funcionalidades
+
+<details>
+<summary><b>Modo guiado (para quien viene de la interfaz anterior)</b></summary>
+
+- **Recorrido del primer ingreso**, opcional («Mostrarme» o «Ahora no»): unos pocos pasos que iluminan
+  el menú, los módulos del inicio, la cuenta y el botón de ayuda. Cada paso dice cómo se llamaba eso
+  en la interfaz anterior (por ejemplo, «Mis existencias», «Agricultores», «Áreas»), con los nombres
+  tal como aparecen en INATrace 3.0. La administración ve además lo que estaba en «Sistema».
+- Al final se elige si se activa el **modo ayuda**: puntos «?» en las partes clave de Stock, Entregas,
+  Productores, Productos, Empresa y Administración. Cada uno abre una ficha con qué es, para qué sirve,
+  el nombre anterior y, en algunos, una animación corta.
+- La ficha se abre al pasar el mouse (y se fija con un clic); en el celular, con un toque, como hoja
+  desde abajo. También con el teclado (Enter, y Esc para cerrar).
+- El botón **«Modo ayuda»** de la barra lo prende y lo apaga; tiene el mismo tamaño encendido o apagado.
+- En **Mi perfil → Modo guiado** se apaga del todo (sin botón, sin puntos y sin recorrido) o se vuelve
+  a ver el recorrido.
+- Las animaciones son solo CSS (sin GIF ni video) y se quedan quietas con «reducir movimiento». El
+  recorrido se descarga aparte, solo cuando se usa.
+- Lo elegido se guarda por cuenta en el navegador, como el avatar y el tema (la v2 no cambia el
+  backend): en otro navegador se ofrece de nuevo.
+
+</details>
 
 <details open>
 <summary><b>Vitrina pública (lo que ve quien escanea el QR)</b></summary>
@@ -352,13 +375,13 @@ instalación):
 
 ## Pruebas
 
-Tres niveles, del más rápido al más cercano a producción (cifras al 07.11.2026):
+Tres niveles, del más rápido al más cercano a producción (cifras al 29.11.2026):
 
 | Nivel | Herramienta | Cantidad | Qué cubre |
 |---|---|---|---|
-| Unitarias | Vitest | 163 | Lógica pura: armado de fichas sobre el original, validaciones, permisos por rol, agrupaciones |
-| De punta a punta, simuladas | Playwright + MSW | 196 | Cada flujo en **escritorio y celular**, más pruebas que recorren todas las pantallas y la barra en diez anchos buscando desbordes |
-| Contra un backend real | Playwright | 42 | Los mismos flujos contra una copia aislada de INATrace, verificando lo guardado por la API |
+| Unitarias | Vitest | 171 | Lógica pura: armado de fichas sobre el original, validaciones, permisos por rol, agrupaciones |
+| De punta a punta, simuladas | Playwright + MSW | 228 | Cada flujo en **escritorio y celular**, más pruebas que recorren todas las pantallas y la barra en diez anchos buscando desbordes |
+| Contra un backend real | Playwright | 44 | Los mismos flujos contra una copia aislada de INATrace, verificando lo guardado por la API |
 
 ```bash
 pnpm lint && pnpm test && pnpm e2e
@@ -367,6 +390,9 @@ pnpm lint && pnpm test && pnpm e2e
 INATRACE_URL=http://localhost:5181 INATRACE_USUARIO=… INATRACE_CLAVE=… \
   pnpm exec playwright test -c playwright.real.config.ts
 ```
+
+Las pruebas marcan su navegador (`inatrace.pruebas.sin-recorrido`) para que el recorrido del primer
+ingreso no tape las pantallas; `e2e/guia.spec.ts` prueba el modo guiado sin esa marca.
 
 La CI (GitHub Actions) corre tipos, pruebas unitarias y de punta a punta en cada push a `main`, en
 cada etiqueta de versión y en cada pull request. Desde `main` y las etiquetas publica además la imagen.

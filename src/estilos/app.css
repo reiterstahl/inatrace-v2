@@ -113,6 +113,9 @@
   --radius-caja: 0.875rem;
   --shadow-suave: 0 1px 2px rgb(20 30 25 / 0.05), 0 2px 8px rgb(20 30 25 / 0.05);
   --shadow-alta: 0 12px 40px rgb(20 30 25 / 0.16);
+  /* Modo guiado: el ámbar de la ayuda es el mismo en todos los temas (texto oscuro encima, > 9:1). */
+  --color-guia: #f0a63a;
+  --color-sobre-guia: #1f1405;
 }
 
 @layer base {
@@ -208,6 +211,104 @@
     opacity: 0;
     transform: translateY(6px) scale(0.98);
   }
+}
+
+/* Modo guiado (componentes/guia): punto «?» que late, foco del recorrido y animaciones de las fichas.
+   Todo CSS: nada de GIF ni video. Con «reducir movimiento» quedan quietas en su último cuadro. */
+.guia-punto {
+  animation: guia-latido 1.8s ease-out infinite;
+}
+.guia-foco {
+  box-shadow:
+    0 0 0 3px var(--color-guia),
+    0 0 0 9999px rgb(10 14 12 / 0.58);
+  transition:
+    top 0.2s ease,
+    left 0.2s ease,
+    width 0.2s ease,
+    height 0.2s ease;
+}
+.guia-tarjeta,
+.guia-ficha {
+  animation: aviso-entra 160ms ease-out;
+}
+.guia-hoja {
+  animation: guia-sube 0.22s ease-out;
+}
+.guia-pestana {
+  animation: guia-pestana 4.5s ease-in-out infinite;
+}
+.guia-llenar {
+  width: 100%;
+  animation: guia-llenar 3.2s ease-in-out infinite;
+}
+.guia-pulsar {
+  animation: guia-pulsar 3.2s ease-in-out infinite;
+}
+.guia-archivo {
+  animation: guia-archivo 3s ease-in-out infinite;
+}
+.guia-fila {
+  animation: guia-fila 3s ease-out infinite both;
+}
+.guia-parcela {
+  stroke-dasharray: 100;
+  animation: guia-dibujar 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .guia-punto,
+  .guia-pestana,
+  .guia-llenar,
+  .guia-pulsar,
+  .guia-archivo,
+  .guia-fila,
+  .guia-parcela {
+    animation: none !important;
+  }
+}
+@keyframes guia-latido {
+  0% {
+    box-shadow: 0 0 0 0 rgb(240 166 58 / 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgb(240 166 58 / 0);
+  }
+}
+@keyframes guia-sube {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes guia-pestana {
+  0%, 22% { transform: translateX(0); }
+  33%, 55% { transform: translateX(4.5rem); }
+  66%, 88% { transform: translateX(9rem); }
+  100% { transform: translateX(0); }
+}
+@keyframes guia-llenar {
+  0%, 30% { width: 0; }
+  75%, 100% { width: 100%; }
+}
+@keyframes guia-pulsar {
+  0%, 78% { transform: scale(1); }
+  84% { transform: scale(0.9); }
+  92%, 100% { transform: scale(1); }
+}
+@keyframes guia-archivo {
+  0% { transform: translateY(-120%); opacity: 0; }
+  25%, 85% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes guia-fila {
+  0%, 15% { opacity: 0; transform: translateX(-8px); }
+  35%, 85% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; }
+}
+@keyframes guia-dibujar {
+  0% { stroke-dashoffset: 100; fill-opacity: 0; }
+  60% { stroke-dashoffset: 0; fill-opacity: 0; }
+  75%, 100% { stroke-dashoffset: 0; fill-opacity: 1; }
 }
 
 /* Texto con formato que viene del backend (ya saneado): estilos legibles sin clases. */

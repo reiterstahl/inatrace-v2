@@ -9,6 +9,7 @@ import { urlImagen } from '@/api/respuesta';
 import { Aviso, Cargando, EstadoError } from '@/componentes/ui/Estados';
 import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
 import { useEmpresaActual } from '@/util/empresa';
+import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
 
 type Destino = '/empresa' | '/empresa/usuarios' | '/empresa/instalaciones' | '/empresa/acciones' | '/empresa/clientes';
 const PESTANAS: { to: Destino; clave: string; icono: NombreIcono; exacta?: boolean }[] = [
@@ -70,6 +71,7 @@ export function MarcoEmpresa() {
             <Icono nombre={x.icono} className="size-4" /> {t(x.clave)}
           </Link>
         ))}
+        <PuntoAyuda id="empresa" ilustracion="pestanas" className="self-center" />
       </nav>
       <Outlet />
     </div>

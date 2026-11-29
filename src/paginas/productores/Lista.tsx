@@ -12,6 +12,7 @@ import { useEmpresaActual } from '@/util/empresa';
 import { coordenadasDe, nombreCompleto, ubicacionCorta } from '@/util/productor';
 import type { ParcelaEnMapa } from '@/componentes/mapa/MapaParcelas';
 import { confirmar } from '@/componentes/ui/Confirmar';
+import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
 
 const MapaParcelas = lazy(() => import('@/componentes/mapa/MapaParcelas'));
 const ruta = getRouteApi('/portal/productores/');
@@ -79,6 +80,7 @@ function Contenido({ empresa, nombreEmpresa }: { empresa: number; nombreEmpresa:
           <Link to="/productores/nuevo" className={clasesBoton('primario')}>
             <Icono nombre="mas" className="size-4" /> {t('productores.nuevo')}
           </Link>
+          <PuntoAyuda id="productores" ilustracion="importar" />
         </div>
       </header>
       <PestanasPersonas />
@@ -119,6 +121,7 @@ function Contenido({ empresa, nombreEmpresa }: { empresa: number; nombreEmpresa:
             </button>
           ))}
         </div>
+        <PuntoAyuda id="productores_mapa" ilustracion="mapa" />
       </div>
 
       {filtro.vista === 'mapa' ? (

@@ -8,11 +8,17 @@ import { Aviso } from '@/componentes/ui/Estados';
 import { SelectorTema } from '@/componentes/ui/SelectorTema';
 import { SelectorAvatar } from '@/componentes/ui/SelectorAvatar';
 import { IDIOMAS, aApi, cambiarIdioma, deApi, type Idioma } from '@/i18n';
+import { useNavigate } from '@tanstack/react-router';
+import { Interruptor } from '@/componentes/ui/Interruptor';
+import { useGuiaActual } from '@/componentes/guia/contexto';
+import { pedirRecorrido } from '@/util/guia';
 
 export function Perfil() {
   const { t } = useTranslation();
   const { data: yo } = useSuspenseQuery(consultas.perfil());
   const guardar = useGuardarPerfil();
+  const guia = useGuiaActual();
+  const navegar = useNavigate();
   const [nombre, setNombre] = useState(yo.name ?? '');
   const [apellido, setApellido] = useState(yo.surname ?? '');
   const [idioma, setIdioma] = useState<Idioma>(deApi(yo.language) ?? 'es');
@@ -73,6 +79,34 @@ export function Perfil() {
         </div>
         <SelectorTema />
       </section>
+
+      {guia && (
+        <section aria-labelledby="perfil-guia" className="mt-6 grid gap-5 rounded-caja border border-linea bg-superficie p-6 shadow-suave">
+          <div>
+            <h2 id="perfil-guia" className="font-semibold">{t('guia.perfil.titulo')}</h2>
+            <p className="mt-1 text-sm text-tinta-2">{t('guia.perfil.ayuda')}</p>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <span className="grid gap-0.5">
+              <span id="perfil-guia-mostrar" className="font-medium">{t('guia.perfil.mostrar')}</span>
+              <span className="text-sm text-tinta-3">{t(guia.estado.apagado ? 'guia.perfil.mostrar_no' : 'guia.perfil.mostrar_si')}</span>
+            </span>
+            <Interruptor encendido={!guia.estado.apagado} alCambiar={(v) => guia.cambiar(v ? { apagado: false } : { apagado: true, ayuda: false })} etiquetadoPor="perfil-guia-mostrar" />
+          </div>
+          <div>
+            <Boton
+              variante="secundario"
+              disabled={guia.estado.apagado}
+              onClick={async () => {
+                await navegar({ to: '/' });
+                pedirRecorrido();
+              }}
+            >
+              {t('guia.perfil.ver_recorrido')}
+            </Boton>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

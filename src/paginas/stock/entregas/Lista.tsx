@@ -14,6 +14,7 @@ import { nombreCompleto } from '@/util/productor';
 import { productores } from '@/api/productores';
 import { puedePagarse } from '@/util/pago';
 import { confirmar } from '@/componentes/ui/Confirmar';
+import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
 
 const ruta = getRouteApi('/portal/stock/entregas/');
 
@@ -101,6 +102,7 @@ function Contenido({ empresa }: { empresa: number }) {
           <Link to="/stock/entregas/nueva" search={{ inst: filtro.inst, productor: filtro.prod }} className={clasesBoton('primario')}>
             <Icono nombre="mas" className="size-4" /> {t('stock.entregas.nueva')}
           </Link>
+          <PuntoAyuda id="entregas" ilustracion="formulario" />
         </div>
       </header>
 
@@ -130,6 +132,7 @@ function Contenido({ empresa }: { empresa: number }) {
             {(instalaciones.data ?? []).map((f) => <option key={f.id} value={f.id}>{nombreInstalacion(f)}</option>)}
           </select>
         </label>
+        <PuntoAyuda id="instalacion" className="self-end" />
         {instalacion && (instalacion.facilitySemiProductList ?? []).length > 1 && (
           <label className="grid gap-1 text-sm">
             <span className="font-semibold text-tinta-2">{t('stock.semiproducto')}</span>

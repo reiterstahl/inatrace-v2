@@ -2243,5 +2243,104 @@
     },
     "salir": "Lo que escribiste en esta ventana todavía no está guardado. ¿Cerrarla igual?",
     "cerrar": "Cerrar sin crear"
+  },
+  "guia": {
+    "boton": "Modo ayuda",
+    "boton_encender": "Encender el modo ayuda: puntos «?» que explican cada pantalla",
+    "boton_apagar": "Apagar el modo ayuda",
+    "punto": "Ayuda: {{tema}}",
+    "ficha": "Ayuda",
+    "cerrar": "Cerrar la ayuda",
+    "antes": "Antes:",
+    "bienvenida": {
+      "titulo": "Hola, {{nombre}}. Esta es la nueva cara de INATrace",
+      "texto": "Tus datos y tu trabajo son los mismos; cambió dónde están las cosas. ¿Te mostramos lo principal? Son unos pocos pasos y menos de un minuto.",
+      "antes": "Si ya usabas la interfaz anterior, en cada paso te decimos cómo se llamaba antes.",
+      "ahora_no": "Ahora no",
+      "mostrar": "Mostrarme",
+      "despues": "Lo puedes ver cuando quieras desde tu perfil."
+    },
+    "recorrido": {
+      "paso": "Paso {{n}} de {{total}}",
+      "saltar": "Saltar el recorrido",
+      "atras": "Atrás",
+      "siguiente": "Siguiente",
+      "terminar": "Terminar",
+      "nav": {
+        "titulo": "Los módulos, siempre arriba",
+        "texto": "Inicio, Productores, Stock, Productos y Empresa: desde cualquier pantalla llegas a cualquiera en un clic.",
+        "texto_admin": "Inicio, Productores, Stock, Productos, Empresa y Administración: desde cualquier pantalla llegas a cualquiera en un clic.",
+        "antes": "el menú de íconos a la izquierda: «Company» abría Mis existencias, Pedidos, Agricultores, Colectores, Clientes y Tablero; «Productos», los productos.",
+        "antes_admin": "el menú de íconos a la izquierda: «Company» abría Mis existencias, Pedidos, Agricultores, Colectores, Clientes y Tablero; «Productos», los productos; y «Sistema», Empresas, Usuarios, Ajustes, Cadenas de valor y Moneda."
+      },
+      "modulos": {
+        "titulo": "Cada módulo, con lo que hace",
+        "texto": "En el inicio cada tarjeta dice para qué sirve su módulo. La tarjeta entera lo abre."
+      },
+      "cuenta": {
+        "titulo": "Tu empresa, tu idioma y tus colores",
+        "texto": "Con tu imagen cambias la empresa con la que trabajas, el idioma y los colores, y entras a tu perfil."
+      },
+      "ayuda": {
+        "titulo": "El modo ayuda",
+        "texto": "Este botón prende y apaga los puntos «?» que explican cada pantalla. Si no lo quieres ver más, lo quitas desde tu perfil."
+      }
+    },
+    "fin": {
+      "titulo": "¡Listo! ¿Quieres ayuda mientras trabajas?",
+      "texto": "Con el modo ayuda aparecen puntos «?» en las partes clave de cada pantalla. Al pasar el mouse, o al tocarlos en el celular, te explican qué es, para qué sirve y cómo se llamaba antes.",
+      "activar": "Activar el modo ayuda",
+      "activar_ayuda": "Lo prendes y lo apagas cuando quieras con el botón «Modo ayuda».",
+      "empezar": "Empezar a trabajar"
+    },
+    "perfil": {
+      "titulo": "Modo guiado",
+      "ayuda": "El recorrido del primer ingreso y el modo ayuda. Se guarda en este navegador, para tu cuenta.",
+      "mostrar": "Mostrar el modo ayuda",
+      "mostrar_si": "El botón «Modo ayuda» está en la barra de arriba.",
+      "mostrar_no": "Apagado del todo: sin botón, sin puntos y sin recorrido.",
+      "ver_recorrido": "Ver el recorrido otra vez"
+    },
+    "puntos": {
+      "stock": {
+        "titulo": "Todo el stock, en pestañas",
+        "texto": "Lo que entra (entregas), lo que hay (stock), lo que se transforma (procesamiento), lo que se paga y lo que se pide a otras empresas (órdenes). El tablero lo resume.",
+        "antes": "«Mis existencias» (Entregas, Procesos, Pagos, Configuración y Todas las existencias), con Pedidos y Tablero aparte, en el panel de «Company»."
+      },
+      "entregas": {
+        "titulo": "Registrar entregas",
+        "texto": "«Nueva entrega» registra lo que trae un productor: eliges la instalación y el productor, anotas peso y precio, y se calcula lo que se le debe. «Entrega masiva» registra varias de una vez. Si falta el productor, lo creas ahí mismo con «Registrar productor nuevo…», al final de la lista.",
+        "antes": "«+ Añadir entrega» y «+ Añadir entrega global», en Mis existencias."
+      },
+      "instalacion": {
+        "titulo": "Instalación",
+        "texto": "El lugar donde se recibe o se procesa (centro de acopio, beneficio, bodega). Filtra la lista y, si tiene varios semiproductos, aparece también ese filtro. Los filtros quedan en el enlace: si lo compartes, la otra persona ve lo mismo.",
+        "antes": "«Área»."
+      },
+      "productores": {
+        "titulo": "Productores",
+        "texto": "La lista de tu empresa. «Importar» sube una planilla (también de Kobo) con productores y sus parcelas; si alguno ya existe, decides si le agregas las parcelas, lo creas aparte o lo omites. Los recolectores están en su pestaña.",
+        "antes": "«Agricultores» y «Colectores», en el panel de «Company», con «+ Importar agricultores»."
+      },
+      "productores_mapa": {
+        "titulo": "Lista o mapa",
+        "texto": "Cambia entre la lista y el mapa con las parcelas de los productores. En la ficha de cada uno se dibujan y se editan sus parcelas."
+      },
+      "productos": {
+        "titulo": "Productos y etiquetas",
+        "texto": "Cada producto tiene sus etiquetas: lo que ve el consumidor al escanear el QR. Desde aquí se editan, se publican y se ven sus lotes, opiniones y estadísticas.",
+        "antes": "el ícono «Productos» del menú de la izquierda."
+      },
+      "empresa": {
+        "titulo": "Tu empresa",
+        "texto": "La ficha, las personas que trabajan en ella, las instalaciones, las acciones de procesamiento y los clientes, cada uno en su pestaña.",
+        "antes": "las instalaciones se llamaban «Áreas» y los clientes estaban en el panel de «Company»."
+      },
+      "administracion": {
+        "titulo": "Administración del sistema",
+        "texto": "Empresas, usuarios, cadenas de valor, catálogos, monedas y ajustes de toda la instalación. Solo la ve quien administra.",
+        "antes": "el ícono «Sistema»: Empresas, Usuarios, Ajustes, Cadenas de valor y Moneda."
+      }
+    }
   }
 }

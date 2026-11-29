@@ -1,6 +1,7 @@
 import { Link, Outlet } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
+import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
 
 /**
  * Pestañas del módulo de stock. Las que ya están en la v2 son enlaces internos; las que no,
@@ -26,6 +27,7 @@ export function MarcoStock() {
             <Icono nombre={p.icono} className="size-4" /> {t(p.clave)}
           </Link>
         ))}
+        <PuntoAyuda id="stock" ilustracion="pestanas" className="self-center" />
       </nav>
       <Outlet />
     </div>

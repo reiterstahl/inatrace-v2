@@ -6,6 +6,7 @@ import { consultas } from '@/api/consultas';
 import { Aviso } from '@/componentes/ui/Estados';
 import { Icono, type NombreIcono } from '@/componentes/ui/Icono';
 import { esAdministracion } from '@/util/administracion';
+import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
 
 const PESTANAS: { to: '/administracion/empresas' | '/administracion/usuarios' | '/administracion/cadenas' | '/administracion/catalogos' | '/administracion/monedas' | '/administracion/ajustes'; clave: string; icono: NombreIcono }[] = [
   { to: '/administracion/empresas', clave: 'administracion.pestanas.empresas', icono: 'web' },
@@ -39,6 +40,7 @@ export function MarcoAdministracion() {
             <Icono nombre={x.icono} className="size-4" /> {t(x.clave)}
           </Link>
         ))}
+        <PuntoAyuda id="administracion" ilustracion="pestanas" className="self-center" />
       </nav>
       <Outlet />
     </div>

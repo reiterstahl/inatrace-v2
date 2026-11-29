@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 
 type Variante = 'primario' | 'secundario' | 'fantasma' | 'peligro';
 const VARIANTES: Record<Variante, string> = {
@@ -24,7 +24,7 @@ export function Boton({
   className,
   children,
   ...resto
-}: { variante?: Variante; chico?: boolean; children: ReactNode } & ButtonHTMLAttributes<HTMLButtonElement>) {
+}: { variante?: Variante; chico?: boolean; children: ReactNode; ref?: Ref<HTMLButtonElement> } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button type="button" className={clsx(clasesBoton(variante, chico), className)} {...resto}>
       {children}

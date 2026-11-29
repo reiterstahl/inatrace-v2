@@ -67,7 +67,7 @@ v2 equivalent.
 
 It began as an independent initiative by Rolando QR. The full plan is
 in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
-[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.13**.
+[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.14**.
 
 ## Previews
 
@@ -120,6 +120,7 @@ in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
 | **Errors** | Generic messages in several cases | The cause is explained in the interface language (for example, why something cannot be deleted) |
 | **Public product page (QR)** | Part of the full application | Loads on its own, without forms or editing maps, with the same URLs and the same visit tracking |
 | **Permissions** | Some rules are only enforced on screen (H29) | Each role is respected in the interface, and the backend fix is now upstream ([#129](https://github.com/agstack/inatrace-backend/pull/129)) |
+| **Getting started** | A first-steps checklist to set up a new company (product, facility, processing action, farmers) | An optional tour on first login that says what each thing used to be called in the previous interface, and a help mode with explanations on every screen. The first-steps checklist is not in v2 yet |
 
 ## Status by module
 
@@ -138,6 +139,28 @@ in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
 | Retire the Angular interface (phase 6) | ✅ on the local demo installation |
 
 ## Features
+
+<details>
+<summary><b>Guided mode (for people coming from the previous interface)</b></summary>
+
+- **First-login tour**, optional (“Show me” or “Not now”): a few steps that highlight the menu, the
+  home-page modules, the account and the help button. Each step says what that part used to be called
+  in the previous interface (for example “My stock”, “Farmers”, “Configuration”), with the names as they
+  appear in INATrace 3.0. Administrators also see what used to be under “System”.
+- At the end, people choose whether to turn on **help mode**: “?” points on the key parts of Stock,
+  Deliveries, Farmers, Products, Company and Administration. Each opens a card with what it is, what it
+  is for, the previous name and, on some, a short animation.
+- The card opens on hover (and stays open with a click); on a phone, with a tap, as a bottom sheet.
+  Also with the keyboard (Enter, and Esc to close).
+- The **“Help mode”** button in the top bar turns it on and off; it is the same size either way.
+- **My profile → Guided mode** turns it off completely (no button, no points and no tour) or replays the
+  tour.
+- Animations are CSS only (no GIFs or video) and stand still with “reduce motion”. The tour is
+  downloaded separately, only when it is used.
+- Choices are saved per account in the browser, like the avatar and the theme (v2 does not change the
+  backend): another browser offers the tour again.
+
+</details>
 
 <details open>
 <summary><b>Public product page (what people see when they scan the QR code)</b></summary>
@@ -353,13 +376,13 @@ In mock mode you can try the interface with another role by setting `simulado.ro
 
 ## Tests
 
-Three levels, from fastest to closest to production (figures as of 7 November 2026):
+Three levels, from fastest to closest to production (figures as of 29 November 2026):
 
 | Level | Tool | Count | What it covers |
 |---|---|---|---|
-| Unit | Vitest | 163 | Pure logic: building records on top of the original, validation, role permissions, grouping |
-| End-to-end, mocked | Playwright + MSW | 196 | Every flow on **desktop and phone**, plus tests that visit every screen, and the top bar at ten widths, looking for overflow |
-| Against a real backend | Playwright | 42 | The same flows against an isolated copy of INATrace, checking what was saved through the API |
+| Unit | Vitest | 171 | Pure logic: building records on top of the original, validation, role permissions, grouping |
+| End-to-end, mocked | Playwright + MSW | 228 | Every flow on **desktop and phone**, plus tests that visit every screen, and the top bar at ten widths, looking for overflow |
+| Against a real backend | Playwright | 44 | The same flows against an isolated copy of INATrace, checking what was saved through the API |
 
 ```bash
 pnpm lint && pnpm test && pnpm e2e
@@ -368,6 +391,9 @@ pnpm lint && pnpm test && pnpm e2e
 INATRACE_URL=http://localhost:5181 INATRACE_USUARIO=… INATRACE_CLAVE=… \
   pnpm exec playwright test -c playwright.real.config.ts
 ```
+
+The tests mark their browser (`inatrace.pruebas.sin-recorrido`) so the first-login tour does not cover
+the screens; `e2e/guia.spec.ts` tests guided mode without that mark.
 
 CI (GitHub Actions) runs the type check, unit tests and end-to-end tests on every push to `main`, on
 every version tag and on every pull request. From `main` and the tags it also publishes the image.

@@ -53,7 +53,7 @@ export function MenuUsuario({ cuenta, nombre, correo, alSalir }: Props) {
   const opcion = 'flex h-10 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium text-tinta hover:bg-superficie-2';
 
   return (
-    <div ref={caja} className="relative sm:ml-2">
+    <div ref={caja} data-guia="cuenta" className="relative sm:ml-2">
       <button
         ref={boton}
         type="button"

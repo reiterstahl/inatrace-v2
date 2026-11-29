@@ -78,7 +78,7 @@ export function Inicio() {
 
       <section>
         <h2 className="mb-4 text-sm font-semibold tracking-wide text-tinta-3 uppercase">{t('portal.modulos')}</h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-guia="modulos" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {MODULOS.filter((m) => !m.admin || esAdministracion(yo.role)).map((m) => (
             <li key={m.clave}>
               {m.clave === 'vitrina' && vitrina ? (

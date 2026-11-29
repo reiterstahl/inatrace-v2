@@ -9,6 +9,7 @@ import { Boton, clasesBoton } from '@/componentes/ui/Boton';
 import { Aviso, Cargando, EstadoError } from '@/componentes/ui/Estados';
 import { Icono } from '@/componentes/ui/Icono';
 import { useEmpresaActual } from '@/util/empresa';
+import { PuntoAyuda } from '@/componentes/guia/PuntoAyuda';
 
 const ruta = getRouteApi('/portal/productos/');
 
@@ -46,11 +47,14 @@ export function ListaProductos() {
           <h1 className="font-titulo text-3xl font-semibold tracking-tight">{t('productos.titulo')}</h1>
           <p className="mt-1 max-w-2xl text-tinta-2">{t('productos.descripcion')}</p>
         </div>
-        {empresa && (
-          <Link to="/productos/nuevo" className={clasesBoton('primario')}>
-            <Icono nombre="mas" className="size-4" /> {t('productos.nuevo')}
-          </Link>
-        )}
+        <div className="flex items-center gap-2">
+          {empresa && (
+            <Link to="/productos/nuevo" className={clasesBoton('primario')}>
+              <Icono nombre="mas" className="size-4" /> {t('productos.nuevo')}
+            </Link>
+          )}
+          <PuntoAyuda id="productos" />
+        </div>
       </header>
 
       <div className="flex flex-wrap items-end gap-3">

@@ -2243,5 +2243,103 @@
     },
     "salir": "What you typed in this window is not saved yet. Close it anyway?",
     "cerrar": "Close without creating"
+  },
+  "guia": {
+    "boton": "Help mode",
+    "boton_encender": "Turn on help mode: “?” points that explain each screen",
+    "boton_apagar": "Turn off help mode",
+    "punto": "Help: {{tema}}",
+    "ficha": "Help",
+    "cerrar": "Close help",
+    "antes": "Before:",
+    "bienvenida": {
+      "titulo": "Hi {{nombre}}. This is INATrace’s new look",
+      "texto": "Your data and your work are the same; what changed is where things are. Shall we show you the main parts? A few steps, under a minute.",
+      "antes": "If you used the previous interface, each step tells you what it used to be called.",
+      "ahora_no": "Not now",
+      "mostrar": "Show me",
+      "despues": "You can see it again any time from your profile."
+    },
+    "recorrido": {
+      "paso": "Step {{n}} of {{total}}",
+      "saltar": "Skip the tour",
+      "atras": "Back",
+      "siguiente": "Next",
+      "terminar": "Finish",
+      "nav": {
+        "titulo": "The modules, always on top",
+        "texto": "Home, Farmers, Stock, Products and Company: one click away from any screen.",
+        "texto_admin": "Home, Farmers, Stock, Products, Company and Administration: one click away from any screen.",
+        "antes": "the icon menu on the left: “Company” opened My stock, Orders, Farmers, Collectors, Customers and Dashboard; “Products”, the products.",
+        "antes_admin": "the icon menu on the left: “Company” opened My stock, Orders, Farmers, Collectors, Customers and Dashboard; “Products”, the products; and “System”, Companies, Users, Settings, Value chains and Currencies."
+      },
+      "modulos": {
+        "titulo": "Each module, with what it does",
+        "texto": "On the home page every card says what its module is for. The whole card opens it."
+      },
+      "cuenta": {
+        "titulo": "Your company, language and colours",
+        "texto": "Your picture lets you switch the company you work with, the language and the colours, and opens your profile."
+      },
+      "ayuda": {
+        "titulo": "Help mode",
+        "texto": "This button turns the “?” points that explain each screen on and off. If you don’t want to see it any more, remove it from your profile."
+      }
+    },
+    "fin": {
+      "titulo": "Done! Would you like help while you work?",
+      "texto": "With help mode, “?” points appear on the key parts of each screen. Hover over them, or tap them on a phone, to see what each part is, what it is for and what it used to be called.",
+      "activar": "Turn on help mode",
+      "activar_ayuda": "Switch it on and off any time with the “Help mode” button.",
+      "empezar": "Start working"
+    },
+    "perfil": {
+      "titulo": "Guided mode",
+      "ayuda": "The first-login tour and help mode. Saved in this browser, for your account.",
+      "mostrar": "Show help mode",
+      "mostrar_si": "The “Help mode” button is in the top bar.",
+      "mostrar_no": "Fully off: no button, no points and no tour.",
+      "ver_recorrido": "Take the tour again"
+    },
+    "puntos": {
+      "stock": {
+        "titulo": "All of stock, in tabs",
+        "texto": "What comes in (deliveries), what you have (stock), what gets transformed (processing), what gets paid and what you order from other companies (orders). The dashboard sums it up.",
+        "antes": "“My stock” (Deliveries, Processing, Payments, Configuration and All stock), with Orders and Dashboard separately, in the “Company” panel."
+      },
+      "entregas": {
+        "titulo": "Recording deliveries",
+        "texto": "“New delivery” records what a farmer brings: choose the facility and the farmer, enter weight and price, and what is owed is calculated. “Bulk delivery” records several at once. If the farmer is missing, create them right there with “Register a new farmer…” at the end of the list.",
+        "antes": "“+ Add delivery” and “+ Add bulk delivery”, in My stock."
+      },
+      "instalacion": {
+        "titulo": "Facility",
+        "texto": "The place where goods are received or processed (collection centre, mill, warehouse). It filters the list and, if it has several semi-products, that filter appears too. Filters stay in the link: share it and the other person sees the same."
+      },
+      "productores": {
+        "titulo": "Farmers",
+        "texto": "Your company’s list. “Import” uploads a spreadsheet (Kobo too) with farmers and their plots; if one already exists, you decide whether to add the plots, create them separately or skip them. Collectors have their own tab.",
+        "antes": "“Farmers” and “Collectors”, in the “Company” panel, with “+ Import farmers”."
+      },
+      "productores_mapa": {
+        "titulo": "List or map",
+        "texto": "Switch between the list and the map with the farmers’ plots. Plots are drawn and edited on each farmer’s page."
+      },
+      "productos": {
+        "titulo": "Products and labels",
+        "texto": "Each product has its labels: what consumers see when they scan the QR code. Here you edit and publish them and see their batches, feedback and statistics.",
+        "antes": "the “Products” icon in the left menu."
+      },
+      "empresa": {
+        "titulo": "Your company",
+        "texto": "The profile, the people who work in it, the facilities, the processing actions and the customers, each in its own tab.",
+        "antes": "customers were in the “Company” panel."
+      },
+      "administracion": {
+        "titulo": "System administration",
+        "texto": "Companies, users, value chains, catalogues, currencies and settings for the whole installation. Only administrators see it.",
+        "antes": "the “System” icon: Companies, Users, Settings, Value chains and Currencies."
+      }
+    }
   }
 }
