@@ -11,4 +11,8 @@ window.__INATRACE__ = {
   // Beyco (BEYCO_AUTH_URL y BEYCO_CLIENT_ID de la versión actual). Vacíos: sin Beyco.
   beycoUrl: '',
   beycoClientId: '',
+  // Logo de la institución (/v2/marca/… o https). Vacío: el de INATrace.
+  marcaNombre: '',
+  marcaLogo: '',
+  marcaLogoOscuro: '',
 };

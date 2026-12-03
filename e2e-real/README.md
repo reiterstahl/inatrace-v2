@@ -12,6 +12,7 @@ They need the side-by-side setup running (proxy on a single origin) and data see
 | `DEMO_ETIQUETA`, `DEMO_QR` | UUID of the published label and QR code (printed by the seeding script) |
 | `ANGULAR_RETIRADO` | `1` when the proxy runs with `ANGULAR=no` (phase 6): enables `retiro-angular.spec.ts` and skips the tests of the session shared with Angular |
 | `MAILHOG_URL` | MailHog API where the backend leaves the e-mails (for `cuenta.spec.ts`); the backend needs `INATRACE_MAIL_SENDINGENABLED=true`. Without it, that test is skipped |
+| `INATRACE_GIS_CODIGO`, `INATRACE_GIS_GEOID` | For `gis.spec.ts`: a farmer code with plots in the GIS connected to the backend (`ARCGIS_ENABLED=true`), and `1` if that backend also generates GeoIDs. Without the code, that test is skipped |
 
 `pnpm exec playwright test -c playwright.real.config.ts`
 

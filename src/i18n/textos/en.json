@@ -427,7 +427,24 @@
       "geojson_subido": "Plots imported from the file.",
       "difiere": "The declared area ({{declarada}} ha) differs considerably from the drawn one ({{dibujada}} ha). Check which is correct.",
       "acercate": "Zoom in to the plot before drawing.",
-      "deshacer_punto": "Undo the last point"
+      "deshacer_punto": "Undo the last point",
+      "whisp_ayuda": "Opens Whisp, the FAO tool, to check the plot's deforestation risk.",
+      "whisp_de": "Check the plot {{nombre}} in Whisp"
+    },
+    "gis": {
+      "abrir": "Get from GIS",
+      "titulo": "Get plots from the GIS",
+      "cerrar": "Close the window",
+      "codigo": "Farmer code in the GIS",
+      "buscar": "Search",
+      "error": "The GIS could not be queried.",
+      "vacio": "There are no plots for the code “{{codigo}}”.",
+      "mapa": "Map of the plots found in the GIS",
+      "ya_esta": "Already in the profile",
+      "traer_one": "Get {{count}} plot",
+      "traer_other": "Get {{count}} plots",
+      "traidas_one": "{{count}} plot was added from the GIS. Check its data and save the profile to register it.",
+      "traidas_other": "{{count}} plots were added from the GIS. Check their data and save the profile to register them."
     },
     "ficha": {
       "id": "ID {{id}}",
@@ -2363,7 +2380,7 @@
         "organizaciones": "The cooperatives and associations the person belongs to.",
         "banco": "The account to pay them by bank transfer. Needed for **bulk payments** by bank.",
         "certificaciones": "The person's certifications (organic, fair trade…), with their type and supporting document.",
-        "parcelas": "Each plot with its crop and its **polygon** drawn on the map; the area is calculated automatically.\n\nThe polygon is what is used for the **GeoID** and the European regulation check (**EUDR**). It can also be uploaded or exported as **GeoJSON**."
+        "parcelas": "Each plot with its crop and its **polygon** drawn on the map; the area is calculated automatically.\n\nThe polygon is what is used for the **GeoID** and the European regulation check (**EUDR**). It can also be uploaded or exported as **GeoJSON**. If the institution connected its GIS, **Get from GIS** adds the plots it already has there.\n\nWhen the plot has a GeoID, **Whisp** opens the FAO's deforestation risk check. The result is shown there: it is not saved in INATrace."
       },
       "stock": {
         "entregas": "The coffee farmers bring to the collection facilities. It is where all traceability starts.\n\n- **New delivery** records one; **Bulk delivery**, several from the same day.\n- The status shows whether it is paid or how much is owed.\n- Select several to pay them together.\n- Filters stay in the link.",

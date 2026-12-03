@@ -249,6 +249,7 @@ function Formulario({
             <Banco />
             {!recolector && <Certificaciones tipos={tiposCertificacion} />}
             {!recolector && <Parcelas
+              empresa={empresa.id}
               tiposProducto={catalogos.tiposProducto}
               capas={capas}
               ocupado={ocupado}

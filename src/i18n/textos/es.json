@@ -427,7 +427,24 @@
       "geojson_subido": "Parcelas importadas desde el archivo.",
       "difiere": "La superficie declarada ({{declarada}} ha) difiere bastante de la dibujada ({{dibujada}} ha). Revisa cuál es la correcta.",
       "acercate": "Acércate a la parcela con el zoom antes de dibujar.",
-      "deshacer_punto": "Deshacer el último punto"
+      "deshacer_punto": "Deshacer el último punto",
+      "whisp_ayuda": "Abre Whisp, la herramienta de la FAO, para consultar el riesgo de deforestación de la parcela.",
+      "whisp_de": "Consultar la parcela {{nombre}} en Whisp"
+    },
+    "gis": {
+      "abrir": "Traer del GIS",
+      "titulo": "Traer parcelas del GIS",
+      "cerrar": "Cerrar la ventana",
+      "codigo": "Código del productor en el GIS",
+      "buscar": "Buscar",
+      "error": "No se pudo consultar el GIS.",
+      "vacio": "No hay parcelas para el código «{{codigo}}».",
+      "mapa": "Mapa de las parcelas encontradas en el GIS",
+      "ya_esta": "Ya está en la ficha",
+      "traer_one": "Traer {{count}} parcela",
+      "traer_other": "Traer {{count}} parcelas",
+      "traidas_one": "Se agregó {{count}} parcela del GIS. Revisa sus datos y guarda la ficha para registrarla.",
+      "traidas_other": "Se agregaron {{count}} parcelas del GIS. Revisa sus datos y guarda la ficha para registrarlas."
     },
     "ficha": {
       "id": "ID {{id}}",
@@ -2364,7 +2381,7 @@
         "organizaciones": "Las cooperativas y asociaciones a las que pertenece la persona.",
         "banco": "La cuenta para pagarle por transferencia. Hace falta para los **pagos masivos** por banco.",
         "certificaciones": "Las certificaciones de la persona (orgánico, comercio justo…), con su tipo y el documento de respaldo.",
-        "parcelas": "Cada parcela con su cultivo y su **polígono** dibujado en el mapa; la superficie se calcula sola.\n\nEl polígono es lo que se usa para el **GeoID** y la verificación del reglamento europeo (**EUDR**). También se puede subir o exportar en **GeoJSON**."
+        "parcelas": "Cada parcela con su cultivo y su **polígono** dibujado en el mapa; la superficie se calcula sola.\n\nEl polígono es lo que se usa para el **GeoID** y la verificación del reglamento europeo (**EUDR**). También se puede subir o exportar en **GeoJSON**. Si la institución conectó su GIS, **Traer del GIS** agrega las parcelas que ya tiene registradas allá.\n\nCuando la parcela tiene GeoID, **Whisp** abre la consulta de riesgo de deforestación de la FAO. El resultado se ve allá: no se guarda en INATrace."
       },
       "stock": {
         "entregas": "El café que los productores traen a las instalaciones de acopio. Es el punto de partida de toda la trazabilidad.\n\n- **Nueva entrega** registra una; **Entrega masiva**, varias del mismo día.\n- El estado dice si está pagada o cuánto se debe.\n- Marca varias para pagarlas juntas.\n- Los filtros quedan en el enlace.",

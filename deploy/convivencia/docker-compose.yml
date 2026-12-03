@@ -19,6 +19,13 @@ services:
       # Raíz de la interfaz actual para los enlaces «Versión actual» («/» detrás de este proxy).
       # Vacía con ANGULAR=no: la v2 deja de mostrar esos enlaces.
       URL_ANTERIOR: ${URL_ANTERIOR-/}
+      # Logo de la institución: los archivos van en MARCA_CARPETA y se nombran /v2/marca/<archivo>.
+      # También vale una dirección https. Vacío: se muestra el de INATrace.
+      MARCA_NOMBRE: ${MARCA_NOMBRE:-}
+      MARCA_LOGO: ${MARCA_LOGO:-}
+      MARCA_LOGO_OSCURO: ${MARCA_LOGO_OSCURO:-}
+    volumes:
+      - ${MARCA_CARPETA:-./marca}:/usr/share/nginx/html/v2/marca:ro
     networks: [inatrace]
 
   proxy:

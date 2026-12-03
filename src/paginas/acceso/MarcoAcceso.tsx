@@ -10,7 +10,7 @@ export function MarcoAcceso({ titulo, subtitulo, children }: { titulo: ReactNode
       <aside className="relative hidden overflow-hidden bg-marca text-sobre-marca lg:block">
         <div className="absolute inset-0 opacity-[0.12] [background-image:radial-gradient(circle_at_20%_20%,white_0,transparent_45%),radial-gradient(circle_at_80%_70%,white_0,transparent_40%)]" />
         <div className="relative flex h-full flex-col justify-between p-12">
-          <Logo className="text-sobre-marca [&_rect]:fill-sobre-marca [&_path]:text-marca" />
+          <Logo sobreMarca className="text-sobre-marca [&_rect]:fill-sobre-marca [&_path]:text-marca" />
           <div className="max-w-md">
             <p className="font-titulo text-4xl leading-tight font-medium">{t('acceso.subtitulo')}</p>
           </div>

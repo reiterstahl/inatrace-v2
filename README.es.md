@@ -184,6 +184,10 @@ está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase
   certificaciones.
 - Parcelas dibujadas sobre el mapa (Terra Draw), con superficie calculada y aviso si se aparta
   mucho de la declarada.
+- **Traer del GIS**: agrega las parcelas que la institución ya tiene en su sistema geográfico. Se revisan
+  y se guardan con la ficha. Solo aparece si el backend tiene esa conexión encendida.
+- **Whisp**: abre la consulta de riesgo de deforestación de la FAO para las parcelas con GeoID. El
+  resultado no se guarda en INATrace.
 - Tarjeta imprimible con QR del productor.
 - Importación desde planilla Excel y exportación de datos.
 - Recolectores (acopiadores) con la misma ficha, sin finca ni parcelas.
@@ -362,6 +366,7 @@ instalación):
 | `QR_CODE_BASE_PATH` | Ruta de los QR impresos (por defecto `q-cd`) |
 | `URL_ANTERIOR` | Raíz de la interfaz actual mientras conviven; vacío (por defecto) oculta los enlaces a ella |
 | `BEYCO_AUTH_URL`, `BEYCO_CLIENT_ID` | Integración con Beyco (vacías: sin Beyco) |
+| `MARCA_NOMBRE`, `MARCA_LOGO`, `MARCA_LOGO_OSCURO` | Logo de la institución en el ingreso y el encabezado, y su nombre como texto alternativo. El logo es una dirección `https` o un archivo montado en `/usr/share/nginx/html/v2/marca` (`/v2/marca/logo.svg`). La versión para el tema oscuro es opcional. Vacío, o si la imagen no carga: el de INATrace |
 
 ## Scripts
 

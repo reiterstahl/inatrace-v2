@@ -50,6 +50,16 @@ export const capasMapa = [
   { id: 1, code: 'SATELITE', label: 'Imagen satelital', type: 'ARCGIS_REST', url: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer', opacity: 1, visibleByDefault: false, enabled: true, sortOrder: 1 },
 ];
 
+/** GIS simulado de la institución: parcelas por código de productor, con el contorno cerrado como lo manda ArcGIS. */
+const cerrado = (lng: number, lat: number, d: number) => { const c = cuadrado(lng, lat, d); return [...c, c[0]!]; };
+export const parcelasGis: Record<string, ApiPlot[]> = {
+  'FS-001': [
+    { externalId: 'UP-0001', plotName: 'La Loma norte', coordinates: cerrado(-91.455, 15.322, 0.003) },
+    { externalId: 'UP-0002', plotName: 'El Encinal', coordinates: cerrado(-91.45, 15.33, 0.002) },
+  ],
+  'FS-002': [{ externalId: 'UP-0003', plotName: 'Las Peñas', coordinates: [] }],
+};
+
 export const tiposCertificacion = [
   { id: 1, code: 'ORGANIC', label: 'Orgánico', enabled: true },
   { id: 2, code: 'FAIRTRADE', label: 'Comercio justo', enabled: true },

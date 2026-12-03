@@ -10,7 +10,10 @@ window.__INATRACE__ = {
   rutaQr: "$(escapar "${QR_CODE_BASE_PATH:-q-cd}")",
   beycoUrl: "$(escapar "${BEYCO_AUTH_URL:-}")",
   beycoClientId: "$(escapar "${BEYCO_CLIENT_ID:-}")",
-  urlAnterior: "$(escapar "${URL_ANTERIOR:-}")"
+  urlAnterior: "$(escapar "${URL_ANTERIOR:-}")",
+  marcaNombre: "$(escapar "${MARCA_NOMBRE:-}")",
+  marcaLogo: "$(escapar "${MARCA_LOGO:-}")",
+  marcaLogoOscuro: "$(escapar "${MARCA_LOGO_OSCURO:-}")"
 };
 JS
 echo "config-v2: configuración escrita"

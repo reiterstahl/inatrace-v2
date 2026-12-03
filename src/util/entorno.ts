@@ -14,6 +14,11 @@ type Config = {
    * origen) o su URL. Vacía: se retiró (fase 6) y la v2 no muestra enlaces a ella.
    */
   urlAnterior?: string;
+  /** Marca de la institución (MARCA_NOMBRE, MARCA_LOGO, MARCA_LOGO_OSCURO). Sin logo, se muestra la de INATrace. */
+  marcaNombre?: string;
+  marcaLogo?: string;
+  /** Versión del logo para el tema oscuro; sin ella, el logo va sobre una placa blanca. */
+  marcaLogoOscuro?: string;
 };
 export const CONFIG: Config = (window as unknown as { __INATRACE__?: Config }).__INATRACE__ ?? {};
 
@@ -22,6 +27,15 @@ const raizAnterior = CONFIG.urlAnterior ?? import.meta.env.VITE_URL_ANTERIOR ?? 
 /** ¿Sigue en uso la interfaz anterior? Si no, no se muestran enlaces a ella. */
 export const hayAnterior = raizAnterior !== '';
 export const enAnterior = (ruta: string) => raizAnterior.replace(/\/$/, '') + ruta;
+
+export type Marca = { nombre: string; logo: string; logoOscuro?: string };
+/** Solo rutas del propio sitio o https: es lo que la política de seguridad deja cargar. */
+const imagenValida = (u?: string) => (u && /^(\/(?!\/)|https:\/\/)/.test(u.trim()) ? u.trim() : undefined);
+export function marcaDe(c: Config): Marca | null {
+  const logo = imagenValida(c.marcaLogo);
+  return logo ? { nombre: c.marcaNombre?.trim() || 'INATrace', logo, logoOscuro: imagenValida(c.marcaLogoOscuro) } : null;
+}
+export const MARCA = marcaDe(CONFIG);
 
 /**
  * URL que lleva el QR de un lote, igual que la arma la versión actual:

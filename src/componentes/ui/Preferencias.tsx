@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IDIOMAS, cambiarIdioma, type Idioma } from '@/i18n';
+import { MARCA } from '@/util/entorno';
 import { useTema } from '@/util/tema';
 import { Icono } from './Icono';
 
@@ -35,7 +37,20 @@ export function InterruptorTema() {
   );
 }
 
-export function Logo({ className = '', compacto }: { className?: string; compacto?: boolean }) {
+/** Logo de la institución (si la instalación lo configuró) o el de INATrace. */
+export function Logo({ className = '', compacto, sobreMarca }: { className?: string; compacto?: boolean; /** Va sobre el color de marca: el logo de la institución necesita fondo claro. */ sobreMarca?: boolean }) {
+  // Si la imagen no carga (archivo sin montar, dirección vieja), queda el logo de INATrace.
+  const [falla, setFalla] = useState(false);
+  if (MARCA && !falla) {
+    const medida = sobreMarca ? 'h-12 max-w-60' : 'h-8 ' + (compacto ? 'max-w-24 sm:max-w-36' : 'max-w-44');
+    const { nombre, logo, logoOscuro } = MARCA;
+    return (
+      <span className={'inline-flex shrink-0 items-center ' + (sobreMarca ? 'w-fit rounded-lg bg-white px-4 py-3 ' : '') + (sobreMarca ? '' : className)}>
+        <img src={logo} alt={nombre} onError={() => setFalla(true)} className={medida + ' w-auto object-contain ' + (sobreMarca ? '' : logoOscuro ? 'dark:hidden' : 'dark:rounded-md dark:bg-white dark:p-1')} />
+        {logoOscuro && !sobreMarca && <img src={logoOscuro} alt={nombre} onError={() => setFalla(true)} className={medida + ' hidden w-auto object-contain dark:block'} />}
+      </span>
+    );
+  }
   return (
     <span className={'inline-flex items-center gap-2 font-titulo text-lg font-semibold tracking-tight ' + className}>
       <svg viewBox="0 0 32 32" className="size-7" aria-hidden="true">

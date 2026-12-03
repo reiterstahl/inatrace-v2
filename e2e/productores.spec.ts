@@ -119,3 +119,62 @@ test.describe('productores (modo simulado)', () => {
     await expect(page.getByText('Se eliminó a Marcos Ixcoy.')).toBeVisible();
   });
 });
+
+test.describe('parcelas desde el GIS y consulta en Whisp (modo simulado)', () => {
+  test('trae una parcela del GIS, la revisa y la guarda', async ({ page }) => {
+    await ingresar(page, 'productores/101');
+    await page.getByRole('button', { name: 'Traer del GIS' }).click();
+    const ventana = page.getByRole('dialog', { name: 'Traer parcelas del GIS' });
+    // Busca sola con el ID que ya tiene el productor.
+    await expect(ventana.getByLabel('Código del productor en el GIS')).toHaveValue('FS-001');
+    await expect(ventana.getByRole('button', { name: 'Traer 0 parcelas' })).toBeDisabled();
+    await ventana.getByRole('checkbox', { name: /La Loma norte/ }).check();
+    await ventana.getByRole('button', { name: 'Traer 1 parcela' }).click();
+    await expect(ventana).toHaveCount(0);
+
+    await expect(page.getByText('Se agregó 1 parcela del GIS.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: /^Nombre de la parcela/ })).toHaveValue('La Loma norte');
+    await page.getByRole('combobox', { name: /^Cultivo/ }).selectOption({ label: 'Café' });
+    await page.getByRole('button', { name: 'Guardar' }).click();
+    await expect(page.getByText('Cambios guardados.')).toBeVisible();
+
+    // Ya registrada: no se ofrece otra vez.
+    await page.reload();
+    await page.getByRole('button', { name: 'Traer del GIS' }).click();
+    await expect(ventana.getByRole('checkbox', { name: /La Loma norte/ })).toBeDisabled();
+    await expect(ventana.getByRole('checkbox', { name: /El Encinal/ })).toBeEnabled();
+  });
+
+  test('código sin parcelas, error del servicio y cierre sin cambios', async ({ page }) => {
+    await ingresar(page, 'productores/101');
+    await page.getByRole('button', { name: 'Traer del GIS' }).click();
+    const ventana = page.getByRole('dialog', { name: 'Traer parcelas del GIS' });
+    const codigo = ventana.getByLabel('Código del productor en el GIS');
+    await codigo.fill('NADA');
+    await codigo.press('Enter');
+    await expect(ventana.getByText('No hay parcelas para el código «NADA».')).toBeVisible();
+    await codigo.fill('ERROR');
+    await codigo.press('Enter');
+    await expect(ventana.getByText('No se pudo consultar el GIS.')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(ventana).toHaveCount(0);
+    await expect(page.getByText('Hay cambios sin guardar.')).toHaveCount(0);
+  });
+
+  test('sin GIS conectado no se ofrece', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('simulado.gis', 'no'));
+    await ingresar(page, 'productores/101');
+    await expect(page.getByRole('button', { name: 'Agregar parcela' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Traer del GIS' })).toHaveCount(0);
+  });
+
+  test('Whisp se abre aparte y solo para parcelas con GeoID', async ({ page }) => {
+    await ingresar(page, 'productores/101');
+    const enlace = page.getByRole('link', { name: 'Consultar la parcela La Loma en Whisp' });
+    await expect(enlace).toHaveAttribute('href', /^https:\/\/whisp\.earthmap\.org\/\?aoi=WHISP&boundary&geoId=demo-geoid-1001&/);
+    await expect(enlace).toHaveAttribute('target', '_blank');
+    await page.goto('productores/103');
+    await expect(page.getByText('El Mirador').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /en Whisp/ })).toHaveCount(0);
+  });
+});

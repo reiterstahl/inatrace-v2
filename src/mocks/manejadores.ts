@@ -4,7 +4,7 @@ import { ETIQUETA_DEMO, QR_DEMO, etiqueta, qr } from './datos/vitrina';
 import type { ApiUserCustomer } from '@/api/gen/types.gen';
 import { accionesProcesamiento, clientes, instalacionVecina, pagosIniciales, procesosIniciales, productoFinalQr, acopiadores, agrupar, entregasIniciales, historiaDe, instalaciones, loteProcesado, recalcular, semiproductos, tiposEvidencia, usuariosEmpresa } from './datos/stock';
 import type { ApiBulkPayment, ApiPayment, ApiProcessingOrder, ApiPurchaseOrder, ApiStockOrder } from '@/api/gen/types.gen';
-import { EMPRESA_DEMO, capasMapa, paises, parcelasDe, productoresIniciales, tiposCertificacion, tiposProducto } from './datos/productores';
+import { EMPRESA_DEMO, capasMapa, paises, parcelasDe, parcelasGis, productoresIniciales, tiposCertificacion, tiposProducto } from './datos/productores';
 import { cadenasActivas, cuentasInstancia, fichaEmpresaDemo, instalacionesEmpresa, monedas, tiposInstalacion } from './datos/empresa';
 import { conocimientoIniciales, contenidoDe, empresasInstancia, estadisticasDemo, etiquetasIniciales, finalesIniciales, lotesIniciales, mediosEmpresa, opinionesIniciales, productosIniciales, unidadesMedida, type EtiquetaSimulada } from './datos/productos';
 
@@ -548,6 +548,14 @@ export const manejadores = [
   // Las activas salen del mismo estado que edita Administración → Catálogos.
   http.get('/api/chain/certification-type/active', () => ok(leerCatalogo('certificaciones').filter((x) => x.enabled !== false))),
   http.get('/api/chain/map-layer/active', () => ok(leerCatalogo('capas-mapa').filter((x) => x.enabled !== false))),
+
+  // GIS de la institución. `simulado.gis` = 'no' prueba una instalación sin conexión.
+  http.get('/api/chain/gis/status', () => ok(sessionStorage.getItem('simulado.gis') === 'no' ? { enabled: false, source: 'none' } : { enabled: true, source: 'simulado' })),
+  http.get('/api/chain/gis/plots', ({ request }) => {
+    if (!conSesion()) return sinSesion();
+    const codigo = new URL(request.url).searchParams.get('producerCode') ?? '';
+    return codigo === 'ERROR' ? error(400, 'INVALID_REQUEST', 'Producer belongs to another company') : ok(parcelasGis[codigo] ?? []);
+  }),
 
   // ---------- Productores ----------
   http.get('/api/company/userCustomers/:companyId/plots', () => (conSesion() ? ok(parcelasDe(leerProductores().filter((p) => deTipo(p, 'FARMER')))) : sinSesion())),

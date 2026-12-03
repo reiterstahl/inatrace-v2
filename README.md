@@ -184,6 +184,10 @@ in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
 - Full profile: personal details, farm, crops, organizations, bank details and certifications.
 - Plots drawn on the map (Terra Draw) with computed area, and a warning when the drawn area differs a
   lot from the declared one.
+- **Get from GIS**: adds the plots the institution already has in its geographic system. They are
+  reviewed and saved with the profile. Only shown if the backend has that connection turned on.
+- **Whisp**: opens the FAO's deforestation risk check for plots with a GeoID. The result is not saved in
+  INATrace.
 - Printable farmer card with a QR code.
 - Import from an Excel spreadsheet and data export.
 - Collectors (aggregators) use the same profile, without farm or plots.
@@ -362,6 +366,7 @@ In mock mode you can try the interface with another role by setting `simulado.ro
 | `QR_CODE_BASE_PATH` | Path of the printed QR codes (default `q-cd`) |
 | `URL_ANTERIOR` | Root of the current interface while both run side by side; empty (the default) hides the links to it |
 | `BEYCO_AUTH_URL`, `BEYCO_CLIENT_ID` | Beyco integration (empty: no Beyco) |
+| `MARCA_NOMBRE`, `MARCA_LOGO`, `MARCA_LOGO_OSCURO` | The institution's logo on the sign-in page and the header, and its name as alternative text. The logo is an `https` address or a file mounted in `/usr/share/nginx/html/v2/marca` (`/v2/marca/logo.svg`). The dark theme version is optional. Empty, or if the image does not load: INATrace's |
 
 ## Scripts
 

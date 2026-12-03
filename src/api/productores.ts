@@ -13,6 +13,8 @@ import {
   getCompanyName,
   getCompanyProductTypes,
   getCountries,
+  getPlotsByProducer,
+  getStatus,
   getUserCustomer,
   getUserCustomersForCompanyAndType,
   getUserCustomersPlotsForCompany,
@@ -143,6 +145,23 @@ export const productores = {
       queryKey: ['catalogo', 'capas-mapa'],
       queryFn: () => opcional(desenvolver(getActiveMapLayers()), []),
       staleTime: 30 * 60_000,
+    }),
+
+  /** ¿La instalación tiene conectado el GIS de la institución? Sin él, la ficha no lo ofrece. */
+  estadoGis: () =>
+    queryOptions({
+      queryKey: ['gis', 'estado'],
+      queryFn: () => opcional(desenvolver(getStatus()), { enabled: false }),
+      staleTime: 30 * 60_000,
+    }),
+  /** Parcelas de un productor en el GIS. Siempre se consulta de nuevo: pueden haber cambiado allá. */
+  parcelasGis: (empresa: number, codigo: string) =>
+    queryOptions({
+      queryKey: ['gis', 'parcelas', empresa, codigo],
+      queryFn: async () => (await desenvolver(getPlotsByProducer({ query: { companyId: empresa, producerCode: codigo } }))) ?? [],
+      staleTime: 0,
+      gcTime: 0,
+      retry: false,
     }),
 };
 
