@@ -16,7 +16,7 @@ import { confirmar as preguntar } from '@/componentes/ui/Confirmar';
 import { PuntoInfo } from '@/componentes/guia/PuntoInfo';
 
 const ruta = getRouteApi('/portal/stock/pagos/');
-const FORMAS = ['CASH', 'CASH_VIA_COLLECTOR', 'BANK_TRANSFER', 'CHEQUE', 'OFFSETTING', 'UNKNOWN'] as const;
+const FORMAS = ['CASH', 'CASH_VIA_COLLECTOR', 'BANK_TRANSFER', 'CHEQUE', 'OFFSETTING'] as const;
 
 export function ListaPagos() {
   const { t } = useTranslation();
@@ -140,7 +140,7 @@ function Pagos({ empresa, filtro, fijar, setError }: { empresa: number; filtro: 
           </span>
         </label>
         <label className="grid gap-1 text-sm">
-          <span className="font-semibold text-tinta-2">{t('stock.entrega.forma_pago')}</span>
+          <span className="font-semibold text-tinta-2">{t('stock.pagos.tipo')}</span>
           <select value={filtro.forma ?? ''} onChange={(e) => fijar({ forma: (e.target.value || undefined) as Filtro['forma'], pagina: undefined })} className="h-11 rounded-lg border border-linea-fuerte bg-superficie px-3">
             <option value="">{t('stock.entregas.mujeres_todas')}</option>
             {FORMAS.map((f) => <option key={f} value={f}>{t(`stock.forma_pago.${f}`)}</option>)}

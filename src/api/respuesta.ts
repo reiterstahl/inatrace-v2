@@ -3,6 +3,11 @@
  * `desenvolver` devuelve solo `data` o lanza un ErrorApi con un motivo claro.
  */
 
+import i18n from '@/i18n';
+
+/** Estados del backend que tienen una explicación propia, en el idioma de la interfaz. */
+const EXPLICADOS = new Set(['CONFLICT', 'PRODUCT_ASSOCIATION_REQUIRED']);
+
 export class ErrorApi extends Error {
   constructor(
     mensaje: string,
@@ -28,7 +33,8 @@ export async function desenvolver<T>(peticion: Promise<Resultado<T>>): Promise<T
   const http = r.response?.status ?? 0;
   const cuerpo = (r.data ?? r.error) as Envoltorio<T> | undefined;
   if (!r.response?.ok || !cuerpo || cuerpo.status !== 'OK') {
-    throw new ErrorApi(cuerpo?.errorMessage || `La API respondió ${http || 'sin conexión'}`, cuerpo?.status ?? 'ERROR', http);
+    const explicado = cuerpo && EXPLICADOS.has(cuerpo.status) ? i18n.t(`comun.errores_api.${cuerpo.status}`) : '';
+    throw new ErrorApi(explicado || cuerpo?.errorMessage || `La API respondió ${http || 'sin conexión'}`, cuerpo?.status ?? 'ERROR', http);
   }
   return cuerpo.data as T;
 }

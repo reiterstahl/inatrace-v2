@@ -260,7 +260,7 @@ const procesamientoEditar = createRoute({ getParentRoute: () => procesamientoRai
 type BusquedaPagos = {
   vista?: 'masivos';
   q?: string;
-  forma?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING' | 'UNKNOWN';
+  forma?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING';
   estado?: 'UNCONFIRMED' | 'CONFIRMED';
   desde?: string;
   hasta?: string;
@@ -277,7 +277,7 @@ const pagosLista = createRoute({
   validateSearch: (s: Record<string, unknown>): BusquedaPagos => ({
     vista: uno(s.vista, ['masivos'] as const),
     q: typeof s.q === 'string' && s.q ? s.q.slice(0, 100) : undefined,
-    forma: uno(s.forma, ['CASH', 'CASH_VIA_COLLECTOR', 'BANK_TRANSFER', 'CHEQUE', 'OFFSETTING', 'UNKNOWN'] as const),
+    forma: uno(s.forma, ['CASH', 'CASH_VIA_COLLECTOR', 'BANK_TRANSFER', 'CHEQUE', 'OFFSETTING'] as const),
     estado: uno(s.estado, ['UNCONFIRMED', 'CONFIRMED'] as const),
     desde: fechaIso(s.desde),
     hasta: fechaIso(s.hasta),

@@ -67,7 +67,7 @@ v2 equivalent.
 
 It began as an independent initiative by Rolando QR. The full plan is
 in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
-[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.15**.
+[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.17**.
 
 ## Previews
 
@@ -447,7 +447,9 @@ a regression test:
 | [#122](https://github.com/agstack/inatrace-backend/pull/122), [#123](https://github.com/agstack/inatrace-backend/pull/123) | 500 errors when deleting processing actions or customers in use | ✅ merged |
 | [#129](https://github.com/agstack/inatrace-backend/pull/129) | Regional administrators could grant the system administrator role | ✅ merged |
 | [#132](https://github.com/agstack/inatrace-backend/pull/132) | 500 error when deleting a value chain in use | ✅ merged |
-| [#137](https://github.com/agstack/inatrace-backend/pull/137) | 500 error when deleting codebook entries in use | 🕓 in review |
+| [#137](https://github.com/agstack/inatrace-backend/pull/137) | 500 error when deleting codebook entries in use | ✅ merged |
+| [#143](https://github.com/agstack/inatrace-backend/pull/143) | A farmer with an incomplete address broke the list and the export | ✅ merged |
+| [#198](https://github.com/agstack/inatrace-backend/pull/198), [#199](https://github.com/agstack/inatrace-backend/pull/199) | 500 errors when searching farmers without a criterion and when saving a facility without a country | ✅ merged |
 
 ## Technical decisions
 

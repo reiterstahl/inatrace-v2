@@ -3,7 +3,7 @@ import { Link, Outlet } from '@tanstack/react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { consultas } from '@/api/consultas';
-import { empresa as consultasEmpresa } from '@/api/empresa';
+import { empresa as consultasEmpresa, type QuienBusca } from '@/api/empresa';
 import type { ApiCompanyGet } from '@/api/gen/types.gen';
 import { urlImagen } from '@/api/respuesta';
 import { Aviso, Cargando, EstadoError } from '@/componentes/ui/Estados';
@@ -26,16 +26,17 @@ const PESTANA = 'inline-flex h-11 shrink-0 items-center gap-2 rounded-t-lg borde
 /**
  * Empresa que se está viendo (la elegida arriba) y qué puede hacer la persona con ella. Editar la
  * ficha: la administración de la empresa o del sistema (como el backend). Sumar y quitar personas:
- * la administración del sistema o regional (como la versión actual, que es la que puede buscarlas).
+ * también la regional. La de la empresa las busca por su correo completo; las otras, por texto.
  */
-export function useEmpresaVista(): { id: number; ficha: ApiCompanyGet; editable: boolean; gestionaUsuarios: boolean; regional: boolean; yo: number } {
+export function useEmpresaVista(): { id: number; ficha: ApiCompanyGet; editable: boolean; gestionaUsuarios: boolean; busca: QuienBusca; yo: number } {
   const actual = useEmpresaActual();
   const id = actual?.id ?? 0;
   const { data: yo } = useSuspenseQuery(consultas.perfil());
   const { data: ficha } = useSuspenseQuery(consultasEmpresa.ficha(id));
   const sistema = yo.role === 'SYSTEM_ADMIN';
   const regional = yo.role === 'REGIONAL_ADMIN' && (yo.companyIds ?? []).includes(id);
-  return { id, ficha, editable: sistema || (yo.companyIdsAdmin ?? []).includes(id), gestionaUsuarios: sistema || regional, regional: yo.role === 'REGIONAL_ADMIN', yo: yo.id ?? 0 };
+  const editable = sistema || (yo.companyIdsAdmin ?? []).includes(id);
+  return { id, ficha, editable, gestionaUsuarios: editable || regional, busca: sistema ? 'sistema' : regional ? 'regional' : 'empresa', yo: yo.id ?? 0 };
 }
 
 export function MarcoEmpresa() {

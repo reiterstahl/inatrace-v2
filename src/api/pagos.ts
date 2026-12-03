@@ -18,7 +18,8 @@ export const POR_PAGINA_PAGOS = 20;
 
 export type FiltroPagos = {
   texto?: string;
-  forma?: ApiPayment['preferredWayOfPayment'];
+  /** Cómo se pagó de verdad (lo que muestra la lista), no la forma preferida de la entrega. */
+  forma?: ApiPayment['paymentType'];
   estado?: ApiPayment['paymentStatus'];
   desde?: string;
   hasta?: string;
@@ -38,7 +39,7 @@ export const pagos = {
             path: { id: empresa },
             query: {
               query: f.texto?.trim() || undefined,
-              preferredWayOfPayment: f.forma,
+              paymentType: f.forma,
               paymentStatus: f.estado,
               productionDateStart: f.desde,
               productionDateEnd: f.hasta,

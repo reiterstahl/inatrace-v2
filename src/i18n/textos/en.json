@@ -22,6 +22,10 @@
       "salir": "Leave without saving",
       "seguir": "Keep editing",
       "entendido": "Got it"
+    },
+    "errores_api": {
+      "CONFLICT": "Someone else changed this data at the same time and nothing was saved. Reload the screen and try again.",
+      "PRODUCT_ASSOCIATION_REQUIRED": "The company does not take part in any product, so it cannot register processing. Whoever manages the product can add it in Products, Companies tab."
     }
   },
   "idiomas": {
@@ -976,7 +980,7 @@
         "producto_final": "Final product",
         "pedir_a": "Order from",
         "primero_producto": "Choose the product first",
-        "sin_proveedores": "No public facility in the value chain sells this product.",
+        "sin_proveedores": "No public facility in the chain sells this product. Check the roles in the product, Companies tab: if your company is a buyer, an exporter is needed; if it is an exporter, a producer is. The owner role alone is not enough.",
         "precio": "Price per unit for the customer",
         "lote": "Lot name",
         "errores": {
@@ -1632,7 +1636,7 @@
     },
     "usuarios": {
       "titulo": "Company users",
-      "ayuda": "Who works with this company in INATrace and with which role. Changes are made by the system administrators.",
+      "ayuda": "Who works with this company in INATrace and with which role. Changes are made by the company's administrators.",
       "ayuda_admin": "Change a person's role or remove them from the company. The company cannot be left without an administrator.",
       "vacio": "The company has no users yet.",
       "vos": "you",
@@ -1652,7 +1656,12 @@
       "sin_resultados": "No matching accounts (or they are already in the company).",
       "resultados": "Accounts found",
       "sumar_a": "Add {{nombre}}",
-      "sumada": "{{nombre}} was added."
+      "sumada": "{{nombre}} was added.",
+      "sumar_correo_ayuda": "Type the full email address of an INATrace account that is already active. It is added right away.",
+      "correo": "Email of the account",
+      "correo_placeholder": "name@example.org",
+      "correo_sin_resultados": "There is no active account with that email, or it is already in the company.",
+      "sin_busqueda": "This installation cannot search accounts by email yet. Ask the system administrators."
     },
     "instalaciones": {
       "titulo": "Facilities",
@@ -2458,7 +2467,7 @@
         "ficha_productores": "Photos and names of farmers for the **Meet the farmers** section.",
         "ficha_redes": "Links to the company's social media.",
         "usuarios": "Who works with the company in INATrace and in what role. The company can never be left without someone in an **administrator** role.",
-        "usuarios_sumar": "Search for an INATrace account by first name, last name or email and add it to the company with a role.",
+        "usuarios_sumar": "Find an INATrace account and add it to the company with a role. The company's administrators search by **full email**; system administrators, also by name.",
         "instalaciones": "Mills, collection centres, warehouses and other places where the company receives, processes or sells.\n\nA facility with movements is not deleted: it is **deactivated**.",
         "instalaciones_mapa": "The facilities shown on the public map.",
         "instalacion": "One of the company's places: what it is, where it is, what it does and which products it handles.",

@@ -23,7 +23,7 @@ export type ApiDefaultResponse = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -292,7 +292,7 @@ export type ApiResponseApiBaseEntity = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -1492,7 +1492,7 @@ export type ApiResponseApiUserCustomer = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -1691,7 +1691,7 @@ export type ApiResponseApiCompanyCustomer = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -2555,6 +2555,28 @@ export type ApiUser = {
     language?: 'EN' | 'DE' | 'RW' | 'ES';
 };
 
+export type ApiError = {
+    /**
+     * Response status. OK for successful reponses.
+     */
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    /**
+     * Simple message to explain client developers the reason for error.
+     */
+    errorMessage?: string;
+    /**
+     * Response body for successful responses.
+     */
+    data?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Optional details for unexpected error responses.
+     */
+    errorDetails?: string;
+    validationErrorDetails?: ApiValidationErrorDetails;
+};
+
 export type ApiMapLayer = {
     /**
      * Entity id
@@ -2856,7 +2878,7 @@ export type ApiResponseApiProcessingPerformanceTotal = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -2876,7 +2898,7 @@ export type ApiResponseApiPlot = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -2934,7 +2956,7 @@ export type ApiResponseApiDocument = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3066,7 +3088,7 @@ export type ApiResponseApiPurchaseOrder = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3337,7 +3359,7 @@ export type ApiResponseObject = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3381,7 +3403,7 @@ export type ApiPaginatedResponseApiUserBase = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3435,7 +3457,7 @@ export type ApiResponseApiUserGet = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3501,7 +3523,7 @@ export type ApiResponseApiUser = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3590,7 +3612,7 @@ export type ApiResponseApiQrTagPublic = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3610,7 +3632,7 @@ export type ApiResponseApiProductLabelBatch = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3686,7 +3708,7 @@ export type ApiResponseApiProductLabelValuesExtended = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3717,7 +3739,7 @@ export type ApiResponseListApiLocation = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3759,7 +3781,7 @@ export type ApiResponseBoolean = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3801,7 +3823,7 @@ export type ApiPaginatedResponseApiProductLabelFeedback = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3821,7 +3843,7 @@ export type ApiResponseApiKnowledgeBlog = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3841,7 +3863,7 @@ export type ApiResponseApiGlobalSettingsValue = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3861,7 +3883,7 @@ export type ApiResponseApiFinalProduct = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3881,7 +3903,7 @@ export type ApiResponseListApiProductLabelBase = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3923,7 +3945,7 @@ export type ApiPaginatedResponseApiFinalProduct = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3943,7 +3965,7 @@ export type ApiResponseApiProduct = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -3982,7 +4004,7 @@ export type ApiPaginatedResponseApiProductListResponse = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4020,7 +4042,7 @@ export type ApiResponseApiProductLabel = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4040,7 +4062,7 @@ export type ApiResponseListApiProductLabelCompanyDocument = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4082,7 +4104,7 @@ export type ApiPaginatedResponseApiProductLabelBatch = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4102,7 +4124,7 @@ export type ApiResponseApiProductLabelContent = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4184,7 +4206,7 @@ export type ApiResponseApiProductLabelAnalytics = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4249,7 +4271,7 @@ export type ApiPaginatedResponseApiKnowledgeBlogBase = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4288,7 +4310,7 @@ export type ApiPaginatedResponseApiProductType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4308,7 +4330,7 @@ export type ApiResponseApiProductType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4342,7 +4364,7 @@ export type ApiResponseApiDeliveriesTotal = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4381,7 +4403,7 @@ export type ApiPaginatedResponseApiValueChain = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4420,7 +4442,7 @@ export type ApiPaginatedResponseApiCompanyListResponse = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4459,7 +4481,7 @@ export type ApiPaginatedResponseApiUserCustomer = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4479,7 +4501,7 @@ export type ApiResponseListApiPlot = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4631,7 +4653,7 @@ export type ApiResponseApiCompanyGet = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4651,7 +4673,7 @@ export type ApiResponseListApiCompanyUser = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4660,6 +4682,29 @@ export type ApiResponseListApiCompanyUser = {
      * Response body for successful responses.
      */
     data?: Array<ApiCompanyUser>;
+    /**
+     * Optional details for unexpected error responses.
+     */
+    errorDetails?: string;
+    validationErrorDetails?: ApiValidationErrorDetails;
+};
+
+/**
+ * Generic API response. See documentation for data type for specific type details.
+ */
+export type ApiResponseListApiUserBase = {
+    /**
+     * Response status. OK for successful reponses.
+     */
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    /**
+     * Simple message to explain client developers the reason for error.
+     */
+    errorMessage?: string;
+    /**
+     * Response body for successful responses.
+     */
+    data?: Array<ApiUserBase>;
     /**
      * Optional details for unexpected error responses.
      */
@@ -4688,7 +4733,7 @@ export type ApiResponseApiCompanyOnboardingState = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4761,7 +4806,7 @@ export type ApiResponseApiCompanyName = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4800,7 +4845,7 @@ export type ApiPaginatedResponseApiCompanyCustomer = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4839,7 +4884,7 @@ export type ApiPaginatedResponseApiCountry = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4859,7 +4904,7 @@ export type ApiResponseApiValueChain = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4898,7 +4943,7 @@ export type ApiPaginatedResponseApiTransaction = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4918,7 +4963,7 @@ export type ApiResponseApiStockOrder = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4938,7 +4983,7 @@ export type ApiResponseApiProcessingOrder = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -4958,7 +5003,7 @@ export type ApiResponseApiStockOrderHistory = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5045,7 +5090,7 @@ export type ApiPaginatedResponseApiStockOrder = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5065,7 +5110,7 @@ export type ApiResponseApiSemiProduct = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5104,7 +5149,7 @@ export type ApiPaginatedResponseApiSemiProduct = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5124,7 +5169,7 @@ export type ApiResponseApiProductOrder = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5144,7 +5189,7 @@ export type ApiResponseApiProcessingEvidenceType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5183,7 +5228,7 @@ export type ApiPaginatedResponseApiProcessingEvidenceType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5203,7 +5248,7 @@ export type ApiResponseApiProcessingEvidenceField = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5242,7 +5287,7 @@ export type ApiPaginatedResponseApiProcessingEvidenceField = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5262,7 +5307,7 @@ export type ApiResponseApiProcessingAction = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5301,7 +5346,7 @@ export type ApiPaginatedResponseApiProcessingAction = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5321,7 +5366,7 @@ export type ApiResponseApiPayment = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5360,7 +5405,7 @@ export type ApiPaginatedResponseApiPayment = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5399,7 +5444,7 @@ export type ApiPaginatedResponseApiBulkPayment = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5419,7 +5464,7 @@ export type ApiResponseApiBulkPayment = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5439,7 +5484,7 @@ export type ApiResponseApiMeasureUnitType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5478,7 +5523,7 @@ export type ApiPaginatedResponseApiMeasureUnitType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5498,7 +5543,7 @@ export type ApiResponseApiMapLayer = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5537,7 +5582,7 @@ export type ApiPaginatedResponseApiMapLayer = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5557,7 +5602,7 @@ export type ApiResponseListApiMapLayer = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5662,7 +5707,7 @@ export type ApiPaginatedResponseApiGroupStockOrder = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5696,7 +5741,7 @@ export type ApiResponseApiGisStatus = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5716,7 +5761,7 @@ export type ApiResponseApiFacility = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5755,7 +5800,7 @@ export type ApiPaginatedResponseApiFacility = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5775,7 +5820,7 @@ export type ApiResponseApiFacilityType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5814,7 +5859,7 @@ export type ApiPaginatedResponseApiFacilityType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5853,7 +5898,7 @@ export type ApiPaginatedResponseApiCurrencyType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5873,7 +5918,7 @@ export type ApiResponseListApiConversionFactor = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5930,7 +5975,7 @@ export type ApiResponseApiConversionEstimate = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5950,7 +5995,7 @@ export type ApiResponseListApiCertificationType = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -5999,7 +6044,7 @@ export type ApiResponseApiBeycoTokenResponse = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -6019,7 +6064,7 @@ export type ApiResponseApiBeycoOrderFields = {
     /**
      * Response status. OK for successful reponses.
      */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
     /**
      * Simple message to explain client developers the reason for error.
      */
@@ -6449,6 +6494,19 @@ export type CreateOrUpdateProcessingOrderData = {
     query?: never;
     url: '/api/chain/processing-order';
 };
+
+export type CreateOrUpdateProcessingOrderErrors = {
+    /**
+     * The input company has no product association. In that case status is PRODUCT_ASSOCIATION_REQUIRED and errorDetails contains the company ID as a string. Other invalid requests return status VALIDATION_ERROR or INVALID_REQUEST.
+     */
+    400: ApiError;
+    /**
+     * The user is not authorized for the processing action or the input stock order.
+     */
+    403: ApiError;
+};
+
+export type CreateOrUpdateProcessingOrderError = CreateOrUpdateProcessingOrderErrors[keyof CreateOrUpdateProcessingOrderErrors];
 
 export type CreateOrUpdateProcessingOrderResponses = {
     /**
@@ -9020,6 +9078,26 @@ export type GetCompanyUsersResponses = {
 
 export type GetCompanyUsersResponse = GetCompanyUsersResponses[keyof GetCompanyUsersResponses];
 
+export type FindCompanyUserCandidateData = {
+    body?: never;
+    path: {
+        id: number;
+    };
+    query: {
+        email: string;
+    };
+    url: '/api/company/profile/{id}/user-candidate';
+};
+
+export type FindCompanyUserCandidateResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponseListApiUserBase;
+};
+
+export type FindCompanyUserCandidateResponse = FindCompanyUserCandidateResponses[keyof FindCompanyUserCandidateResponses];
+
 export type GetCompanyOnboardingStateData = {
     body?: never;
     path: {
@@ -10690,6 +10768,10 @@ export type ListPaymentsByPurchaseData = {
          */
         preferredWayOfPayment?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING' | 'UNKNOWN';
         /**
+         * Recorded payment type
+         */
+        paymentType?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING';
+        /**
          * Payment status
          */
         paymentStatus?: 'UNCONFIRMED' | 'CONFIRMED';
@@ -10751,6 +10833,10 @@ export type ListPaymentsByCompanyData = {
          * Preferred way of payment
          */
         preferredWayOfPayment?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING' | 'UNKNOWN';
+        /**
+         * Recorded payment type
+         */
+        paymentType?: 'CASH' | 'CASH_VIA_COLLECTOR' | 'BANK_TRANSFER' | 'CHEQUE' | 'OFFSETTING';
         /**
          * Payment status
          */

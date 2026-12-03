@@ -1,9 +1,13 @@
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query';
-import { adminListUsers, executeCompanyAction, getCompany, getEnabledCurrencyTypes, getValueChainList, regionalAdminListUsers, updateCompany } from './gen/sdk.gen';
+import { adminListUsers, executeCompanyAction, findCompanyUserCandidate, getCompany, getEnabledCurrencyTypes, getValueChainList, regionalAdminListUsers, updateCompany } from './gen/sdk.gen';
 import type { ApiCompanyUpdate } from './gen/types.gen';
 import type { RolEmpresa } from '@/util/fichaEmpresa';
 import { consultas } from './consultas';
 import { desenvolver } from './respuesta';
+
+/** Quién busca: la administración del sistema y la regional, por texto; la de la empresa, por el correo completo. */
+export type QuienBusca = 'sistema' | 'regional' | 'empresa';
+export const correoCompleto = (t: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t);
 
 export const empresa = {
   /** Ficha completa, fresca: se edita sobre ella (el backend reemplaza todos los campos). */
@@ -28,15 +32,20 @@ export const empresa = {
       staleTime: 10 * 60_000,
     }),
 
-  /** Personas de toda la instancia (solo administración del sistema o regional), para sumar a la empresa. */
-  buscarUsuarios: (texto: string, regional: boolean) =>
+  /**
+   * Cuentas para sumar a la empresa. La administración de la empresa no ve la lista de cuentas de la
+   * instancia: el backend le confirma solo la que tiene ese correo exacto.
+   */
+  buscarUsuarios: (id: number, texto: string, quien: QuienBusca) =>
     queryOptions({
-      queryKey: ['usuarios', 'buscar', texto, regional],
+      queryKey: ['usuarios', 'buscar', id, texto, quien],
       queryFn: async () => {
+        if (quien === 'empresa') return (await desenvolver(findCompanyUserCandidate({ path: { id }, query: { email: texto } }))) ?? [];
         const query = { query: texto, limit: 20, sortBy: 'surname', sort: 'ASC' as const };
-        return (await desenvolver(regional ? regionalAdminListUsers({ query }) : adminListUsers({ query }))).items ?? [];
+        return (await desenvolver(quien === 'regional' ? regionalAdminListUsers({ query }) : adminListUsers({ query }))).items ?? [];
       },
-      enabled: texto.length >= 2,
+      enabled: quien === 'empresa' ? correoCompleto(texto) : texto.length >= 2,
+      retry: false,
     }),
 };
 

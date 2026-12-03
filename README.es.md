@@ -66,7 +66,7 @@ interfaz actual y cada enlace viejo (incluidos los QR ya impresos) lleva a su eq
 
 Empezó como iniciativa propia de Rolando QR. El plan completo
 está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase, en
-[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.15**.
+[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.17**.
 
 ## Vistas previas
 
@@ -447,7 +447,9 @@ cada uno con prueba de regresión:
 | [#122](https://github.com/agstack/inatrace-backend/pull/122), [#123](https://github.com/agstack/inatrace-backend/pull/123) | Errores 500 al borrar acciones de procesamiento o clientes en uso | ✅ mergeados |
 | [#129](https://github.com/agstack/inatrace-backend/pull/129) | La administración regional podía dar el rol de administración del sistema | ✅ mergeado |
 | [#132](https://github.com/agstack/inatrace-backend/pull/132) | Error 500 al borrar una cadena de valor en uso | ✅ mergeado |
-| [#137](https://github.com/agstack/inatrace-backend/pull/137) | Error 500 al borrar elementos de catálogo en uso | 🕓 en revisión |
+| [#137](https://github.com/agstack/inatrace-backend/pull/137) | Error 500 al borrar elementos de catálogo en uso | ✅ mergeado |
+| [#143](https://github.com/agstack/inatrace-backend/pull/143) | Un productor con la dirección incompleta rompía la lista y la exportación | ✅ mergeado |
+| [#198](https://github.com/agstack/inatrace-backend/pull/198), [#199](https://github.com/agstack/inatrace-backend/pull/199) | Errores 500 al buscar productores sin criterio y al guardar una instalación sin país | ✅ mergeados |
 
 ## Decisiones técnicas
 

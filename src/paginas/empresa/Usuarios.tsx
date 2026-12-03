@@ -2,7 +2,8 @@ import { useDeferredValue, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { clsx } from 'clsx';
-import { empresa as consultasEmpresa, useAccionUsuario } from '@/api/empresa';
+import { correoCompleto, empresa as consultasEmpresa, useAccionUsuario, type QuienBusca } from '@/api/empresa';
+import { ErrorApi } from '@/api/respuesta';
 import { stock } from '@/api/stock';
 import type { ApiCompanyUser, ApiUserBase } from '@/api/gen/types.gen';
 import { Boton } from '@/componentes/ui/Boton';
@@ -17,13 +18,13 @@ import { confirmar } from '@/componentes/ui/Confirmar';
 const nombreDe = (u: ApiCompanyUser | ApiUserBase) => [u.name, u.surname].filter(Boolean).join(' ') || u.email || `#${u.id}`;
 
 /**
- * Personas de la empresa y su rol. Sumar, cambiar de rol y quitar lo hace la administración del
- * sistema o regional, como en la versión actual; la v2 además no deja a la empresa sin nadie que la
+ * Personas de la empresa y su rol. Sumar, cambiar de rol y quitar lo hace la administración de la
+ * empresa, la del sistema o la regional. La v2 además no deja a la empresa sin nadie que la
  * administre (el backend no lo impide).
  */
 export function UsuariosEmpresa() {
   const { t } = useTranslation();
-  const { id, gestionaUsuarios, regional, yo } = useEmpresaVista();
+  const { id, gestionaUsuarios, busca, yo } = useEmpresaVista();
   const lista = useQuery(stock.usuariosEmpresa(id));
   const accion = useAccionUsuario(id);
   const [aviso, setAviso] = useState<{ tono: 'mal' | 'ok'; texto: string } | null>(null);
@@ -99,7 +100,8 @@ export function UsuariosEmpresa() {
       </Tarjeta>
       {gestionaUsuarios && (
         <Sumar
-          regional={regional}
+          empresa={id}
+          quien={busca}
           miembros={new Set(usuarios.map((u) => u.id!))}
           ocupado={accion.isPending}
           alSumar={(u, rol) => ejecutar({ accion: 'ADD_USER_TO_COMPANY', usuario: u.id!, rol }, t('empresa.usuarios.sumada', { nombre: nombreDe(u) }))}
@@ -109,30 +111,31 @@ export function UsuariosEmpresa() {
   );
 }
 
-function Sumar({ regional, miembros, ocupado, alSumar }: { regional: boolean; miembros: Set<number>; ocupado: boolean; alSumar: (u: ApiUserBase, rol: RolEmpresa) => Promise<void> }) {
+function Sumar({ empresa, quien, miembros, ocupado, alSumar }: { empresa: number; quien: QuienBusca; miembros: Set<number>; ocupado: boolean; alSumar: (u: ApiUserBase, rol: RolEmpresa) => Promise<void> }) {
   const { t } = useTranslation();
   const [texto, setTexto] = useState('');
   const busqueda = useDeferredValue(texto.trim());
   const [rol, setRol] = useState<RolEmpresa>('COMPANY_USER');
-  const resultados = useQuery(consultasEmpresa.buscarUsuarios(busqueda, regional));
+  const resultados = useQuery(consultasEmpresa.buscarUsuarios(empresa, busqueda, quien));
+  const porCorreo = quien === 'empresa';
   const candidatos = (resultados.data ?? []).filter((u) => !miembros.has(u.id!));
 
   return (
-    <Tarjeta id="sumar" info="empresa.usuarios_sumar" titulo={t('empresa.usuarios.sumar')} ayuda={t('empresa.usuarios.sumar_ayuda')}>
+    <Tarjeta id="sumar" info="empresa.usuarios_sumar" titulo={t('empresa.usuarios.sumar')} ayuda={t(porCorreo ? 'empresa.usuarios.sumar_correo_ayuda' : 'empresa.usuarios.sumar_ayuda')}>
       <div className="grid gap-4 sm:grid-cols-[1fr_14rem] [&>*]:min-w-0">
-        <Campo etiqueta={t('empresa.usuarios.buscar')} type="search" placeholder={t('empresa.usuarios.buscar_placeholder')} value={texto} onChange={(e) => setTexto(e.target.value)} />
+        <Campo etiqueta={t(porCorreo ? 'empresa.usuarios.correo' : 'empresa.usuarios.buscar')} type={porCorreo ? 'email' : 'search'} autoComplete="off" placeholder={t(porCorreo ? 'empresa.usuarios.correo_placeholder' : 'empresa.usuarios.buscar_placeholder')} value={texto} onChange={(e) => setTexto(e.target.value)} />
         <Selector etiqueta={t('empresa.usuarios.rol')} value={rol} onChange={(e) => setRol(e.target.value as RolEmpresa)}>
           {ROLES_EMPRESA.map((r) => <option key={r} value={r}>{t(`empresa.roles.${r}`)}</option>)}
         </Selector>
       </div>
-      {busqueda.length >= 2 && (
+      {(porCorreo ? correoCompleto(busqueda) : busqueda.length >= 2) && (
         <div className="mt-4">
           {resultados.isPending ? (
             <Cargando />
           ) : resultados.isError ? (
-            <EstadoError texto={resultados.error.message} reintentar={() => void resultados.refetch()} />
+            <EstadoError texto={porCorreo && resultados.error instanceof ErrorApi && resultados.error.noEncontrado ? t('empresa.usuarios.sin_busqueda') : resultados.error.message} reintentar={() => void resultados.refetch()} />
           ) : candidatos.length === 0 ? (
-            <p className="text-sm text-tinta-3">{t('empresa.usuarios.sin_resultados')}</p>
+            <p className="text-sm text-tinta-3">{t(porCorreo ? 'empresa.usuarios.correo_sin_resultados' : 'empresa.usuarios.sin_resultados')}</p>
           ) : (
             <ul className="grid gap-2" aria-label={t('empresa.usuarios.resultados')}>
               {candidatos.map((u) => (

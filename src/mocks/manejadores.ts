@@ -187,6 +187,7 @@ const leerMonedas = (): ApiCurrencyType[] =>
   ];
 const CLAVE_AJUSTES = 'simulado.ajustes';
 const leerAjustes = (): Record<string, { value?: string; isPublic: boolean }> => JSON.parse(sessionStorage.getItem(CLAVE_AJUSTES) ?? 'null') ?? {};
+const administraDemo = (empresa: number) => empresa === EMPRESA_DEMO.id && leerUsuarios().find((u) => u.id === usuario.id)?.companyRole === 'COMPANY_ADMIN';
 const esAdministracion = () => ['SYSTEM_ADMIN', 'REGIONAL_ADMIN'].includes(sessionStorage.getItem(CLAVE_ROL) ?? '');
 const CLAVE_ETIQUETAS = 'simulado.etiquetas';
 const leerEtiquetas = (): EtiquetaSimulada[] => JSON.parse(sessionStorage.getItem(CLAVE_ETIQUETAS) ?? 'null') ?? etiquetasIniciales;
@@ -339,7 +340,7 @@ export const manejadores = [
   }),
   http.post('/api/user/refresh_authentication', () => (conSesion() ? ok() : error(401, 'AUTH_ERROR', 'Invalid or expired refresh token'))),
   // El rol se puede cambiar en las pruebas (sessionStorage "simulado.rol") para ver lo de la administración.
-  http.get('/api/user/profile', () => (conSesion() ? ok({ ...usuario, role: (sessionStorage.getItem(CLAVE_ROL) as ApiUserGet['role']) ?? usuario.role }) : error(401, 'UNAUTHORIZED', 'Unauthorized'))),
+  http.get('/api/user/profile', () => (conSesion() ? ok({ ...usuario, role: (sessionStorage.getItem(CLAVE_ROL) as ApiUserGet['role']) ?? usuario.role, ...(sessionStorage.getItem('simulado.sin-admin') ? { companyIdsAdmin: [] } : {}) }) : error(401, 'UNAUTHORIZED', 'Unauthorized'))),
   // ---------- Empresa y catálogos ----------
   http.get('/api/company/profile/:id/name', ({ params }) => (conSesion() ? ok({ id: Number(params.id), name: nombreEmpresa(Number(params.id)).name }) : sinSesion())),
   // La empresa demo es la completa; las demás (abiertas desde Administración), solo con el nombre.
@@ -347,6 +348,14 @@ export const manejadores = [
     if (!conSesion()) return sinSesion();
     const id = Number(params.id);
     return ok(id === EMPRESA_DEMO.id ? { ...leerEmpresa(), users: leerUsuarios() } : { id, name: nombreEmpresa(id).name, users: [], valueChains: [], documents: [], certifications: [] });
+  }),
+  // Solo confirma la cuenta activa con ese correo exacto; nunca una lista.
+  http.get('/api/company/profile/:id/user-candidate', ({ request, params }) => {
+    if (!conSesion()) return sinSesion();
+    if (!esAdministracion() && !administraDemo(Number(params.id))) return error(403, 'UNAUTHORIZED', "User doesn't have required permission!");
+    const correo = (new URL(request.url).searchParams.get('email') ?? '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return error(400, 'INVALID_REQUEST', 'A complete email address is required');
+    return ok(leerCuentas().filter((c) => c.status === 'ACTIVE' && c.email?.toLowerCase() === correo).map(({ id, email, name, surname }) => ({ id, email, name, surname })));
   }),
   http.get('/api/company/profile/:id/users', () => (conSesion() ? ok(leerUsuarios()) : sinSesion())),
   // Como el backend: reemplaza los campos de la ficha; las cadenas solo si llegan; los usuarios van aparte.
@@ -361,8 +370,9 @@ export const manejadores = [
   }),
   http.post('/api/company/execute/:accion', async ({ request, params }) => {
     if (!conSesion()) return sinSesion();
-    if (!esAdministracion()) return error(401, 'UNAUTHORIZED', "User doesn't have required permission!");
     const a = (await request.json()) as ApiCompanyActionRequest;
+    // Como el backend: la administración de la empresa también gestiona a sus personas.
+    if (!esAdministracion() && !administraDemo(a.companyId)) return error(401, 'UNAUTHORIZED', "User doesn't have required permission!");
     const empresas = leerEmpresas();
     const conEstado = (id: number, status: EmpresaSimulada['status']) => guardarEmpresas(empresas.map((c) => (c.id === id ? { ...c, status } : c)));
     if (params.accion === 'ACTIVATE_COMPANY') return (conEstado(a.companyId, 'ACTIVE'), ok());
@@ -1207,13 +1217,13 @@ export const manejadores = [
     if (!conSesion()) return sinSesion();
     const u = new URL(request.url);
     const q = (u.searchParams.get('query') ?? '').toLowerCase();
-    const forma = u.searchParams.get('preferredWayOfPayment');
+    const preferida = u.searchParams.get('preferredWayOfPayment'), forma = u.searchParams.get('paymentType');
     const estado = u.searchParams.get('paymentStatus');
     const productor = Number(u.searchParams.get('farmerId')) || null;
     const signo = u.searchParams.get('sort') === 'ASC' ? 1 : -1;
     const items = leerPagos()
       .filter((p) => !q || `${p.recipientUserCustomer?.name ?? ''} ${p.recipientUserCustomer?.surname ?? ''}`.toLowerCase().includes(q))
-      .filter((p) => !forma || p.preferredWayOfPayment === forma)
+      .filter((p) => (!preferida || p.preferredWayOfPayment === preferida) && (!forma || p.paymentType === forma))
       .filter((p) => !estado || p.paymentStatus === estado)
       .filter((p) => !productor || p.recipientUserCustomer?.id === productor)
       .sort((a, b) => ((a.id ?? 0) - (b.id ?? 0)) * signo);

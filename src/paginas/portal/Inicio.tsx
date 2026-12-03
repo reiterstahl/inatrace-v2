@@ -40,11 +40,11 @@ function useVitrinaPublicada(): string | null {
 }
 
 // La tarjeta entera es el enlace. Al pasar el cursor (o con el foco del teclado) se levanta apenas,
-// el borde toma el color de la marca y el ícono gira y se rellena.
+// el borde toma el color de la marca y el ícono se rellena con ese color, sin moverse.
 const TARJETA =
   'group flex h-full flex-col gap-4 rounded-caja border border-linea bg-superficie p-5 shadow-suave transition duration-200 hover:-translate-y-0.5 hover:border-marca/50 hover:shadow-alta focus-visible:-translate-y-0.5 focus-visible:border-marca motion-reduce:transform-none';
 const ICONO =
-  'grid size-11 place-items-center rounded-xl bg-marca-suave text-marca transition duration-500 ease-out group-hover:rotate-360 group-hover:bg-marca group-hover:text-sobre-marca group-focus-visible:rotate-360 group-focus-visible:bg-marca group-focus-visible:text-sobre-marca motion-reduce:rotate-0';
+  'grid size-11 place-items-center rounded-xl bg-marca-suave text-marca transition-colors duration-200 group-hover:bg-marca group-hover:text-sobre-marca group-focus-visible:bg-marca group-focus-visible:text-sobre-marca';
 
 function Contenido({ clave, icono, externo }: { clave: string; icono: NombreIcono; externo?: boolean }) {
   const { t } = useTranslation();

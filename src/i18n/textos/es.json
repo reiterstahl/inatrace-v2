@@ -22,6 +22,10 @@
       "salir": "Salir sin guardar",
       "seguir": "Seguir editando",
       "entendido": "Entendido"
+    },
+    "errores_api": {
+      "CONFLICT": "Otra persona cambió estos datos al mismo tiempo y no se guardó nada. Vuelve a cargar la pantalla e intenta otra vez.",
+      "PRODUCT_ASSOCIATION_REQUIRED": "La empresa no participa en ningún producto, y sin eso no puede registrar procesamientos. Quien administra el producto la puede sumar en Productos, pestaña Empresas."
     }
   },
   "idiomas": {
@@ -976,7 +980,7 @@
         "producto_final": "Producto final",
         "pedir_a": "Pedir a",
         "primero_producto": "Primero elige el producto",
-        "sin_proveedores": "Ninguna instalación pública de la cadena vende este producto.",
+        "sin_proveedores": "Ninguna instalación pública de la cadena vende este producto. Revisa los roles en el producto, pestaña Empresas: si tu empresa es compradora, hace falta una exportadora; si es exportadora, una productora. El rol de dueña solo no alcanza.",
         "precio": "Precio por unidad al cliente",
         "lote": "Nombre del lote",
         "errores": {
@@ -1632,7 +1636,7 @@
     },
     "usuarios": {
       "titulo": "Personas de la empresa",
-      "ayuda": "Quién trabaja con esta empresa en INATrace y con qué rol. Los cambios los hace la administración del sistema.",
+      "ayuda": "Quién trabaja con esta empresa en INATrace y con qué rol. Los cambios los hace la administración de la empresa.",
       "ayuda_admin": "Cambia el rol o quita a una persona de la empresa. La empresa no puede quedar sin nadie con rol de administración.",
       "vacio": "La empresa todavía no tiene personas.",
       "vos": "tú",
@@ -1652,7 +1656,12 @@
       "sin_resultados": "No hay cuentas que coincidan (o ya están en la empresa).",
       "resultados": "Cuentas encontradas",
       "sumar_a": "Sumar a {{nombre}}",
-      "sumada": "Se sumó a {{nombre}}."
+      "sumada": "Se sumó a {{nombre}}.",
+      "sumar_correo_ayuda": "Escribe el correo completo de una cuenta de INATrace que ya esté activa. Queda sumada al momento.",
+      "correo": "Correo electrónico de la cuenta",
+      "correo_placeholder": "nombre@ejemplo.org",
+      "correo_sin_resultados": "No hay una cuenta activa con ese correo, o ya está en la empresa.",
+      "sin_busqueda": "Esta instalación todavía no permite buscar cuentas por correo. Pídeselo a la administración del sistema."
     },
     "instalaciones": {
       "titulo": "Instalaciones",
@@ -2459,7 +2468,7 @@
         "ficha_productores": "Fotos y nombres de productores para la sección **Conoce a los productores**.",
         "ficha_redes": "Enlaces a las redes sociales de la empresa.",
         "usuarios": "Quién trabaja con la empresa en INATrace y con qué rol. La empresa nunca puede quedar sin alguien con rol de **administración**.",
-        "usuarios_sumar": "Busca una cuenta de INATrace por nombre, apellido o correo y súmala a la empresa con un rol.",
+        "usuarios_sumar": "Busca una cuenta de INATrace y súmala a la empresa con un rol. La administración de la empresa la busca por su **correo completo**; la del sistema, también por nombre o apellido.",
         "instalaciones": "Beneficios, centros de acopio, bodegas y demás lugares donde la empresa recibe, procesa o vende.\n\nUna instalación con movimientos no se borra: se **desactiva**.",
         "instalaciones_mapa": "Las instalaciones que se muestran en el mapa público.",
         "instalacion": "Un lugar de la empresa: qué es, dónde está, qué hace y con qué productos trabaja.",

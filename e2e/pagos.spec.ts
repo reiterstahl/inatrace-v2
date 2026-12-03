@@ -25,6 +25,18 @@ test.describe('pagos (modo simulado)', () => {
     await expect(pedro).toContainText('Confirmado');
   });
 
+  test('filtra por cómo se pagó, no por la forma preferida de la entrega', async ({ page }) => {
+    await ingresar(page);
+    // Pedro prefería efectivo, pero se le pagó por transferencia.
+    const forma = page.getByRole('combobox', { name: 'Tipo de pago' });
+    await forma.selectOption({ label: 'Efectivo' });
+    await expect(page.getByRole('row', { name: /Pedro Ajcá/ })).toHaveCount(0);
+    await expect(page.getByRole('row', { name: /María López/ })).toBeVisible();
+    await forma.selectOption({ label: 'Transferencia bancaria' });
+    await expect(page.getByRole('row', { name: /Pedro Ajcá/ })).toBeVisible();
+    await expect(page.getByRole('row', { name: /María López/ })).toHaveCount(0);
+  });
+
   test('pagar una entrega desde la lista de entregas', async ({ page }) => {
     await ingresar(page, 'stock/entregas');
     await page.getByRole('link', { name: 'Pagar la entrega de Rosa Cux' }).click();

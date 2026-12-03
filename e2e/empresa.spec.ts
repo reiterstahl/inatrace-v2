@@ -52,9 +52,27 @@ test.describe('mi empresa (modo simulado)', () => {
     await expect(page.getByRole('list', { name: /^Cadenas de valor/ })).toContainText('Cacao');
   });
 
-  test('usuarios: la administración de la empresa los ve sin poder cambiarlos', async ({ page }) => {
+  test('usuarios: la administración de la empresa suma a una cuenta activa solo por su correo completo', async ({ page }) => {
     await ingresar(page, 'empresa/usuarios');
-    await expect(page.getByRole('listitem', { name: 'Ana Demo' })).toContainText('Administración');
+    await page.getByRole('combobox', { name: 'Rol de Luis Pérez' }).selectOption({ label: 'Contabilidad' });
+    await expect(page.getByText('Luis Pérez ahora tiene el rol Contabilidad.')).toBeVisible();
+
+    const correo = page.getByRole('textbox', { name: 'Correo electrónico de la cuenta' });
+    const encontradas = page.getByRole('list', { name: 'Cuentas encontradas' });
+    // Un nombre o un correo a medias no muestra ninguna cuenta de la instancia.
+    await correo.fill('chávez');
+    await expect(encontradas).toHaveCount(0);
+    await correo.fill('nadie@ejemplo.org');
+    await expect(page.getByText('No hay una cuenta activa con ese correo, o ya está en la empresa.')).toBeVisible();
+    await correo.fill('rosa@inatrace.local');
+    await page.getByRole('button', { name: 'Sumar a Rosa Chávez' }).click();
+    await expect(page.getByText('Se sumó a Rosa Chávez.')).toBeVisible();
+    await expect(page.getByRole('listitem', { name: 'Rosa Chávez' })).toContainText('rosa@inatrace.local');
+  });
+
+  test('usuarios: sin rol de administración se ven, pero no se cambian', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('simulado.sin-admin', '1'));
+    await ingresar(page, 'empresa/usuarios');
     await expect(page.getByRole('listitem', { name: 'Luis Pérez' })).toContainText('Usuario/a');
     await expect(page.getByRole('heading', { name: 'Sumar una persona' })).toHaveCount(0);
     await expect(page.getByRole('combobox', { name: 'Rol de Luis Pérez' })).toHaveCount(0);

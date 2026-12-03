@@ -849,6 +849,26 @@
         }
        }
       }
+     },
+     "400": {
+      "description": "The input company has no product association. In that case status is PRODUCT_ASSOCIATION_REQUIRED and errorDetails contains the company ID as a string. Other invalid requests return status VALIDATION_ERROR or INVALID_REQUEST.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "The user is not authorized for the processing action or the input stock order.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiError"
+        }
+       }
+      }
      }
     }
    }
@@ -6060,6 +6080,46 @@
     }
    }
   },
+  "/api/company/profile/{id}/user-candidate": {
+   "get": {
+    "tags": [
+     "company-controller"
+    ],
+    "summary": "Find an active user by exact email for company membership administration",
+    "operationId": "findCompanyUserCandidate",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64"
+      }
+     },
+     {
+      "name": "email",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiResponseListApiUserBase"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/company/profile/{id}/onboardingState": {
    "get": {
     "tags": [
@@ -9639,6 +9699,22 @@
       }
      },
      {
+      "name": "paymentType",
+      "in": "query",
+      "description": "Recorded payment type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "CASH",
+        "CASH_VIA_COLLECTOR",
+        "BANK_TRANSFER",
+        "CHEQUE",
+        "OFFSETTING"
+       ]
+      }
+     },
+     {
       "name": "paymentStatus",
       "in": "query",
       "description": "Payment status",
@@ -9784,6 +9860,22 @@
         "CHEQUE",
         "OFFSETTING",
         "UNKNOWN"
+       ]
+      }
+     },
+     {
+      "name": "paymentType",
+      "in": "query",
+      "description": "Recorded payment type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "CASH",
+        "CASH_VIA_COLLECTOR",
+        "BANK_TRANSFER",
+        "CHEQUE",
+        "OFFSETTING"
        ]
       }
      },
@@ -11981,6 +12073,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -12381,6 +12475,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -14209,6 +14305,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -14522,6 +14620,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -15759,6 +15859,50 @@
     },
     "description": "User who confirmed the payment"
    },
+   "ApiError": {
+    "required": [
+     "status"
+    ],
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Response status. OK for successful reponses.",
+      "example": "OK",
+      "enum": [
+       "OK",
+       "ERROR",
+       "REQUEST_BODY_ERROR",
+       "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
+       "TOO_MANY_REQUESTS",
+       "UNAUTHORIZED",
+       "AUTH_ERROR",
+       "UPSTREAM_HTTP_ERROR",
+       "INVALID_REQUEST",
+       "INVALID_OR_EXPIRED_STORAGE_KEY",
+       "NOT_IMPLEMENTED",
+       "NOT_FOUND"
+      ]
+     },
+     "errorMessage": {
+      "type": "string",
+      "description": "Simple message to explain client developers the reason for error."
+     },
+     "data": {
+      "type": "object",
+      "description": "Response body for successful responses."
+     },
+     "errorDetails": {
+      "type": "string",
+      "description": "Optional details for unexpected error responses."
+     },
+     "validationErrorDetails": {
+      "$ref": "#/components/schemas/ApiValidationErrorDetails"
+     }
+    }
+   },
    "ApiMapLayer": {
     "required": [
      "code",
@@ -16274,6 +16418,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -16316,6 +16462,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -16453,6 +16601,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -16649,6 +16799,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17119,6 +17271,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17190,6 +17344,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17283,6 +17439,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17415,6 +17573,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17569,6 +17729,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17611,6 +17773,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17739,6 +17903,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17799,6 +17965,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17873,6 +18041,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17944,6 +18114,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -17985,6 +18157,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18027,6 +18201,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18069,6 +18245,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18111,6 +18289,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18185,6 +18365,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18226,6 +18408,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18296,6 +18480,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18356,6 +18542,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18398,6 +18586,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18472,6 +18662,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18513,6 +18705,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18640,6 +18834,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18747,6 +18943,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18816,6 +19014,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18857,6 +19057,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -18935,6 +19137,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19005,6 +19209,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19074,6 +19280,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19143,6 +19351,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19184,6 +19394,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19450,6 +19662,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19492,6 +19706,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19511,6 +19727,54 @@
       "description": "Response body for successful responses.",
       "items": {
        "$ref": "#/components/schemas/ApiCompanyUser"
+      }
+     },
+     "errorDetails": {
+      "type": "string",
+      "description": "Optional details for unexpected error responses."
+     },
+     "validationErrorDetails": {
+      "$ref": "#/components/schemas/ApiValidationErrorDetails"
+     }
+    },
+    "description": "Generic API response. See documentation for data type for specific type details."
+   },
+   "ApiResponseListApiUserBase": {
+    "required": [
+     "status"
+    ],
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Response status. OK for successful reponses.",
+      "example": "OK",
+      "enum": [
+       "OK",
+       "ERROR",
+       "REQUEST_BODY_ERROR",
+       "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
+       "TOO_MANY_REQUESTS",
+       "UNAUTHORIZED",
+       "AUTH_ERROR",
+       "UPSTREAM_HTTP_ERROR",
+       "INVALID_REQUEST",
+       "INVALID_OR_EXPIRED_STORAGE_KEY",
+       "NOT_IMPLEMENTED",
+       "NOT_FOUND"
+      ]
+     },
+     "errorMessage": {
+      "type": "string",
+      "description": "Simple message to explain client developers the reason for error."
+     },
+     "data": {
+      "type": "array",
+      "description": "Response body for successful responses.",
+      "items": {
+       "$ref": "#/components/schemas/ApiUserBase"
       }
      },
      "errorDetails": {
@@ -19561,6 +19825,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19672,6 +19938,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19742,6 +20010,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19811,6 +20081,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19852,6 +20124,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19922,6 +20196,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -19963,6 +20239,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20005,6 +20283,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20047,6 +20327,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20191,6 +20473,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20232,6 +20516,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20302,6 +20588,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20343,6 +20631,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20385,6 +20675,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20455,6 +20747,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20496,6 +20790,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20566,6 +20862,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20607,6 +20905,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20677,6 +20977,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20718,6 +21020,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20788,6 +21092,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20857,6 +21163,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20898,6 +21206,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -20940,6 +21250,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21010,6 +21322,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21051,6 +21365,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21121,6 +21437,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21162,6 +21480,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21317,6 +21637,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21372,6 +21694,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21414,6 +21738,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21484,6 +21810,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21525,6 +21853,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21595,6 +21925,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21664,6 +21996,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21705,6 +22039,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21785,6 +22121,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21827,6 +22165,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21904,6 +22244,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
@@ -21946,6 +22288,8 @@
        "ERROR",
        "REQUEST_BODY_ERROR",
        "VALIDATION_ERROR",
+       "PRODUCT_ASSOCIATION_REQUIRED",
+       "CONFLICT",
        "TOO_MANY_REQUESTS",
        "UNAUTHORIZED",
        "AUTH_ERROR",
