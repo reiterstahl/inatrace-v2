@@ -24,11 +24,11 @@ export function ControlCapas({ mapa, capas }: { mapa: MapaGL | null; capas: ApiM
       {abierto && (
         <ul className="mt-1.5 grid w-64 gap-0.5 rounded-lg bg-superficie p-1.5 shadow-alta ring-1 ring-linea">
           {capas.map((c) => (
-            <li key={c.id}>
+            <li key={c.id} className="min-w-0">
               <label className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-superficie-2">
                 <input
                   type="checkbox"
-                  className="size-4 accent-[var(--marca)]"
+                  className="size-4 shrink-0 accent-[var(--marca)]"
                   checked={visibles.has(c.id)}
                   onChange={(e) => {
                     mostrarCapa(mapa, c, e.target.checked);
@@ -40,7 +40,7 @@ export function ControlCapas({ mapa, capas }: { mapa: MapaGL | null; capas: ApiM
                     });
                   }}
                 />
-                <span className="min-w-0 flex-1 truncate">{c.label ?? c.code}</span>
+                <span className="min-w-0 flex-1 leading-snug">{c.label ?? c.code}</span>
               </label>
             </li>
           ))}
