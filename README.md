@@ -415,6 +415,8 @@ every version tag and on every pull request. From `main` and the tags it also pu
 - **Side by side and retirement:** `deploy/convivencia/` provides the proxy and a `docker-compose.yml`
   to put v2 in front of an existing installation without touching it. `QR_A_V2` and `ANGULAR` decide,
   each with a proxy restart, whether printed QR codes open v2 and whether the current interface stays.
+  The image can also run as that proxy, with no files to mount: start a second container with
+  `NGINX_ENVSUBST_TEMPLATE_DIR=/opt/convivencia/templates` and the same variables.
 - **Demo data** (test instances only):
   - `scripts/sembrar-demo.mjs`: a "generate QR" action, a batch with a QR code and a published label.
   - `scripts/sembrar-medios.mjs`: openly licensed photos and a video; credits are in
