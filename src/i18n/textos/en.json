@@ -435,6 +435,26 @@
       "whisp_ayuda": "Opens Whisp, the FAO tool, to check the plot's deforestation risk.",
       "whisp_de": "Check the plot {{nombre}} in Whisp"
     },
+    "institucion": {
+      "titulo": "Get from {{sistema}}",
+      "ayuda": "Enter the member code and the profile is filled in with their data. Nothing is saved until you review it.",
+      "codigo": "Member code",
+      "buscar": "Search",
+      "institucion": "the institution",
+      "no_existe": "There is no farmer with the code “{{codigo}}”.",
+      "error": "{{sistema}} could not be queried. Try again in a few minutes.",
+      "otra_empresa": "That farmer belongs to another company.",
+      "inactivo": "{{nombre}} is inactive and cannot be added.",
+      "ya_registrado": "{{nombre}} is already registered in your company.",
+      "abrir_ficha": "Open their profile",
+      "parcelas_zero": "No plots",
+      "parcelas_one": "{{count}} plot",
+      "parcelas_other": "{{count}} plots",
+      "sin_contorno_one": "{{count}} without boundary",
+      "sin_contorno_other": "{{count}} without boundary",
+      "usar": "Use this data",
+      "usados": "The profile was filled in with data from {{sistema}}. Review it, complete anything missing and save."
+    },
     "gis": {
       "abrir": "Get from GIS",
       "titulo": "Get plots from the GIS",

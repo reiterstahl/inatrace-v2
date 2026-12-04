@@ -5183,6 +5183,118 @@ export type ApiResponseApiProductOrder = {
 };
 
 /**
+ * Response body for successful responses.
+ */
+export type ApiProducerCandidate = {
+    /**
+     * Producer code in the institution; becomes the company internal ID
+     */
+    affiliateCode?: string;
+    /**
+     * Given names
+     */
+    name?: string;
+    /**
+     * Surnames or legal name
+     */
+    surname?: string;
+    /**
+     * Gender
+     */
+    gender?: 'FEMALE' | 'MALE' | 'N_A' | 'DIVERSE';
+    /**
+     * Country code (ISO 3166-1 alpha-2)
+     */
+    countryCode?: string;
+    /**
+     * State, province or region
+     */
+    state?: string;
+    /**
+     * City or town
+     */
+    city?: string;
+    /**
+     * Street address or reference
+     */
+    address?: string;
+    /**
+     * Phone number
+     */
+    phone?: string;
+    /**
+     * Email
+     */
+    email?: string;
+    /**
+     * False when the institution has the producer inactive: do not add
+     */
+    active?: boolean;
+    /**
+     * Plots of the formalized production units, without ID
+     */
+    plots?: Array<ApiPlot>;
+    /**
+     * ID of the producer already registered with this code in the company, if any
+     */
+    userCustomerId?: number;
+};
+
+/**
+ * Generic API response. See documentation for data type for specific type details.
+ */
+export type ApiResponseApiProducerCandidate = {
+    /**
+     * Response status. OK for successful reponses.
+     */
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    /**
+     * Simple message to explain client developers the reason for error.
+     */
+    errorMessage?: string;
+    data?: ApiProducerCandidate;
+    /**
+     * Optional details for unexpected error responses.
+     */
+    errorDetails?: string;
+    validationErrorDetails?: ApiValidationErrorDetails;
+};
+
+/**
+ * Response body for successful responses.
+ */
+export type ApiGisStatus = {
+    /**
+     * Whether a geospatial integration is active in this instance
+     */
+    enabled?: boolean;
+    /**
+     * Name of the active source, for diagnostics
+     */
+    source?: string;
+};
+
+/**
+ * Generic API response. See documentation for data type for specific type details.
+ */
+export type ApiResponseApiGisStatus = {
+    /**
+     * Response status. OK for successful reponses.
+     */
+    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
+    /**
+     * Simple message to explain client developers the reason for error.
+     */
+    errorMessage?: string;
+    data?: ApiGisStatus;
+    /**
+     * Optional details for unexpected error responses.
+     */
+    errorDetails?: string;
+    validationErrorDetails?: ApiValidationErrorDetails;
+};
+
+/**
  * Generic API response. See documentation for data type for specific type details.
  */
 export type ApiResponseApiProcessingEvidenceType = {
@@ -5713,40 +5825,6 @@ export type ApiPaginatedResponseApiGroupStockOrder = {
      */
     errorMessage?: string;
     data?: ApiPaginatedListApiGroupStockOrder;
-    /**
-     * Optional details for unexpected error responses.
-     */
-    errorDetails?: string;
-    validationErrorDetails?: ApiValidationErrorDetails;
-};
-
-/**
- * Response body for successful responses.
- */
-export type ApiGisStatus = {
-    /**
-     * Whether a geospatial integration is active in this instance
-     */
-    enabled?: boolean;
-    /**
-     * Name of the active source, for diagnostics
-     */
-    source?: string;
-};
-
-/**
- * Generic API response. See documentation for data type for specific type details.
- */
-export type ApiResponseApiGisStatus = {
-    /**
-     * Response status. OK for successful reponses.
-     */
-    status: 'OK' | 'ERROR' | 'REQUEST_BODY_ERROR' | 'VALIDATION_ERROR' | 'PRODUCT_ASSOCIATION_REQUIRED' | 'CONFLICT' | 'TOO_MANY_REQUESTS' | 'UNAUTHORIZED' | 'AUTH_ERROR' | 'UPSTREAM_HTTP_ERROR' | 'INVALID_REQUEST' | 'INVALID_OR_EXPIRED_STORAGE_KEY' | 'NOT_IMPLEMENTED' | 'NOT_FOUND';
-    /**
-     * Simple message to explain client developers the reason for error.
-     */
-    errorMessage?: string;
-    data?: ApiGisStatus;
     /**
      * Optional details for unexpected error responses.
      */
@@ -10266,6 +10344,47 @@ export type GetProductOrderResponses = {
 };
 
 export type GetProductOrderResponse = GetProductOrderResponses[keyof GetProductOrderResponses];
+
+export type FindProducerByAffiliateCodeData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Producer code in the institution
+         */
+        affiliateCode: string;
+        /**
+         * Company the producer would be added to
+         */
+        companyId: number;
+    };
+    url: '/api/chain/producer-lookup';
+};
+
+export type FindProducerByAffiliateCodeResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponseApiProducerCandidate;
+};
+
+export type FindProducerByAffiliateCodeResponse = FindProducerByAffiliateCodeResponses[keyof FindProducerByAffiliateCodeResponses];
+
+export type GetProducerLookupStatusData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/chain/producer-lookup/status';
+};
+
+export type GetProducerLookupStatusResponses = {
+    /**
+     * OK
+     */
+    200: ApiResponseApiGisStatus;
+};
+
+export type GetProducerLookupStatusResponse = GetProducerLookupStatusResponses[keyof GetProducerLookupStatusResponses];
 
 export type DeleteProcessingOrderData = {
     body?: never;

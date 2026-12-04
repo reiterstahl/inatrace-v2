@@ -66,7 +66,7 @@ interfaz actual y cada enlace viejo (incluidos los QR ya impresos) lleva a su eq
 
 Empezó como iniciativa propia de Rolando QR. El plan completo
 está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase, en
-[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.17**.
+[docs/AVANCE.md](docs/AVANCE.md). Versión actual: **2.0.18**.
 
 ## Vistas previas
 
@@ -184,6 +184,8 @@ está en [docs/PLAN.es.md](docs/PLAN.es.md) y el estado detallado, fase por fase
   certificaciones.
 - Parcelas dibujadas sobre el mapa (Terra Draw), con superficie calculada y aviso si se aparta
   mucho de la declarada.
+- **Traer del sistema de la institución**: un productor nuevo se busca por su código de afiliado y la ficha se
+  completa con sus datos y parcelas, para revisarla antes de guardar. Solo si la instalación lo tiene conectado.
 - **Traer del GIS**: agrega las parcelas que la institución ya tiene en su sistema geográfico. Se revisan
   y se guardan con la ficha. Solo aparece si el backend tiene esa conexión encendida.
 - **Whisp**: abre la consulta de riesgo de deforestación de la FAO para las parcelas con GeoID. El
@@ -415,6 +417,8 @@ cada etiqueta de versión y en cada pull request. Desde `main` y las etiquetas p
 - **Convivencia y retiro:** `deploy/convivencia/` trae el proxy y un `docker-compose.yml` para poner la
   v2 delante de una instalación existente sin tocarla. `QR_A_V2` y `ANGULAR` deciden, cada una con un
   reinicio del proxy, si los QR impresos abren la v2 y si la interfaz actual sigue en uso.
+  La imagen también puede ser ese proxy, sin montar archivos: un segundo contenedor con
+  `NGINX_ENVSUBST_TEMPLATE_DIR=/opt/convivencia/templates` y las mismas variables.
 - **Datos de demostración** (solo para instancias de prueba):
   - `scripts/sembrar-demo.mjs`: una acción «generar QR», un lote con QR y una etiqueta publicada.
   - `scripts/sembrar-medios.mjs`: fotos con licencia libre y un video; los créditos están en

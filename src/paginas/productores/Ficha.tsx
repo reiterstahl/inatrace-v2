@@ -14,6 +14,7 @@ import { nombreCompleto, ubicacionCorta } from '@/util/productor';
 import { CodigoQr } from '@/componentes/ui/CodigoQr';
 import { aApi, aFormulario, esquemaProductor, type Catalogos, type FormProductor } from './esquema';
 import { Banco } from './secciones/Banco';
+import { TraerDeInstitucion } from './secciones/TraerDeInstitucion';
 import { Certificaciones } from './secciones/Certificaciones';
 import { Finca } from './secciones/Finca';
 import { Organizaciones } from './secciones/Organizaciones';
@@ -226,6 +227,7 @@ function Formulario({
 
         {aviso && <Aviso tono={aviso.tono}>{aviso.texto}</Aviso>}
 
+        {!original && !recolector && <TraerDeInstitucion empresa={empresa.id} catalogos={catalogos} alUsar={(texto) => setAviso({ tono: 'ok', texto })} />}
         {original?.id && !recolector && <Tarjeta productor={original} empresa={empresa.nombre} />}
 
         <div className={enVentana ? 'grid gap-6' : 'grid gap-6 lg:grid-cols-[13rem_1fr]'}>

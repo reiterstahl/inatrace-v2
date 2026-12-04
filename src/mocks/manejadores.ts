@@ -4,7 +4,7 @@ import { ETIQUETA_DEMO, QR_DEMO, etiqueta, qr } from './datos/vitrina';
 import type { ApiUserCustomer } from '@/api/gen/types.gen';
 import { accionesProcesamiento, clientes, instalacionVecina, pagosIniciales, procesosIniciales, productoFinalQr, acopiadores, agrupar, entregasIniciales, historiaDe, instalaciones, loteProcesado, recalcular, semiproductos, tiposEvidencia, usuariosEmpresa } from './datos/stock';
 import type { ApiBulkPayment, ApiPayment, ApiProcessingOrder, ApiPurchaseOrder, ApiStockOrder } from '@/api/gen/types.gen';
-import { EMPRESA_DEMO, capasMapa, paises, parcelasDe, parcelasGis, productoresIniciales, tiposCertificacion, tiposProducto } from './datos/productores';
+import { EMPRESA_DEMO, capasMapa, paises, parcelasDe, parcelasGis, productoresIniciales, productoresInstitucion, tiposCertificacion, tiposProducto } from './datos/productores';
 import { cadenasActivas, cuentasInstancia, fichaEmpresaDemo, instalacionesEmpresa, monedas, tiposInstalacion } from './datos/empresa';
 import { conocimientoIniciales, contenidoDe, empresasInstancia, estadisticasDemo, etiquetasIniciales, finalesIniciales, lotesIniciales, mediosEmpresa, opinionesIniciales, productosIniciales, unidadesMedida, type EtiquetaSimulada } from './datos/productos';
 
@@ -565,6 +565,15 @@ export const manejadores = [
     if (!conSesion()) return sinSesion();
     const codigo = new URL(request.url).searchParams.get('producerCode') ?? '';
     return codigo === 'ERROR' ? error(400, 'INVALID_REQUEST', 'Producer belongs to another company') : ok(parcelasGis[codigo] ?? []);
+  }),
+
+  // Apagado salvo que la prueba lo encienda: es propio de una institución.
+  http.get('/api/chain/producer-lookup/status', () => ok(sessionStorage.getItem('simulado.institucion') === 'si' ? { enabled: true, source: 'coffee-search' } : { enabled: false, source: 'none' })),
+  http.get('/api/chain/producer-lookup', ({ request }) => {
+    if (!conSesion()) return sinSesion();
+    const codigo = new URL(request.url).searchParams.get('affiliateCode') ?? '';
+    if (codigo === 'ERROR') return error(503, 'UPSTREAM_HTTP_ERROR', 'Coffee Search is not available');
+    return productoresInstitucion[codigo] ? ok(productoresInstitucion[codigo]) : error(404, 'NOT_FOUND', 'No producer with that code');
   }),
 
   // ---------- Productores ----------

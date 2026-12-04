@@ -178,3 +178,51 @@ test.describe('parcelas desde el GIS y consulta en Whisp (modo simulado)', () =>
     await expect(page.getByRole('link', { name: /en Whisp/ })).toHaveCount(0);
   });
 });
+
+test.describe('productor traído del sistema de la institución (modo simulado)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('simulado.institucion', 'si'));
+    await ingresar(page, 'productores/nuevo');
+  });
+
+  test('busca por código, completa la ficha y la guarda', async ({ page }) => {
+    const panel = page.getByRole('region', { name: 'Traer de Coffee Search' });
+    await panel.getByLabel('Código de afiliado').fill('AF-0001');
+    await panel.getByLabel('Código de afiliado').press('Enter');
+    await expect(panel.getByText('AF-0001 · La Libertad, Huehuetenango · 2 parcelas · 1 sin contorno')).toBeVisible();
+    await panel.getByRole('button', { name: 'Usar estos datos' }).click();
+
+    await expect(page.getByText('La ficha se completó con los datos de Coffee Search.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Nombre', exact: true })).toHaveValue('María');
+    await expect(page.getByRole('textbox', { name: /^Apellido/ })).toHaveValue('López');
+    await expect(page.getByRole('radio', { name: 'Mujer' })).toBeChecked();
+    await expect(page.getByRole('combobox', { name: /^País/ })).toHaveValue('90');
+    await expect(page.getByRole('textbox', { name: /^Ciudad o municipio/ })).toHaveValue('La Libertad');
+    await expect(page.getByText('El Encinal').first()).toBeVisible();
+    await expect(page.getByText('La Vega').first()).toBeVisible();
+  });
+
+  test('distingue entre no existe, inactivo, ya registrado y falla del servicio', async ({ page }) => {
+    const panel = page.getByRole('region', { name: 'Traer de Coffee Search' });
+    const codigo = panel.getByLabel('Código de afiliado');
+    for (const [valor, texto] of [
+      ['NADA', 'No hay un productor con el código «NADA».'],
+      ['AF-0002', 'Pedro Ajú figura como inactivo: no se puede traer.'],
+      ['ERROR', 'No se pudo consultar Coffee Search.'],
+      ['FS-001', 'Rosa Méndez ya está registrado en tu empresa.'],
+    ] as const) {
+      await codigo.fill(valor);
+      await panel.getByRole('button', { name: 'Buscar' }).click();
+      await expect(panel.getByText(texto, { exact: false })).toBeVisible();
+      await expect(panel.getByRole('button', { name: 'Usar estos datos' })).toHaveCount(0);
+    }
+    await panel.getByRole('link', { name: 'Abrir su ficha' }).click();
+    await expect(page).toHaveURL(/productores\/101$/);
+  });
+});
+
+test('sin sistema de la institución conectado, el alta no lo ofrece', async ({ page }) => {
+  await ingresar(page, 'productores/nuevo');
+  await expect(page.getByRole('textbox', { name: /^Apellido/ })).toBeVisible();
+  await expect(page.getByText('Código de afiliado')).toHaveCount(0);
+});

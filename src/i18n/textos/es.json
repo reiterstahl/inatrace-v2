@@ -435,6 +435,26 @@
       "whisp_ayuda": "Abre Whisp, la herramienta de la FAO, para consultar el riesgo de deforestación de la parcela.",
       "whisp_de": "Consultar la parcela {{nombre}} en Whisp"
     },
+    "institucion": {
+      "titulo": "Traer de {{sistema}}",
+      "ayuda": "Escribe el código de afiliado y la ficha se completa con sus datos. Nada se guarda hasta que lo revises.",
+      "codigo": "Código de afiliado",
+      "buscar": "Buscar",
+      "institucion": "la institución",
+      "no_existe": "No hay un productor con el código «{{codigo}}».",
+      "error": "No se pudo consultar {{sistema}}. Intenta de nuevo en unos minutos.",
+      "otra_empresa": "Ese productor pertenece a otra empresa.",
+      "inactivo": "{{nombre}} figura como inactivo: no se puede traer.",
+      "ya_registrado": "{{nombre}} ya está registrado en tu empresa.",
+      "abrir_ficha": "Abrir su ficha",
+      "parcelas_zero": "Sin parcelas",
+      "parcelas_one": "{{count}} parcela",
+      "parcelas_other": "{{count}} parcelas",
+      "sin_contorno_one": "{{count}} sin contorno",
+      "sin_contorno_other": "{{count}} sin contorno",
+      "usar": "Usar estos datos",
+      "usados": "La ficha se completó con los datos de {{sistema}}. Revísala, completa lo que falte y guarda."
+    },
     "gis": {
       "abrir": "Traer del GIS",
       "titulo": "Traer parcelas del GIS",

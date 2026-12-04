@@ -67,7 +67,7 @@ v2 equivalent.
 
 It began as an independent initiative by Rolando QR. The full plan is
 in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
-[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.17**.
+[docs/AVANCE.md](docs/AVANCE.md) (in Spanish). Current version: **2.0.18**.
 
 ## Previews
 
@@ -184,6 +184,8 @@ in [docs/PLAN.md](docs/PLAN.md) and the detailed status of each phase is in
 - Full profile: personal details, farm, crops, organizations, bank details and certifications.
 - Plots drawn on the map (Terra Draw) with computed area, and a warning when the drawn area differs a
   lot from the declared one.
+- **Get from the institution's system**: a new farmer is found by member code and the profile is filled in
+  with their data and plots, to be reviewed before saving. Only where the installation has that system connected.
 - **Get from GIS**: adds the plots the institution already has in its geographic system. They are
   reviewed and saved with the profile. Only shown if the backend has that connection turned on.
 - **Whisp**: opens the FAO's deforestation risk check for plots with a GeoID. The result is not saved in

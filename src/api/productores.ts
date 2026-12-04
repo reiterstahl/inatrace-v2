@@ -6,6 +6,7 @@ import {
   deleteUserCustomer,
   exportFarmerDataByCompany,
   exportUserCustomerGeoData,
+  findProducerByAffiliateCode,
   getActive,
   getActiveMapLayers,
   getAssociations,
@@ -14,6 +15,7 @@ import {
   getCompanyProductTypes,
   getCountries,
   getPlotsByProducer,
+  getProducerLookupStatus,
   getStatus,
   getUserCustomer,
   getUserCustomersForCompanyAndType,
@@ -159,6 +161,23 @@ export const productores = {
     queryOptions({
       queryKey: ['gis', 'parcelas', empresa, codigo],
       queryFn: async () => (await desenvolver(getPlotsByProducer({ query: { companyId: empresa, producerCode: codigo } }))) ?? [],
+      staleTime: 0,
+      gcTime: 0,
+      retry: false,
+    }),
+
+  /** ¿Se puede buscar productores en el sistema de la institución (Coffee Search en ANACAFÉ)? */
+  estadoInstitucion: () =>
+    queryOptions({
+      queryKey: ['institucion', 'estado'],
+      queryFn: () => opcional(desenvolver(getProducerLookupStatus()), { enabled: false }),
+      staleTime: 30 * 60_000,
+    }),
+  /** Un productor de la institución por su código. Nulo si no existe; una falla del servicio es un error. */
+  deInstitucion: (empresa: number, codigo: string) =>
+    queryOptions({
+      queryKey: ['institucion', 'productor', empresa, codigo],
+      queryFn: () => opcional(desenvolver(findProducerByAffiliateCode({ query: { companyId: empresa, affiliateCode: codigo } })), null),
       staleTime: 0,
       gcTime: 0,
       retry: false,

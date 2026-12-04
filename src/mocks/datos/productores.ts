@@ -1,4 +1,4 @@
-import type { ApiCountry, ApiPlot, ApiProductType, ApiUserCustomer } from '@/api/gen/types.gen';
+import type { ApiCountry, ApiPlot, ApiProductType, ApiUserCustomer, ApiProducerCandidate } from '@/api/gen/types.gen';
 
 /** Datos ficticios para el modo simulado. Personas, cooperativa y parcelas son inventadas. */
 export const EMPRESA_DEMO = { id: 1, name: 'Cooperativa Flor de la Sierra' };
@@ -58,6 +58,19 @@ export const parcelasGis: Record<string, ApiPlot[]> = {
     { externalId: 'UP-0002', plotName: 'El Encinal', coordinates: cerrado(-91.45, 15.33, 0.002) },
   ],
   'FS-002': [{ externalId: 'UP-0003', plotName: 'Las Peñas', coordinates: [] }],
+};
+
+/** Sistema de la institución simulado: productores por código de afiliado. */
+export const productoresInstitucion: Record<string, ApiProducerCandidate> = {
+  'AF-0001': {
+    affiliateCode: 'AF-0001', name: 'María', surname: 'López', gender: 'FEMALE', countryCode: 'GT', state: 'Huehuetenango', city: 'La Libertad', phone: '+502 5555 0101', active: true,
+    plots: [
+      { externalId: 'UP-0101', plotName: 'El Encinal', size: 4.7, unit: 'ha', numberOfPlants: 18000, coordinates: cerrado(-91.8662, 15.5151, 0.002) },
+      { externalId: 'UP-0102', plotName: 'La Vega', size: 0.8, unit: 'ha', coordinates: [] },
+    ],
+  },
+  'AF-0002': { affiliateCode: 'AF-0002', name: 'Pedro', surname: 'Ajú', gender: 'MALE', countryCode: 'GT', state: 'Sololá', city: 'Panajachel', active: false, plots: [] },
+  'FS-001': { affiliateCode: 'FS-001', name: 'Rosa', surname: 'Méndez', countryCode: 'GT', active: true, plots: [], userCustomerId: 101 },
 };
 
 export const tiposCertificacion = [
