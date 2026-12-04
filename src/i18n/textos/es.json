@@ -467,8 +467,8 @@
       "ya_esta": "Ya está en la ficha",
       "traer_one": "Traer {{count}} parcela",
       "traer_other": "Traer {{count}} parcelas",
-      "traidas_one": "Se agregó {{count}} parcela del GIS. Revisa sus datos y guarda la ficha para registrarla.",
-      "traidas_other": "Se agregaron {{count}} parcelas del GIS. Revisa sus datos y guarda la ficha para registrarlas."
+      "traidas_one": "Se agregó {{count}} parcela de la institución. Revisa sus datos y guarda la ficha para registrarla.",
+      "traidas_other": "Se agregaron {{count}} parcelas de la institución. Revisa sus datos y guarda la ficha para registrarlas."
     },
     "ficha": {
       "id": "ID {{id}}",

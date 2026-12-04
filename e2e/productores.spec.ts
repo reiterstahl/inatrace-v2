@@ -132,7 +132,7 @@ test.describe('parcelas desde el GIS y consulta en Whisp (modo simulado)', () =>
     await ventana.getByRole('button', { name: 'Traer 1 parcela' }).click();
     await expect(ventana).toHaveCount(0);
 
-    await expect(page.getByText('Se agregó 1 parcela del GIS.', { exact: false })).toBeVisible();
+    await expect(page.getByText('Se agregó 1 parcela de la institución.', { exact: false })).toBeVisible();
     await expect(page.getByRole('textbox', { name: /^Nombre de la parcela/ })).toHaveValue('La Loma norte');
     await page.getByRole('combobox', { name: /^Cultivo/ }).selectOption({ label: 'Café' });
     await page.getByRole('button', { name: 'Guardar' }).click();

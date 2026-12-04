@@ -205,10 +205,15 @@ export function limpiarProductor(p: ApiUserCustomer): ApiUserCustomer {
 export function useGuardarProductor(empresa: number) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (p: ApiUserCustomer) =>
-      p.id
+    mutationFn: async (p: ApiUserCustomer) => {
+      const guardado = await (p.id
         ? desenvolver(updateUserCustomer({ body: limpiarProductor(p) }))
-        : desenvolver(addUserCustomer({ path: { companyId: empresa }, body: limpiarProductor(p) })),
+        : desenvolver(addUserCustomer({ path: { companyId: empresa }, body: limpiarProductor(p) })));
+      // El INATrace estándar responde sin el id de las parcelas y certificaciones recién creadas: guardar
+      // otra vez esa respuesta las creaba de nuevo. Con alguna sin id, se vuelve a leer la ficha.
+      const sinId = [...(guardado.plots ?? []), ...(guardado.certifications ?? [])].some((x) => !x.id);
+      return sinId && guardado.id ? desenvolver(getUserCustomer({ path: { id: guardado.id } })).catch(() => guardado) : guardado;
+    },
     onSuccess: (guardado) => {
       void qc.invalidateQueries({ queryKey: ['productores', empresa] });
       void qc.invalidateQueries({ queryKey: ['parcelas', empresa] });

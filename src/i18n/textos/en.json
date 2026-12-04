@@ -467,8 +467,8 @@
       "ya_esta": "Already in the profile",
       "traer_one": "Get {{count}} plot",
       "traer_other": "Get {{count}} plots",
-      "traidas_one": "{{count}} plot was added from the GIS. Check its data and save the profile to register it.",
-      "traidas_other": "{{count}} plots were added from the GIS. Check their data and save the profile to register them."
+      "traidas_one": "{{count}} plot was added from the institution. Check its data and save the profile to register it.",
+      "traidas_other": "{{count}} plots were added from the institution. Check their data and save the profile to register them."
     },
     "ficha": {
       "id": "ID {{id}}",
