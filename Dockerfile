@@ -19,5 +19,7 @@ COPY --chmod=755 deploy/nginx/40-config-v2.sh /docker-entrypoint.d/40-config-v2.
 COPY deploy/convivencia/nginx.conf.template /opt/convivencia/templates/default.conf.template
 COPY deploy/convivencia/angular /opt/convivencia/templates/angular
 COPY deploy/convivencia/qr /etc/nginx/qr
+# En modo proxy, la plantilla usa NGINX_LOCAL_RESOLVERS (resolver los destinos en cada pedido).
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:8080/salud || exit 1
