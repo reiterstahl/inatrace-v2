@@ -84,7 +84,8 @@ export function Marco() {
             )}
           </nav>
           <div className="ml-auto flex min-w-0 items-center gap-1">
-            {/* Mismo tamaño encendido o apagado: solo cambia el color. Desde el perfil se puede quitar del todo. */}
+            {/* Solo el «?», para no quitarle lugar a la barra; el nombre va en aria-label y title. Mismo tamaño
+                encendido o apagado: solo cambia el color. Desde el perfil se puede quitar del todo. */}
             {!guia.apagado && (
               <button
                 type="button"
@@ -94,12 +95,11 @@ export function Marco() {
                 title={t(guia.ayuda ? 'guia.boton_apagar' : 'guia.boton_encender')}
                 onClick={() => cambiarGuia({ ayuda: !guia.ayuda })}
                 className={clsx(
-                  'inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-2 text-sm font-semibold transition-colors lg:px-3.5',
-                  guia.ayuda ? 'border-guia bg-guia text-sobre-guia' : 'border-linea-fuerte bg-superficie text-tinta-2 hover:text-tinta',
+                  'grid size-9 shrink-0 place-items-center rounded-full transition-colors',
+                  guia.ayuda ? 'bg-guia text-sobre-guia' : 'text-tinta-2 hover:bg-superficie-2 hover:text-tinta',
                 )}
               >
-                <Icono nombre="ayuda" className="size-[1.1rem]" />
-                <span className="hidden whitespace-nowrap lg:inline">{t('guia.boton')}</span>
+                <Icono nombre="ayuda" className="size-5" />
               </button>
             )}
             {/* Empresa, idioma, tema y perfil viven en el menú del avatar. */}

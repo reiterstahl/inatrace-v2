@@ -2336,14 +2336,14 @@
       "titulo": "Done! Would you like help while you work?",
       "texto": "With help mode, “?” points appear on the key parts of each screen. Hover over them, or tap them on a phone, to see what each part is, what it is for and what it used to be called.",
       "activar": "Turn on help mode",
-      "activar_ayuda": "Switch it on and off any time with the “Help mode” button.",
+      "activar_ayuda": "Switch it on and off any time with the “?” button in the top bar.",
       "empezar": "Start working"
     },
     "perfil": {
       "titulo": "Guided mode",
       "ayuda": "The first-login tour and help mode. Saved in this browser, for your account.",
       "mostrar": "Show help mode",
-      "mostrar_si": "The “Help mode” button is in the top bar.",
+      "mostrar_si": "The “?” button in the top bar switches it on and off.",
       "mostrar_no": "Fully off: no button, no points and no tour.",
       "ver_recorrido": "Take the tour again"
     },

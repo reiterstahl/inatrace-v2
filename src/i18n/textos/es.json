@@ -2336,14 +2336,14 @@
       "titulo": "¡Listo! ¿Quieres ayuda mientras trabajas?",
       "texto": "Con el modo ayuda aparecen puntos «?» en las partes clave de cada pantalla. Al pasar el mouse, o al tocarlos en el celular, te explican qué es, para qué sirve y cómo se llamaba antes.",
       "activar": "Activar el modo ayuda",
-      "activar_ayuda": "Lo prendes y lo apagas cuando quieras con el botón «Modo ayuda».",
+      "activar_ayuda": "Lo prendes y lo apagas cuando quieras con el botón «?» de la barra de arriba.",
       "empezar": "Empezar a trabajar"
     },
     "perfil": {
       "titulo": "Modo guiado",
       "ayuda": "El recorrido del primer ingreso y el modo ayuda. Se guarda en este navegador, para tu cuenta.",
       "mostrar": "Mostrar el modo ayuda",
-      "mostrar_si": "El botón «Modo ayuda» está en la barra de arriba.",
+      "mostrar_si": "El botón «?» de la barra de arriba lo prende y lo apaga.",
       "mostrar_no": "Apagado del todo: sin botón, sin puntos y sin recorrido.",
       "ver_recorrido": "Ver el recorrido otra vez"
     },
